@@ -1,0 +1,129 @@
+{
+  "k_3b_mw_exact_kj": 104.11932880702123,
+  "e_ih_mw_kj": -51.78955199892346,
+  "models": {
+    "P0_GeomZc_AnalyticBend_BihInf_1p": {
+      "zc_full_A": 0.4475833333333334,
+      "b_full_kj": -51.78955199892346,
+      "w_full_kj": [
+        69.98258141311518
+      ],
+      "r2_all": 0.9157435957991469,
+      "train_rmse_all_kj": 0.20306686793647158,
+      "train_rmse_fk_j": 131.46555574440958,
+      "train_rmse_nonfk_kj": 0.4498602569746334,
+      "nested_logo_all_kj": 0.20526681538295735,
+      "nested_logo_fk_j": 133.83224960231195,
+      "nested_logo_nonfk_kj": 0.45287067296973277,
+      "qc_heldout_mae_j": 20.383196672739246,
+      "laves_monotonic": true,
+      "stampfli_order_exact": true
+    },
+    "P0b_GeomZc_AnalyticBend_BihXi4_1p": {
+      "zc_full_A": 0.4475833333333334,
+      "b_full_kj": -51.78955199892346,
+      "w_full_kj": [
+        90.0792391164084
+      ],
+      "r2_all": 0.9284268977776621,
+      "train_rmse_all_kj": 0.1871597820068946,
+      "train_rmse_fk_j": 118.80239030972729,
+      "train_rmse_nonfk_kj": 0.41919945917180285,
+      "nested_logo_all_kj": 0.19006618727390867,
+      "nested_logo_fk_j": 122.53191030269221,
+      "nested_logo_nonfk_kj": 0.42207249616105325,
+      "qc_heldout_mae_j": 35.77319972594393,
+      "laves_monotonic": true,
+      "stampfli_order_exact": true
+    },
+    "P1_AnalyticBend_SoftBihInf_1p": {
+      "zc_full_A": 0.4,
+      "b_full_kj": -51.78955199892346,
+      "w_full_kj": [
+        72.02883831768123
+      ],
+      "r2_all": 0.9134865631556766,
+      "train_rmse_all_kj": 0.20576873731340625,
+      "train_rmse_fk_j": 133.51876295965792,
+      "train_rmse_nonfk_kj": 0.45524703404890104,
+      "nested_logo_all_kj": 0.4577398414408482,
+      "nested_logo_fk_j": 136.61039365689422,
+      "nested_logo_nonfk_kj": 1.2220947825582893,
+      "qc_heldout_mae_j": 20.49092908430136,
+      "laves_monotonic": true,
+      "stampfli_order_exact": true
+    },
+    "P2_AnalyticBend_SoftBihXi4_1p": {
+      "zc_full_A": 0.5,
+      "b_full_kj": -51.78955199892346,
+      "w_full_kj": [
+        87.72730594875314
+      ],
+      "r2_all": 0.9298544427804347,
+      "train_rmse_all_kj": 0.18528390478054688,
+      "train_rmse_fk_j": 117.0210244974534,
+      "train_rmse_nonfk_kj": 0.4161195811087884,
+      "nested_logo_all_kj": 0.38206013892868385,
+      "nested_logo_fk_j": 119.78971586155414,
+      "nested_logo_nonfk_kj": 1.0155865794303418,
+      "qc_heldout_mae_j": 28.578779373407517,
+      "laves_monotonic": true,
+      "stampfli_order_exact": true
+    },
+    "P3_FittedBend_SoftBihInf_2p": {
+      "zc_full_A": 0.5,
+      "b_full_kj": -51.65647285344856,
+      "w_full_kj": [
+        98.24651891838924,
+        59.36099299820993
+      ],
+      "r2_all": 0.9234819002717435,
+      "train_rmse_all_kj": 0.193517256332529,
+      "train_rmse_fk_j": 136.05622743950178,
+      "train_rmse_nonfk_kj": 0.4060142118554685,
+      "nested_logo_all_kj": 0.4378835526955112,
+      "nested_logo_fk_j": 140.8757053829166,
+      "nested_logo_nonfk_kj": 1.1610915367226133,
+      "qc_heldout_mae_j": 68.57380112297103,
+      "laves_monotonic": true,
+      "stampfli_order_exact": true
+    },
+    "P4_FittedBend_SoftBihXi4_2p": {
+      "zc_full_A": 0.5,
+      "b_full_kj": -51.72639232472552,
+      "w_full_kj": [
+        98.81240574340386,
+        83.62500944613878
+      ],
+      "r2_all": 0.9326609345416474,
+      "train_rmse_all_kj": 0.18153950729138632,
+      "train_rmse_fk_j": 122.3351059357317,
+      "train_rmse_nonfk_kj": 0.3924092712123223,
+      "nested_logo_all_kj": 0.4003391711298539,
+      "nested_logo_fk_j": 126.74239786561172,
+      "nested_logo_nonfk_kj": 1.0632011865605815,
+      "qc_heldout_mae_j": 56.66007333156894,
+      "laves_monotonic": true,
+      "stampfli_order_exact": true
+    }
+  },
+  "www_zero_shot_p3": {
+    "true_mean_kj": 57.76719117366346,
+    "true_sd_kj": 4.201914856951603,
+    "m2_mean_kj": 347.7634549804886,
+    "m2_rmse_kj": 290.9981941744489,
+    "p3_mean_kj": 172.3704710938821,
+    "p3_rmse_kj": 122.28917459730418
+  },
+  "tip4p_crosscheck": {
+    "n_fk": 75,
+    "n_qc": 7,
+    "logo_rmse_j": 135.38324919844771,
+    "qc_mae_j": 25.00488188509767,
+    "weights": [
+      174.46052394780443,
+      73.5510895875299
+    ],
+    "intercept": -68.58485443349261
+  }
+}

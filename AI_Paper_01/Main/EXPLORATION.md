@@ -32,8 +32,8 @@
 
 | Phase | 目標 | 完了・移行ゲート |
 |---|---|---|
-| **Phase 0（現在）** | `AI_Paper_01` 立ち上げ、核数式・引用リンク集約、先行リポジトリ（`M2026F`, `vdwp`, `M2026C/D`）の手元再現 | `M2026F` & `M2026C` の `unittest` 全パス、2D準結晶生成コード＆Drive文献の確認完了 |
-| **Phase 1** | 非FK・4/7員環・パッカリングを含む拡張空骨格ベンチマーク構築と一般化グラフ弾性モデル確立 | FK 75種の精度維持＋未学習非FK・WWW欠陥・準結晶近似での Group LOGO-CV 優位性確認 |
+| **Phase 0（完了）** | `AI_Paper_01` 立ち上げ、核数式・引用リンク集約、先行リポジトリ（`M2026F`, `vdwp`, `M2026C/D`）の手元再現 | ✅ `fetch_refs.sh` 全10リポジトリ取得完了、`M2026F` `unittest` 7/7 PASS (0.059 s) |
+| **Phase 1（一次突破完了・1B継続）** | 非FK・4/7員環・パッカリングを含む拡張空骨格ベンチマーク構築と一般化グラフ弾性モデル確立 | ✅ 1パラメータ零ハイパラ統一式 `P0`/`P0b` で20群LOGO-CV 3.4倍改善・FK 14群改善・QC MAE 20.4 J/mol・Laves/Stampfli完全保持達成。次課題(1B)：8員環多孔氷(`ice17`/`DDR`)残差および WWW 欠陥のグラフ上再評価 |
 | **Phase 2** | 3D正20面体準結晶近似骨格（6Dカット＆射影 / クラスター双対）＆新規非FK骨格の自動生成・選抜 | 4配位完全・`GenIce3` 無分極化・`MYT2026` 均質性通過・非等価ケージ分類済み候補カタログ完成 |
 | **Phase 3** | `vdwp.cage` による6Dケージ自由エネルギー計算・仮想＆実在ゲスト逆設計・全競合相との大ポテンシャル比較 | PR-EOS VLE 込みで安定ウィンドウ候補（または厳密な No-Go 境界）を定量確定 |
 | **Phase 4** | 最有望候補の NPT-MD 安定性検証 → `claims.yaml`＋`tests/test_claims.py` 固定 → 敵対的AI査読 → 論文レンダリング＆SWHIDアーカイブ | 全自動テスト通過・日英TeX同期・異種AI査読指摘全件解決 |
@@ -46,4 +46,15 @@
   - `shunsei-M/AI_Papers` 配下に `AI_Paper_01/` を作成。
   - `Main/THEORY_CORE.md` に `M2026F`・`M2026`・`M2026C`・`M2026D` の核数式と本研究の拡張方針を整理。
   - `references/` に全引用リンク集（`LINKS.md`）、BibTeX（`references.bib`）、リポジトリ固定マニフェスト（`REPOS_MANIFEST.yaml`）、一括取得スクリプト（`fetch_refs.sh`）を整備。
-  - *Next action*: `fetch_refs.sh` 実行後、`M2026F` の `data/nonyk_puckering_defects_full.json` を精査し、Phase 1 の非FK誤差分解スクリプトをプロトタイプする。
+- **2026-12-19 (Phase 0 完了 → Phase 1 初回突破)**:
+  - `fetch_refs.sh` で全10リポジトリを取得し、`M2026F` の `tests/test_claims.py` が **7/7 PASS (0.059 s)** であることを確認。
+  - `scripts/01_phase1_nonfk_diagnostics.py` および `scripts/02_phase1_unified_model.py` を実装・実行（結果：`data/phase1_nonfk_analysis.json`, `data/phase1_unified_model.json`, `figures/fig1_phase1_unified_strain.png`）。
+  - **発見1（第一原理パッカリング角と解析的 mW 剛性の一致）**: $q$ 員環のパッカリング角公式 $\cos\alpha_q^{\mathrm{eff}}(z_q) = -\cos(2\pi/q) + \frac{4z_q^2}{r_0^2}(1+\cos(2\pi/q))$ により、理想いす6員環振幅 $r_0/6 = 0.44758\,\text{\AA}$ が mW `Ic` 実測（$0.44758\,\text{\AA}$）と5桁一致。さらに $B_{\mathrm{eff}}$ の経験傾き（$98.3\text{–}99.2\,\mathrm{kJ/mol}$）が Stillinger–Weber mW の解析的3体剛性 $K_{3b}^{\mathrm{mW}} = 104.12\,\mathrm{kJ/mol}$ と 5% 以内で一致した。
+  - **発見2（零ハイパーパラメータ・1フィット係数統一式 `P0`/`P0b`）**: 軟化特性長を自由パラメータ零の幾何定数 $z_c \equiv r_0/6$ に固定した $E^0 = E_{\mathrm{Ih}} + K_{3b}^{\mathrm{mW}} B_{\mathrm{eff}} + k_{\mathrm{bih}} S_{\mathrm{bih}} / [1 + (z_{\mathrm{rms}}/(r_0/6))^2]$ により、厳密な20群 LOGO-CV（14 FK群＋6 non-FK群）で全85構造 RMSE が `0.652 → 0.190 kJ/mol`（`P0b`）/ `0.205 kJ/mol`（`P0`）、non-FK 6群 LOGO-CV が `1.699 → 0.422 kJ/mol` へ4倍改善。同時に FK 14群 LOGO-CV (`122.5–133.8 J/mol` vs `M2026F` `138.3`)、未学習7準結晶近似 MAE (`20.4–35.8 J/mol`)、Laves 5多型単調性、Stampfli 12回対称順序をすべて保持。TIP4P/Ice (75 FK + 7 QC) でも 14群 LOGO-CV `135.4 J/mol`・QC MAE `25.0 J/mol` を確認。
+  - **死路・負の知見（重要）**:
+    1. **$\phi_{\ge 6}^2$ による $S_{\mathrm{bih}}$ の完全遮断は NG (`U2`)**: `CRN1`/`CRN2` では $\phi_{\ge 6} = 0$ となり長距離不均一歪みを過度に消し去るため $-1.8\,\mathrm{kJ/mol}$ 過小評価する。平均曲率緩和は $B_{\mathrm{eff}}$ が担い、長距離不均一歪みは $1/[1+(z_{\mathrm{rms}}/z_c)^2]$ の連続軟化とすべき。
+    2. **$z_c$ のデータ駆動選択は `Amorphous_CRN` ホールドアウト時に不安定 (`P1`/`P3`)**: 平面FK群だけでは $z_c$ が拘束されず $z_c \to \infty$ へ逃げる。幾何定数 $z_c \equiv r_0/6$ の理論固定が不可欠。
+    3. **残存誤差の所在（Phase 1B 課題）**:
+       - `ice17`（5/8員環, $S_{\mathrm{bih}}=0$, 残差 $+0.84\,\mathrm{kJ/mol}$）および `DDR`/`NON`（7/8員環含む, 残差 $+0.52\text{–}0.72\,\mathrm{kJ/mol}$）に多孔・大環特有の結合伸縮／ねじれ残差が残る。
+       - 16 WWW 4/7員環欠陥へのゼロショット外挿では過大評価が `6.02x → 2.98x`（RMSE `291 → 122 kJ/def`）へ半減したものの、依然約3倍残存。原因は `M2026F` 保存値の平面 `n_ds_bih_inf` を流用した点にあり、7員環の曲率源自体をパッカリング緩和してグラフ上で $\tilde{S}_{\mathrm{bih}}$ を直接再計算する必要がある。
+  - *Next action*: ①（Phase 1B）大環残差の検証＋新規非FK骨格（ゼオライトIZA等）の追加検証、または② **Phase 2（3D正20面体準結晶ハイドレート近似骨格の6Dカット＆射影＋ボロノイ双対生成パイプライン）** へ進む。

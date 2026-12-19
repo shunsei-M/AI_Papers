@@ -1,6 +1,6 @@
 # AI_Paper_01: 3次元準結晶ハイドレート・非 Frank–Kasper 骨格の安定性予測とゲスト逆設計
 
-- **ステータス**: **Phase 0（立ち上げ・核数式・引用リンク集約）** / `agent-native-paper` Native-First Mode (Phase 2A)
+- **ステータス**: **Phase 1 一次突破完了（一般化空骨格エネルギー式 `P0`/`P0b` 検証済み）** / `agent-native-paper` Native-First Mode (Phase 2A)
 - **目的**:
   1. 松本研の最新理論 [`M2026F`](https://github.com/vitroid/M2026F)（6員環転傾線の双調和グラフ弾性）が明示した **非 Frank–Kasper（非FK）骨格および 4/7 員環・パッカリング領域の限界** を突破し、一般4配位クラスレート骨格の歪みエネルギー予測理論を構築する。
   2. 未踏課題である **3次元正20面体準結晶ハイドレート近似結晶** および新規非FK骨格を自動生成・高速選抜する。
@@ -19,6 +19,9 @@
 | [`references/references.bib`](references/references.bib) | **BibTeX データベース**：本論文で引用・参照する主要論文・ソフトウェアの BibTeX 一式 |
 | [`references/REPOS_MANIFEST.yaml`](references/REPOS_MANIFEST.yaml) | **参照リポジトリ固定マニフェスト**：依存コードの URL・推奨タグ・コミット・SWHID・インストール手順 |
 | [`references/fetch_refs.sh`](references/fetch_refs.sh) | **ローカル参照取得スクリプト**：`references/_external/`（`.gitignore` 対象）へ主要公開リポジトリを shallow clone する補助スクリプト |
+| [`scripts/01_phase1_nonfk_diagnostics.py`](scripts/01_phase1_nonfk_diagnostics.py) | **Phase 1 初期診断**：非FK 11構造・WWW 16欠陥・FK 74構造の特徴量比較とモデル探索 |
+| [`scripts/02_phase1_unified_model.py`](scripts/02_phase1_unified_model.py) | **Phase 1 統一モデル検証**：解析的 mW 曲げ剛性＋幾何軟化双調和弾性（`P0`/`P0b`）の厳密20群 LOGO-CV、TIP4P/Ice 検証、診断図生成 |
+| [`figures/fig1_phase1_unified_strain.png`](figures/fig1_phase1_unified_strain.png) | Phase 1 3パネル診断図（FK+non-FKパリティ、LOGO-CV＆QC外挿、ゼロショットWWW欠陥比較） |
 
 ---
 

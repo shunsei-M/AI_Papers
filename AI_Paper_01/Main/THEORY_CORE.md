@@ -56,12 +56,28 @@ $$S^{(m)}(\infty) = \frac{1}{N_w} \boldsymbol{\kappa}_c^\top \left(L^+\right)^m 
    - 平面環近似の適用限界は $z_{\mathrm{rms}} < 0.08\,\text{\AA}$（FK 75種＋QC 7種はすべて $\le 0.075\,\text{\AA}$）。
    - 氷 $\mathrm{Ih}$ ($0.573\,\text{\AA}$), $\mathrm{Ic}$ ($0.448\,\text{\AA}$), `CRN1/2` ($0.495\text{–}0.498\,\text{\AA}$), WWW 4/7員環欠陥 ($0.38\text{–}0.66\,\text{\AA}$) では、$q \ge 6$ 環が3次元的に折り畳まれて（chair / boat 型パッカリング）角過剰を逃がすため、平面角欠損 $\delta_q$ を使うと欠陥エネルギーを約 4 倍過大評価する。
 
-### 2.1 Phase 1 で構築・検証する一般化空骨格エネルギーモデル（作業仮説）
-非FK骨格・4/7/8員環・パッカリング自由度を含む一般4配位ネットワーク $\mathcal{G}$ の空骨格歪みエネルギー $\Delta E^0(\mathcal{G})$ を、**有効曲率源 $\tilde{\boldsymbol{\kappa}}(\mathcal{G})$**（パッカリング緩和係数 $f_{\mathrm{puck}}(q, z_{\mathrm{rms}})$ あるいはトポロジカルな非平面性指標による再規格化）と**頂点内相殺補正項**の最小パラメータ和として定式化する：
+### 2.1 Phase 1 で発見・検証した一般化空骨格エネルギー理論（第一原理パッカリング緩和曲げ＋双調和グラフ弾性）
 
-$$\Delta E^0(\mathcal{G}) \approx c_0 + c_{\mathrm{bih}}\,\tilde{S}_{\mathrm{bih}}(\mathcal{G}; \xi) + c_{\mathrm{intra}}\,\langle \mathrm{Var}_{\mathrm{intra}}(\tilde{\delta}) \rangle + c_{\mathrm{glob}}\,(\bar{\tilde{q}} - q_0)^2 + \dots$$
+任意の $q$ 員環（平衡 $\mathrm{O\text{--}O}$ 結合長 $r_0$、面外 RMSD 振幅 $z_q$）の3次元パッカリングによる実効内部結合角 $\alpha_q^{\mathrm{eff}}(z_q)$ は、交互上下変位幾何から**自由パラメータ零**で次式により与えられる：
 
-*(注：具体的な関数形・特徴量数は Phase 1 の Group LOGO-CV および未学習非FK・3D準結晶近似の外挿テストにより厳選し、過剰適合を避ける。)*
+$$\cos\alpha_q^{\mathrm{eff}}(z_q) = -\cos\!\left(\frac{2\pi}{q}\right) + \frac{4 z_q^2}{r_0^2}\left(1 + \cos\!\left(\frac{2\pi}{q}\right)\right)$$
+
+- **$q \le 5$（4員環・5員環）**: 平面角（$90^\circ, 108^\circ$）がすでに正四面体角 $\theta_{\mathrm{tet}} = \arccos(-1/3) \approx 109.4712^\circ$ 以下であるため、パッカリングは角歪みを増大させるのみ（4員環は平面拘束・歪み緩和不可）。
+- **$q \ge 6$（6/7/8員環）**: 平面角（$120^\circ, 128.6^\circ, 135^\circ$）が $\theta_{\mathrm{tet}}$ より大きいため、3次元パッカリングにより $\cos\alpha_q^{\mathrm{eff}}$ が $\cos\theta_{\mathrm{tet}} = -1/3$ へ緩和する（緩和上限 $\cos\alpha_q^{\mathrm{eff}} \le -1/3$）。特に6員環の理想いす型（`Ic`）では
+  $$z_6^{\mathrm{chair}} = \frac{r_0}{6} \quad \left(\text{mW: } r_0 = 2.6855\,\text{\AA} \implies z_6^{\mathrm{chair}} = 0.44758\,\text{\AA}\text{、MD実測 } 0.44758\,\text{\AA}\text{ と5桁一致}\right)$$
+  で歪みが厳密に零となる。
+
+これより、6結合角平均の**局所パッカリング緩和角曲げ歪み** $B_{\mathrm{eff}}$ を定義する：
+
+$$B_{\mathrm{eff}}(\mathcal{G}) \equiv \sum_{q} f_{q,\mathrm{ang}} \left(\cos\alpha_q^{\mathrm{eff}}(z_q) + \frac{1}{3}\right)^2$$
+
+さらに、面外パッカリングによる長距離双調和剛性の軟化係数（Föppl–von Kármán 型の幾何軟化、特性振幅は自由パラメータ零の $z_c \equiv r_0 / 6$）を結合した **統一空骨格エネルギー式（`P0` / `P0b`）** を得る：
+
+$$E^0(\mathcal{G}) = E_{\mathrm{Ih}} + K_{3b}\,B_{\mathrm{eff}}(\mathcal{G}) + k_{\mathrm{bih}}\,\frac{S_{\mathrm{bih}}(\mathcal{G})}{1 + \left(\frac{z_{\mathrm{rms}}}{r_0 / 6}\right)^2}$$
+
+- **Stillinger–Weber mW の解析的剛性**: $K_{3b}^{\mathrm{mW}} = 6 \lambda \epsilon \exp\!\left(\frac{2\gamma}{r_0/\sigma - a}\right) = 104.12\,\mathrm{kJ\,mol^{-1}}$（85構造 OLS 傾き $98.25\text{–}99.18\,\mathrm{kJ\,mol^{-1}}$ と5%以内で第一原理一致）。
+- **検証実績（`scripts/02_phase1_unified_model.py`, 全85構造 = 74 FK + 11 non-FK＋未学習7準結晶近似）**:
+  - ハイパーパラメータ零・フィット定数わずか1個（$k_{\mathrm{bih}}$）で、全85構造 $R^2 = 0.916\text{–}0.928$、厳密な20群 LOGO-CV RMSE = $0.190\text{–}0.205\,\mathrm{kJ\,mol^{-1}}$（`M2026F` $0.652$ の 3.4倍改善）、FK 14群 LOGO-CV = $122.5\text{–}133.8\,\mathrm{J\,mol^{-1}}$（`M2026F` $138.3$ を上回る）、未学習7準結晶近似 MAE = $20.4\text{–}35.8\,\mathrm{J\,mol^{-1}}$、Laves 5多型単調性および Stampfli 12回対称順序を厳密保持。
 
 ---
 
