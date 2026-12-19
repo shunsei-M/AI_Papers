@@ -1,0 +1,33 @@
+# AI_Paper_01: 3次元準結晶ハイドレート・非 Frank–Kasper 骨格の安定性予測とゲスト逆設計
+
+- **ステータス**: **Phase 0（立ち上げ・核数式・引用リンク集約）** / `agent-native-paper` Native-First Mode (Phase 2A)
+- **目的**:
+  1. 松本研の最新理論 [`M2026F`](https://github.com/vitroid/M2026F)（6員環転傾線の双調和グラフ弾性）が明示した **非 Frank–Kasper（非FK）骨格および 4/7 員環・パッカリング領域の限界** を突破し、一般4配位クラスレート骨格の歪みエネルギー予測理論を構築する。
+  2. 未踏課題である **3次元正20面体準結晶ハイドレート近似結晶** および新規非FK骨格を自動生成・高速選抜する。
+  3. [`vdwp`](https://github.com/vitroid/vdwp)（[`M2026`](https://github.com/vitroid/M2026) 大ポテンシャル定式化・[`M2026C`](https://github.com/vitroid/M2026C) 全原子6Dケージ自由エネルギー積分・[`M2026D`](https://github.com/vitroid/M2026D) 実在ゲスト設計則）を直結し、**すべての競合結晶相（sI, sII, sH, TS-I, 氷多型）に対して安定化または最小ギャップを与えるゲスト分子と熱力学条件を逆設計**する。
+
+---
+
+## ディレクトリ構成
+
+| パス | 役割 |
+|---|---|
+| [`Main/THEORY_CORE.md`](Main/THEORY_CORE.md) | **研究の核となる数式集**：離散 Regge 曲率、双調和グラフ弾性 $S^{(m)}$、非FK破綻2機構（頂点内相殺・3Dパッカリング）、大ポテンシャル相図、6Dケージ自由エネルギー積分、逆設計の定式化 |
+| [`Main/EXPLORATION.md`](Main/EXPLORATION.md) | **探索ログ・ロードマップ（Phase 0〜4）**：検証仮説、既知の死路（`M2026F`/`M2026` からの引き継ぎ）、数値的注意点、フェーズごとの検証ゲート |
+| [`Main/AGENTS.md`](Main/AGENTS.md) | **AIエージェント向け入口**：Source-of-Truth 階層、Native-First 進行ルール、拡張フック |
+| [`references/LINKS.md`](references/LINKS.md) | **引用・参考成果物リンク集**：GitHub リポジトリ、ChemRxiv DOI、Software Heritage SWHID、準結晶古典論文、研究室 Drive / Scrapbox / Notion リンク一覧 |
+| [`references/references.bib`](references/references.bib) | **BibTeX データベース**：本論文で引用・参照する主要論文・ソフトウェアの BibTeX 一式 |
+| [`references/REPOS_MANIFEST.yaml`](references/REPOS_MANIFEST.yaml) | **参照リポジトリ固定マニフェスト**：依存コードの URL・推奨タグ・コミット・SWHID・インストール手順 |
+| [`references/fetch_refs.sh`](references/fetch_refs.sh) | **ローカル参照取得スクリプト**：`references/_external/`（`.gitignore` 対象）へ主要公開リポジトリを shallow clone する補助スクリプト |
+
+---
+
+## クイックスタート（Phase 0 再現環境）
+
+```bash
+# 1. 参照用公開リポジトリ（M2026F, M2026, M2026C, M2026D, vdwp, agent-native-paper 等）を手元 _external/ に取得
+bash AI_Paper_01/references/fetch_refs.sh
+
+# 2. M2026F の既存主張テストが通ることを確認（ベースライン検証）
+python3 -m unittest discover -s AI_Paper_01/references/_external/M2026F/tests -v
+```

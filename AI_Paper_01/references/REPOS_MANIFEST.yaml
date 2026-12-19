@@ -1,0 +1,60 @@
+# Machine-readable manifest of pinned external reference repositories for AI_Paper_01
+# Run `bash AI_Paper_01/references/fetch_refs.sh` to shallow-clone into references/_external/ (gitignored).
+
+repositories:
+  - name: M2026F
+    url: https://github.com/vitroid/M2026F.git
+    ref: v1.0
+    swhid: "swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25"
+    role: "Primary baseline: biharmonic graph elasticity, 75 FK + 7 QC catalog, 12 non-FK + 16 WWW defect diagnostics"
+
+  - name: vdwp
+    url: https://github.com/vitroid/vdwp.git
+    ref: M2026C-v3
+    swhid: "swh:1:rel:0b70dec659d6202a7ef1cd7beb98f306a201bf87"
+    pip_install: 'pip install "vdwp[cage] @ git+https://github.com/vitroid/vdwp.git@M2026C-v3"'
+    role: "Core Python statistical mechanics & 6D atomistic cage free-energy integration library"
+
+  - name: M2026C
+    url: https://github.com/vitroid/M2026C.git
+    ref: v3.0
+    swhid: "swh:1:rel:fc2d0ce927dea5610b9c4bccc38ad083e002f915"
+    role: "Reference implementation & benchmarks for vdwp.cage 6D Sobol QMC, 3D Ewald, and multi-occupancy"
+
+  - name: M2026D
+    url: https://github.com/vitroid/M2026D.git
+    ref: v1.0
+    swhid: "swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f"
+    role: "46-guest low-reactivity library, Wyckoff cage splitting, PR-EOS VLE screening, TS-I design rules"
+
+  - name: M2026
+    url: https://github.com/vitroid/M2026.git
+    ref: v2.0
+    swhid: "swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047"
+    role: "Grand-potential multicomponent phase diagram formulation & adversarial peer-review blueprint"
+
+  - name: agent-native-paper
+    url: https://github.com/vitroid/agent-native-paper.git
+    ref: main
+    role: "Agent-Native Research Artifact workflow (Native-First Mode) & SWHID validation CLI"
+
+  - name: GenIce3
+    url: https://github.com/genice-dev/GenIce3.git
+    ref: 3.1.3
+    swhid: "swh:1:rel:5ef5e01266f0fa32b28b10fb0fdd97169efd7f44"
+    role: "Hydrogen-disordered framework generator for FK, non-FK, and quasicrystal approximant cages"
+
+  - name: cycless
+    url: https://github.com/vitroid/cycless.git
+    ref: main
+    role: "Shortest-path ring (King ring) and hollow polyhedron (cage) extraction from H-bond graphs"
+
+  - name: iceorbit
+    url: https://github.com/vitroid/iceorbit.git
+    ref: main
+    role: "Symmetry-aware enumeration of hydrogen-bond orientations on cage graphs"
+
+  - name: easy-voro
+    url: https://github.com/vitroid/easy-voro.git
+    ref: main
+    role: "Periodic Voronoi/Delaunay dual generation for 3D quasicrystal point sets"

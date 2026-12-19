@@ -1,0 +1,27 @@
+# Python / Virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# External cloned reference repos (fetched via references/fetch_refs.sh)
+_external/
+**/references/_external/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

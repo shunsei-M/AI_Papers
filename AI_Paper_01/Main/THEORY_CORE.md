@@ -1,0 +1,118 @@
+# THEORY_CORE — 研究の核となる数式・理論枠組み
+
+本ファイルは **AI_Paper_01**（3次元準結晶ハイドレート・非 Frank–Kasper 骨格の安定性予測とゲスト逆設計）の理論的骨格を集約したものである。既存成果（`M2026F`, `M2026`, `M2026B`, `M2026C`, `M2026D`, `KMT2026`）の厳密な数式と、本研究で拡張・統合する目標方程式を明確に区別して記す。
+
+---
+
+## 1. 空クラスレート骨格の幾何制約と双調和グラフ弾性（基盤：`M2026F` / `KMT2026`）
+
+### 1.1 Frank–Kasper (FK) 骨格の YK 線形制約と Coxeter 理想環サイズ
+5員環と6員環のみで構成される FK 双対クラスレート骨格（12, 14, 15, 16 面体ケージ個数 $N_{12}, N_{14}, N_{15}, N_{16}$）は、整数線形関係（Yeh–Kuo / YK 制約）を満たす：
+
+$$-6 N_{12} + 2 N_{14} + 7 N_{15} + 12 N_{16} = 0$$
+
+したがって任意の FK 骨格のケージ組成比は、3つの基本構造（`CS-I` [A15], `CS-II` [C15], `HS-I` [Z]）が張る 2 次元 YK 平面（$x_{\mathrm{YK}} + y_{\mathrm{YK}} + z_{\mathrm{YK}} = 1$）上に拘束される。
+
+理想正四面体の二面角を $\theta_T = \arccos(1/3) \approx 70.5288^\circ$ とすると、3次元ユークリッド空間で歪みなく正四面体を辺周りに詰める理想環サイズ（Coxeter ideal mean ring size）は
+
+$$q_0 = \frac{2\pi}{\theta_T} \approx 5.10430$$
+
+である。FK 骨格の平均環サイズ $\bar{q}$ は `CS-II` ($5.1000$)・`HS-I` ($5.1064$)・`CS-I` ($5.1111$) と $q_0$ のごく近傍に張り付くため、大域的な 5/6 員環比のみでは空骨格エネルギー $E^0$ を説明できない。
+
+### 1.2 離散 Regge 角欠損と頂点スカラー曲率
+$q$ 員環（ほぼ平面：$z_{\mathrm{rms}} < 0.08\,\text{\AA}$）を双対正四面体充填の辺に対応させ、離散 Regge 角欠損（angular deficit）を次式で定義する：
+
+$$\delta_q = 2\pi - q\,\theta_T = (q_0 - q)\,\theta_T$$
+
+4配位水分子頂点 $i$ において、6つの $\mathrm{O\text{--}O\text{--}O}$ 結合角を張る 6 本の最短経路環（King 1967 環）サイズを $q_{i,a}$ ($a=1,\dots,6$) とし、頂点スカラー曲率 $\kappa_i$ と中心化曲率 $\kappa_{c,i}$ を定義する：
+
+$$\kappa_i = \frac{1}{6} \sum_{a=1}^{6} \delta_{q_{i,a}}, \qquad \kappa_{c,i} = \kappa_i - \bar{\kappa} = -\theta_T \left(\bar{q}_i - \bar{q}_{\mathrm{ang}}\right)$$
+
+*(注意：$\bar{\kappa}$ を引く中心化により $q_0$ は恒等的に相殺される。)*
+
+### 1.3 グラフラプラシアン・スペクトル弾性族と双調和ピーク ($m=2$)
+周期水素結合グラフ（頂点数 $N_w$）の組み合わせグラフラプラシアンを $L = D - A$、Moore–Penrose 擬似逆行列を $L^+$ とすると、非遮蔽・遮蔽スペクトル弾性エネルギー族は次式で与えられる：
+
+$$S^{(m)}(\infty) = \frac{1}{N_w} \boldsymbol{\kappa}_c^\top \left(L^+\right)^m \boldsymbol{\kappa}_c, \qquad S^{(m)}(\xi) = \frac{1}{N_w} \boldsymbol{\kappa}_c^\top \left(L + \xi^{-2} I\right)^{-m} \boldsymbol{\kappa}_c$$
+
+- $m = 1$：調和（$\nabla^{-2}$、静電アナロジー）カーネル $S_{\mathrm{el}}$
+- **$m = 2$：双調和（$\nabla^{-4}$、連続体転傾線弾性）カーネル $S_{\mathrm{bih}}$** — 75種の FK 骨格（mW, TIP4P/Ice）において $m=2$ で鋭い最大相関（$r = 0.916\text{–}0.953$）を示し、14群 LOGO-CV で零ハイパーパラメータ RMSE $136.5\text{–}138.3\,\mathrm{J\,mol^{-1}}$ を達成（30-VOP の $349.4\text{–}402.3\,\mathrm{J\,mol^{-1}}$ を圧倒）。
+- **大単位胞（$N_w \le 10^4$）の高速計算**: 密行列固有値分解を避け、疎線形方程式
+  $$(L + \mathbf{e}_1\mathbf{e}_1^\top)\mathbf{u} = \boldsymbol{\kappa}_c, \qquad \mathbf{u} \leftarrow \mathbf{u} - \bar{u}\mathbf{1}, \qquad S_{\mathrm{bih}}(\infty) = \frac{1}{N_w}\|\mathbf{u}\|_2^2$$
+  を `scipy.sparse.linalg.spsolve` で解くことでミリ秒オーダーで厳密評価できる。
+
+---
+
+## 2. 本研究（Phase 1）で突破すべき非FK骨格の2大破綻機構と拡張定式化
+
+`M2026F`（`EXPLORATION.md` / `claims.yaml`）により、平面環仮定に基づく $S_{\mathrm{bih}}$ は非FK骨格・欠陥領域で以下の **2つの明確な物理機構** により破綻することが判明している。
+
+1. **破綻機構 I — 頂点内符号相殺（Intra-vertex Sign Cancellation）**:
+   - 例：`SOD`（$4^6 6^8$）では各頂点が 4員環 2個（$\delta_4 > 0$）と 6員環 4個（$\delta_6 < 0$）を共有するため、線形平均 $\kappa_i \approx 0 \Rightarrow S_{\mathrm{bih}}(\infty) = 0$ となり、実際の不安定化（$+4.82\,\mathrm{kJ\,mol^{-1}}$ vs `CS-II`）を大幅に過小評価する。
+   - **局所2次モーメント項（角度平均）**: 相殺されない局所角欠損分散は
+     $$\langle \delta_q^2 \rangle_{\mathrm{ang}} = \frac{1}{6 N_w} \sum_{i=1}^{N_w} \sum_{a=1}^{6} \delta_{q_{i,a}}^2, \qquad \mathrm{Var}_{\mathrm{intra}}(i) = \frac{1}{6}\sum_{a=1}^{6} \left(\delta_{q_{i,a}} - \kappa_i\right)^2$$
+     で捕捉される（環平均ではなく6結合角平均で標準化することが必須）。
+2. **破綻機構 II — 6/7員環の3次元パッカリング（3D Ring Puckering）**:
+   - 平面環近似の適用限界は $z_{\mathrm{rms}} < 0.08\,\text{\AA}$（FK 75種＋QC 7種はすべて $\le 0.075\,\text{\AA}$）。
+   - 氷 $\mathrm{Ih}$ ($0.573\,\text{\AA}$), $\mathrm{Ic}$ ($0.448\,\text{\AA}$), `CRN1/2` ($0.495\text{–}0.498\,\text{\AA}$), WWW 4/7員環欠陥 ($0.38\text{–}0.66\,\text{\AA}$) では、$q \ge 6$ 環が3次元的に折り畳まれて（chair / boat 型パッカリング）角過剰を逃がすため、平面角欠損 $\delta_q$ を使うと欠陥エネルギーを約 4 倍過大評価する。
+
+### 2.1 Phase 1 で構築・検証する一般化空骨格エネルギーモデル（作業仮説）
+非FK骨格・4/7/8員環・パッカリング自由度を含む一般4配位ネットワーク $\mathcal{G}$ の空骨格歪みエネルギー $\Delta E^0(\mathcal{G})$ を、**有効曲率源 $\tilde{\boldsymbol{\kappa}}(\mathcal{G})$**（パッカリング緩和係数 $f_{\mathrm{puck}}(q, z_{\mathrm{rms}})$ あるいはトポロジカルな非平面性指標による再規格化）と**頂点内相殺補正項**の最小パラメータ和として定式化する：
+
+$$\Delta E^0(\mathcal{G}) \approx c_0 + c_{\mathrm{bih}}\,\tilde{S}_{\mathrm{bih}}(\mathcal{G}; \xi) + c_{\mathrm{intra}}\,\langle \mathrm{Var}_{\mathrm{intra}}(\tilde{\delta}) \rangle + c_{\mathrm{glob}}\,(\bar{\tilde{q}} - q_0)^2 + \dots$$
+
+*(注：具体的な関数形・特徴量数は Phase 1 の Group LOGO-CV および未学習非FK・3D準結晶近似の外挿テストにより厳選し、過剰適合を避ける。)*
+
+---
+
+## 3. 多成分 vdWP 理論・大ポテンシャル定式化（基盤：`M2026` / `M2026B` / `vdwp`）
+
+### 3.1 大ポテンシャルと相安定性のスカラー不等式
+結晶構造 $\alpha$（単位水分子あたりのケージ種 $i$ の個数 $\alpha_i$、空骨格水化学ポテンシャル $\mu_w^{\beta,\alpha}$）に対し、$M$ 成分ゲストのフガシティベクトル $\mathbf{f} = (f_1, \dots, f_M)$（化学ポテンシャル $\mu_k$）のもとでの単一占有 vdWP 水化学ポテンシャル（＝大ポテンシャル密度 $\omega^\alpha$）は
+
+$$\omega^\alpha(T, P, \boldsymbol{\mu}) = \mu_w^\alpha(T, P, \mathbf{f}) = \mu_w^{\beta,\alpha}(T, P) - RT \sum_{i} \alpha_i \ln\left(1 + \sum_{k=1}^{M} C_{i,k}^\alpha(T) f_k\right)$$
+
+多重占有（ケージ種 $i$ に最大 $n_{\max,i}$ 個のゲストを収容、大分配関数 $\Xi_i^\alpha(T, \mathbf{f})$）を含む一般化では：
+
+$$\mu_w^\alpha(T, P, \mathbf{f}) = \mu_w^{\beta,\alpha}(T, P) - RT \sum_{i} \alpha_i \ln \Xi_i^\alpha(T, \mathbf{f}), \qquad \Xi_i^\alpha(T, \mathbf{f}) = 1 + \sum_{\mathbf{n} \neq \mathbf{0}} Z_{i,\mathbf{n}}^\alpha(T) \prod_{k=1}^{M} \left(\frac{f_k}{k_B T}\right)^{n_k}$$
+
+液相水（$L$）と氷（$\mathrm{ice}$）の自動切替基準ポテンシャルを $\mu_w^W(T,P) = \min[\mu_w^L(T,P), \mu_w^{\mathrm{ice}}(T,P)]$ とし、相対大ポテンシャルを
+
+$$\Phi^\alpha(T, P, \mathbf{f}) \equiv \mu_w^\alpha(T, P, \mathbf{f}) - \mu_w^W(T, P) = \Delta\mu_w^{\beta,\alpha-W}(T, P) - RT \sum_i \alpha_i \ln \Xi_i^\alpha(T, \mathbf{f})$$
+
+と定義すると、流体相許容領域 $\mathbf{f} \in \mathcal{D}_F(T,P)$（Peng–Robinson EOS ＋ 下凸包 VLE クリップ）のもとで、**候補相 $\alpha^*$ が熱力学的に最安定となる必要十分条件**は次式に帰着する：
+
+$$\Phi^{\alpha^*}(T, P, \mathbf{f}) \le 0 \quad \text{かつ} \quad \Phi^{\alpha^*}(T, P, \mathbf{f}) \le \min_{\alpha' \in \mathcal{C}_{\mathrm{comp}}} \Phi^{\alpha'}(T, P, \mathbf{f})$$
+
+ここで競合相集合 $\mathcal{C}_{\mathrm{comp}} = \{\mathrm{CS\text{-}I}, \mathrm{CS\text{-}II}, \mathrm{HS\text{-}I}, \mathrm{TS\text{-}I}, \mathrm{sH}, \text{既知高圧氷/水和物}\}$ である。
+
+### 3.2 空骨格化学ポテンシャル差の接続（Phase 1 → Phase 3 ブリッジ）
+`vdwp` における空骨格基準値 $\Delta\mu_w^{\beta,\alpha-W}(T,P)$ は、既知の基準骨格（例：`CS-II`）からの差として空骨格エネルギー差 $\Delta E^0(\alpha) = E^0(\alpha) - E^0(\mathrm{CS\text{-}II})$、体積差 $\Delta v^0(\alpha)$、振動・残余エントロピー差 $\Delta s^0(\alpha)$ で結ばれる：
+
+$$\Delta\mu_w^{\beta,\alpha-W}(T,P) = \Delta\mu_w^{\beta,\mathrm{CS\text{-}II}-W}(T,P) + \Delta E^0(\alpha) + P\,\Delta v^0(\alpha) - T\,\Delta s^0(\alpha)$$
+
+これにより、**Phase 1 の一般化グラフ弾性モデルが予測する $\Delta E^0(\alpha)$** を直接 Phase 3 の大ポテンシャルスクリーニングへ投入できる。
+
+---
+
+## 4. 全原子6Dケージ自由エネルギー積分（基盤：`M2026C` / `M2026D` / `vdwp.cage`）
+
+非球対称な非FKケージや3D準結晶近似の多面体ケージ（Wyckoff サイト分裂を含む）では、球対称1-shell LJD 近似が破綻するため、`vdwp.cage` による全原子6次元配位積分を用いる：
+
+1. **ゲスト非依存3Dポテンシャル場分解**: ホスト水骨格の固定座標に対し、LJ 斥力場 $\Phi_{12}(\mathbf{r})$、LJ 引力場 $\Phi_6(\mathbf{r})$、および 3D 周期 Ewald 静電場 $\Phi_{\mathrm{elec}}(\mathbf{r})$ を事前計算し、有効距離変換（$s_{12}, s_6$）上で3重3次 B-スプライン補間する。
+2. **2段階層化 6D Sobol 準モンテカルロ状態密度 $g_1(w)$**: ケージ内部の並進3D＋回転3D空間でゲスト–ホスト相互作用エネルギー $w(\mathbf{r}, \boldsymbol{\Omega})$ の状態密度 $g_1(w)$ を構築し、任意温度 $T$ の Langmuir 定数 $C_{i,k}^\alpha(T)$ をリウェイティングで高速評価する：
+   $$C_{i,k}^\alpha(T) = \frac{1}{k_B T} \int_{\Omega_i} \frac{d\mathbf{r}\,d\boldsymbol{\Omega}}{8\pi^2} \exp\left[-\frac{w_{i,k}(\mathbf{r}, \boldsymbol{\Omega})}{k_B T}\right] = \frac{V_i}{k_B T} \int g_{1,i,k}(w)\,e^{-w/(k_B T)}\,dw$$
+3. **プロトン無秩序アンサンブル平均**: `GenIce3` で生成した $M$ 個（例：$M=16$）の無分極プロトン無秩序配置についてケージ自由エネルギー平均・分散を評価。
+4. **多重占有拡張**: 必要に応じて 3D FFT 畳み込み（$n=2,3$）・IS-Histo・SIS（$n_{\max}\le 6$）および2次 Feynman–Hibbs 量子補正（$\mathrm{H_2}, \mathrm{Ne}$ 等）を適用。
+
+---
+
+## 5. ゲスト分子逆設計と安定性ギャップ最適化の定式化（Phase 3 核方程式）
+
+対象とする 3D 準結晶近似または非FK骨格 $\alpha^*$ に対し、競合相全体に対する最小自由エネルギーギャップ（負ならば $\alpha^*$ が熱力学的最安定、正ならば最小の準安定ペナルティ）を定義する：
+
+$$\Delta\Phi_{\mathrm{comp}}(\alpha^*; \mathbf{g}, T, P, \mathbf{y}) \equiv \Phi^{\alpha^*}(T,P,\mathbf{f}(\mathbf{g},T,P,\mathbf{y})) - \min\left(0,\; \min_{\alpha' \in \mathcal{C}_{\mathrm{comp}}} \Phi^{\alpha'}(T,P,\mathbf{f}(\mathbf{g},T,P,\mathbf{y}))\right)$$
+
+逆設計問題は以下の2段階で解く：
+1. **連続仮想ゲスト逆設計**: ゲスト特徴パラメータ $\mathbf{g} = \{(\sigma_k, \varepsilon_k, \text{形状異方性}, \text{双極子})\}$ および熱力学状態 $(T, P, \mathbf{y})$ について $\min \Delta\Phi_{\mathrm{comp}}$ を探索し、$\alpha^*$ を安定化させるために必要な **理論的ゲスト要件（サイズ比・立体選択性・臨界温度 $T_c$ 制約）** を抽出する。
+2. **実在低反応性分子スクリーニング**: `M2026D` の46種実在分子ライブラリ＋大型 sH ゲスト群＋小ケージヘルパーガス群の全単一・二成分・三成分組合せ上で PR-EOS VLE 下凸包込みで $\Delta\Phi_{\mathrm{comp}}$ を評価し、**実験的に合成可能な候補系と相安定ウィンドウ**を特定する（あるいは No-Go 境界を定量証明する）。
