@@ -1,6 +1,6 @@
 # AI_Paper_01: 3次元準結晶ハイドレート・非 Frank–Kasper 骨格の安定性予測とゲスト逆設計
 
-- **ステータス**: **Phase 1 完了（1A 統一モデル＋1B 外部検証・適用限界確定・`mw_relax.py` 構築）→ Phase 2 移行準備完了** / `agent-native-paper` Native-First Mode (Phase 2A)
+- **ステータス**: **Phase 2 完了（3D正20面体準結晶近似6骨格＋Phase 3 結晶競合プール10骨格のカタログ化＆検証完了）→ Phase 3（`vdwp.cage` ゲスト逆設計）移行準備完了** / `agent-native-paper` Native-First Mode (Phase 2A)
 - **目的**:
   1. 松本研の最新理論 [`M2026F`](https://github.com/vitroid/M2026F)（6員環転傾線の双調和グラフ弾性）が明示した **非 Frank–Kasper（非FK）骨格および 4/7 員環・パッカリング領域の限界** を突破し、一般4配位クラスレート骨格の歪みエネルギー予測理論を構築する。
   2. 未踏課題である **3次元正20面体準結晶ハイドレート近似結晶** および新規非FK骨格を自動生成・高速選抜する。
@@ -23,8 +23,12 @@
 | [`scripts/02_phase1_unified_model.py`](scripts/02_phase1_unified_model.py) | **Phase 1A 統一モデル検証**：解析的 mW 曲げ剛性＋幾何軟化双調和弾性（`P0`/`P0b`）の厳密20群 LOGO-CV、TIP4P/Ice 検証、診断図生成 |
 | [`scripts/mw_relax.py`](scripts/mw_relax.py) | **純Python mW 0 K 緩和器**：解析的力・ビリアル勾配による `L-BFGS-B` 三斜晶緩和（LAMMPS 10構造と `0.0000 kJ/mol` 一致、$E_{2b}/E_{3b}$ 正確分解） |
 | [`scripts/03_phase1b_expanded_and_www.py`](scripts/03_phase1b_expanded_and_www.py) | **Phase 1B 外部検証＆WWW反証**：重複除外済み新規21 `GenIce3` 非FK 骨格へのゼロ再フィット検証、WWW 4/7欠陥での `PerRing` 反証、Phase 2 未緩和スクリーニング検証 |
+| [`scripts/04_phase2_3d_qc_generator.py`](scripts/04_phase2_3d_qc_generator.py) 〜 [`08_phase2_tcp_icosahedral_discovery.py`](scripts/08_phase2_tcp_icosahedral_discovery.py) | **Phase 2 探索パイプライン**：6Dカット＆射影、LJ充填＋ラゲール双対、Stage 0 調和双対プリインフレーション、Pachner $3\to 2$ フリップ、Steinhardt $Q_6$ ＆氷則検証 |
+| [`scripts/09_phase2_twostage_and_catalog.py`](scripts/09_phase2_twostage_and_catalog.py) | **Phase 2 マスターカタログ生成**：二段階 Pachner アニーリング、Chebyshev 最大内接ケージ半径算出、無分極氷則検証、Phase 3 競合結晶プール統合 |
+| [`data/phase2_master_catalog.json`](data/phase2_master_catalog.json) & `data/phase2_structures/` | **Phase 2 確定カタログ＆構造JSON**：4配位完全・無分極（`Dip/N=0.0000`）3D正20面体準結晶近似6骨格＋Phase 3 結晶競合プール10骨格 |
 | [`figures/fig1_phase1_unified_strain.png`](figures/fig1_phase1_unified_strain.png) | Phase 1A 3パネル診断図（FK+non-FKパリティ、LOGO-CV＆QC外挿、ゼロショットWWW欠陥比較） |
 | [`figures/fig2_phase1b_external_and_www.png`](figures/fig2_phase1b_external_and_www.png) | Phase 1B 2パネル診断図（新規21非FK骨格ゼロ再フィット外部検証、Phase 2 未緩和 vs 緩和スクリーニング） |
+| [`figures/fig3_phase2_3d_qc_landscape.png`](figures/fig3_phase2_3d_qc_landscape.png) | Phase 2 2パネル診断図（3D正20面体準結晶＆上位非FK骨格のエネルギー・体積ランドスケープ、ゼロ再フィット `P0` パリティ検証） |
 
 ---
 

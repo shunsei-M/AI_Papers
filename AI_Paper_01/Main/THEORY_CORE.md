@@ -87,6 +87,21 @@ $$E^0(\mathcal{G}) = E_{\mathrm{Ih}} + K_{3b}\,B_{\mathrm{eff}}(\mathcal{G}) + k
     3. **環平均角近似の天井（`ice17`/`PCOD8204698`）**: ねじれた大環（8〜10員環）では平均角が $\theta_{\mathrm{tet}}$ でも環内個々の結合角分散が残るため $+0.5\text{〜}+0.8\,\mathrm{kJ\,mol^{-1}}$ の残差が残る。
   - **個別環パッカリング曲率 $\tilde{S}_{\mathrm{bih}}$ の棄却**: WWW 4/7員環欠陥で7員環曲率のみを緩和すると 4/7 双極子相殺が壊れて**非遮蔽正モノポール**が生成され、誤差が `P0_scalar` (`1.13–2.15x`) より悪化 (`2.89–5.62x`) することを実証。スカラー幾何軟化 `P0` / `P0b` を Phase 1 最終モデルとして確定。
 
+### 2.2 Phase 2：3次元正20面体準結晶近似の6次元カット＆射影と二段階 Pachner 双対生成理論
+
+3次元正20面体準結晶（$I_h$ 対称、5回回転軸）に対応する4配位クラスレート水骨格を構成するため、本研究では **ケージ中心点集合 $\mathcal{P} \subset \mathbb{T}^3$ の周期ボロノイ／ラゲール双対** を用いる。任意の非縮退3次元周期ドロネー四面体分割 $\mathcal{T}(\mathcal{P})$ は厳密な **4正則周期双対グラフ** $\mathcal{G}_{\mathrm{dual}} = (V, E)$ を与える（各四面体 $t \in \mathcal{T}$ が水分子酸素頂点 $v_t \in V$、共有三角形面 $f$ が水素結合辺 $e_f \in E$、ドロネー辺 $e_{\mathrm{Del}}$ の周囲に集まる四面体数 $q(e_{\mathrm{Del}})$ が双対 $q$ 員水環サイズとなる）。
+
+1. **6次元超立方格子カット＆射影（6D Cut-and-Project, Fibonacci $p/q$ 近似）**:
+   正20面体基底行列 $\mathbf{B}_\parallel, \mathbf{B}_\perp \in \mathbb{R}^{3\times 6}$ を黄金比 $\tau = (1+\sqrt{5})/2$ および有理近似比 $\tau_{p/q} = F_{n+1}/F_n \in \{1/1, 2/1, 3/2, \dots\}$（$\mathrm{P/I/F}$ 型6次元格子）で構成し、垂直空間球窓 $\|\mathbf{x}_\perp\| < R_\perp$ 内の格子点を物理空間 $\mathbb{R}^3$ の周期セルへ射影する：
+   $$\mathbf{x}_\parallel = \mathbf{B}_\parallel \mathbf{n}, \qquad \mathbf{x}_\perp = \mathbf{B}_\perp \mathbf{n}, \qquad \mathbf{n} \in \mathbb{Z}^6_{\mathrm{P/I/F}},\quad \|\mathbf{x}_\perp\| < R_\perp$$
+   また、既知の3次元正20面体近似結晶クラスター（Bergman 1/1 [$Im\bar{3}$, 81ケージ], Mackay 1/1, Tsai 1/1）も BCC 原始胞へ還元して同一枠組みで扱う。
+2. **二段階ビステラー Pachner アニーリング（$3\to 2$ フリップによる $q=3$ 水環の厳密消去と $q=4$ 低減）**:
+   一般の6次元射影点集合や LJ 緩和充填には $q(e_{\mathrm{Del}}) = 3$ のドロネー辺が混入し、双対に極端な角歪み（$60^\circ$ 三角水環）を生じて mW で4配位崩壊する。そこでケージ中心座標 $\mathbf{c}_m$ に対し、ドロネー辺次数 $q(e_{\mathrm{Del}})$ に応じた幾何学的緩和力を作用させて周期ドロネー分割上で $3\to 2$ Pachner フリップを誘発する：
+   - **Stage A（TCP 指向アニーリング）**: $q=3$ 辺を強く伸長・$q=4$ 辺を中程度伸長・$q\ge 7$ 辺を収縮させ、4員環密度を低減しつつ正20面体局所秩序（Steinhardt $Q_6$）を高める。
+   - **Stage B（純 $q=3$ 消去クリーンアップ）**: $q=4$ 斥力を遮断し $q=3$ 辺のみを伸長させることで、低い4員環密度を保ったまま $n(q=3)=0$ を保証する（不収束時は LJ 充填からの純 $q=3$ 消去へフォールバック）。
+3. **Stage 0 調和双対プリインフレーション → 精密 mW 0 K 緩和 → 氷則無分極検証**:
+   周期ドロネー双対の厳密4正則トポロジー $E_{\mathrm{dual}}$ を保存したまま、短すぎるボロノイ辺（$0.2\text{–}1.8\,\text{\AA}$）を調和結合・正四面体角ポテンシャル（$r_0=2.70\,\text{\AA}, \cos\theta_{\mathrm{tet}}=-1/3$）で滑らかに膨張（Stage 0）した後、三斜晶 mW 0 K 緩和（`mw_relax.py`）へ渡す。さらに全頂点4配位（`ok_4coord`）・Euler 閉路分解＋有向閉路反転による **厳密 Bernal–Fowler 2-in/2-out 無分極氷則配置**（$\|\mathbf{P}\|/N_w < 10^{-3}$）および各ケージの **最大内接球半径（Chebyshev $R_{\mathrm{inscr}}$）** を自動検証して Phase 3 (`vdwp.cage`) へ引き渡す。
+
 ---
 
 ## 3. 多成分 vdWP 理論・大ポテンシャル定式化（基盤：`M2026` / `M2026B` / `vdwp`）

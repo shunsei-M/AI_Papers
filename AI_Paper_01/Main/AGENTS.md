@@ -20,6 +20,6 @@
 
 ## 3. 拡張フック（次フェーズの主要タスク）
 
-- **Phase 1 Hook**: `references/_external/M2026F/data/nonyk_puckering_defects_full.json` を読み込み、12 非FK 骨格＋16 WWW 欠陥の残差を「頂点内符号相殺」と「3D パッカリング $z_{\mathrm{rms}}$」に分解する診断スクリプトを作成する。
-- **Phase 2 Hook**: 6次元カット＆射影（3D Penrose / Bergman / Mackay 近似）の Voronoi 双対から 4配位水骨格を生成し、`GenIce3` ＋ `MYT2026` 均質性検定を通すパイプラインを実装する。
-- **Phase 3 Hook**: `cycless` で抽出した非等価ケージを `vdwp.cage` (`M2026C-v3`) へ渡し、`M2026D` の46種実在ゲストライブラリ上で大ポテンシャル競合ギャップ $\Delta\Phi_{\mathrm{comp}}$ を最小化する。
+- **Phase 1 Hook（完了）**: `scripts/01_phase1_nonfk_diagnostics.py`, `02_phase1_unified_model.py`, `mw_relax.py`, `03_phase1b_expanded_and_www.py` により `P0`/`P0b` 統一式と適用限界を確定。
+- **Phase 2 Hook（完了）**: `scripts/04`〜`09_phase2_twostage_and_catalog.py` により 3D 正20面体準結晶近似（Bergman 1/1 純 FK ＋ 6D C&P 2/1 / Mackay / Tsai 非 FK）および Phase 3 結晶競合プールを `data/phase2_master_catalog.json`・`data/phase2_structures/*.json` へカタログ化。
+- **Phase 3 Hook（次フェーズ）**: `data/phase2_structures/*.json` の各骨格・ケージ中心を `vdwp.cage` (`M2026C-v3`) へ渡し、`M2026D` の46種実在ゲストライブラリ＋連続仮想ゲスト空間上で大ポテンシャル競合ギャップ $\Delta\Phi_{\mathrm{comp}}$ を最小化する。
