@@ -22,4 +22,5 @@
 
 - **Phase 1 Hook（完了）**: `scripts/01_phase1_nonfk_diagnostics.py`, `02_phase1_unified_model.py`, `mw_relax.py`, `03_phase1b_expanded_and_www.py` により `P0`/`P0b` 統一式と適用限界を確定。
 - **Phase 2 Hook（完了）**: `scripts/04`〜`09_phase2_twostage_and_catalog.py` により 3D 正20面体準結晶近似（Bergman 1/1 純 FK ＋ 6D C&P 2/1 / Mackay / Tsai 非 FK）および Phase 3 結晶競合プールを `data/phase2_master_catalog.json`・`data/phase2_structures/*.json` へカタログ化。
-- **Phase 3 Hook（次フェーズ）**: `data/phase2_structures/*.json` の各骨格・ケージ中心を `vdwp.cage` (`M2026C-v3`) へ渡し、`M2026D` の46種実在ゲストライブラリ＋連続仮想ゲスト空間上で大ポテンシャル競合ギャップ $\Delta\Phi_{\mathrm{comp}}$ を最小化する。
+- **Phase 3 Hook（完了）**: `scripts/10_phase3_cage_library_6d.py`・`11_phase3_inverse_design.py` により 12骨格×42対称ケージ軌道×50ゲストの6D `vdwp.cage` 自由エネルギー行列、YK重心No-Go定理、仮想＆実在325二成分 PR-EOS+VLE 逆設計を完了（`data/phase3_cage_free_energies_6d.json`, `data/phase3_inverse_design_results.json`）。
+- **Phase 4 Hook（次フェーズ — Native-First Phase 2B→2C）**: Phase 1〜3 の確定発見（統一空骨格歪み理論 `P0`/`P0b`、3D正20面体双対生成＋二段階Pachner、YK重心No-Go定理＆異方ダイマー分裂、非FK超大型ケージ設計則と `NON+22DMB`/`HS3`/`SGT` 安定ウィンドウ）を `claims.yaml` と `tests/test_claims.py` へ固定し、必要に応じて `NON+22DMB` 等の NPT-MD 検証を経て日英論文レンダリングへ進む。

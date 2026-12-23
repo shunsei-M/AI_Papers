@@ -154,4 +154,19 @@ $$\Delta\Phi_{\mathrm{comp}}(\alpha^*; \mathbf{g}, T, P, \mathbf{y}) \equiv \Phi
 
 逆設計問題は以下の2段階で解く：
 1. **連続仮想ゲスト逆設計**: ゲスト特徴パラメータ $\mathbf{g} = \{(\sigma_k, \varepsilon_k, \text{形状異方性}, \text{双極子})\}$ および熱力学状態 $(T, P, \mathbf{y})$ について $\min \Delta\Phi_{\mathrm{comp}}$ を探索し、$\alpha^*$ を安定化させるために必要な **理論的ゲスト要件（サイズ比・立体選択性・臨界温度 $T_c$ 制約）** を抽出する。
-2. **実在低反応性分子スクリーニング**: `M2026D` の46種実在分子ライブラリ＋大型 sH ゲスト群＋小ケージヘルパーガス群の全単一・二成分・三成分組合せ上で PR-EOS VLE 下凸包込みで $\Delta\Phi_{\mathrm{comp}}$ を評価し、**実験的に合成可能な候補系と相安定ウィンドウ**を特定する（あるいは No-Go 境界を定量証明する）。
+2. **実在低反応性分子スクリーニング**: `M2026D` の低 $T_c$ 分子ライブラリ＋小型ヘルパーガス群＋大型 `sH`/クラスラシルゲスト群（全26実在分子・全325二成分組合せ）上で PR-EOS VLE 下凸包込みで $\Delta\Phi_{\mathrm{comp}}$ を評価し、**実験的に合成可能な候補系と相安定ウィンドウ**を特定する（あるいは No-Go 境界を定量証明する）。
+
+### 5.1 Phase 3 で証明・検証した YK 重心 No-Go 定理と非FK脱出則
+
+1. **純 FK 3D 正20面体準結晶の YK 重心 No-Go 定理（`Bergman_1_1_FK` 厳密証明）**:
+   任意の純 FK 骨格のケージ組成ベクトル $\boldsymbol{\alpha} = (\alpha_{12}, \alpha_{14}, \alpha_{15}, \alpha_{16})$ は基本結晶 $\{\mathrm{CS1}, \mathrm{CS2}, \mathrm{HS1}\}$ の凸結合（YK 単体）に拘束される。特に 3D 正20面体近似 `Bergman_1_1_FK`（$Im\bar{3}$, $N_w=460$, 81ケージ）は厳密に `CS2`–`HS1` 辺上に位置する：
+   $$\boldsymbol{\alpha}(\mathrm{Bergman}) = \frac{17}{23}\,\boldsymbol{\alpha}(\mathrm{CS2}) + \frac{6}{23}\,\boldsymbol{\alpha}(\mathrm{HS1})$$
+   したがって、**ケージ移行可能性（cage transferability）近似のもとでは**、任意成分数・任意 $(T, P)$・任意力場に対し、占有安定化項も同一の凸結合となる：
+   $$\Delta\mu_{\mathrm{occ}}^{\mathrm{trans}}(\mathrm{Bergman}) = \frac{17}{23}\,\Delta\mu_{\mathrm{occ}}(\mathrm{CS2}) + \frac{6}{23}\,\Delta\mu_{\mathrm{occ}}(\mathrm{HS1})$$
+   一方、空骨格化学ポテンシャル $\mu_e(\mathrm{Bergman})$ は Phase 1 の双調和転傾歪み $S_{\mathrm{bih}}$ により弦 $\frac{17}{23}\mu_e(\mathrm{CS2}) + \frac{6}{23}\mu_e(\mathrm{HS1})$ より **`+0.356 kJ/mol`** 高い。ゆえに移行可能近似では全熱力学空間で **厳密 No-Go** である。
+2. **異方性ゲストによる 6D Wyckoff 分裂（唯一の FK 脱出レバー）**:
+   全原子 6D `vdwp.cage` 検証（`scripts/10`・`11`）の結果、**球対称仮想ゲスト**（$\sigma = 3.2\text{–}6.8\,\text{\AA}$）の Wyckoff 分裂利得 $\delta\mu_{\mathrm{split}} = \Delta\mu_{\mathrm{occ}}^{\mathrm{6D}}(\mathrm{Bergman}) - [\frac{17}{23}\Delta\mu_{\mathrm{occ}}^{\mathrm{6D}}(\mathrm{CS2}) + \frac{6}{23}\Delta\mu_{\mathrm{occ}}^{\mathrm{6D}}(\mathrm{HS1})]$ は厳密に $\ge 0.000\,\mathrm{kJ/mol}$（No-Go 定理を 4 桁で確認）。対照的に、**棒状回転楕円体ダイマー（`VDIM_L3.4`）** は `Bergman` の異方性 $5^{12}6^4$ 軌道を選択的に安定化して $\delta\mu_{\mathrm{split}} = -0.566\,\mathrm{kJ/mol}$ と弦ペナルティを突破し、全球競合ギャップを `+0.438 → +0.195 kJ/mol` まで半減させる。ただし端点結晶（`CS2` または `HS1` 単独）には及ばず、全26実在分子・325二成分 PR-EOS+VLE 探索でも最小ギャップは `+0.325 kJ/mol`（`Ar + cC6H12`, 250 K で `+0.309 kJ/mol`）に留まる。
+3. **非FK 骨格による YK 単体脱出と巨大ケージ密度の設計則**:
+   4員環を含む非FK 骨格は YK 単体の外へ脱出できるが、空骨格の4員環角曲げ税（$\Delta E^0 \approx +0.74\text{〜}+3.44\,\mathrm{kJ/mol}$）を返済するためには、**4員環が FK 競合相を立体排除する超大型ケージ（$R_{\mathrm{inscr}} \ge 4.6\text{–}5.3\,\text{\AA}$）を高密度（$\alpha_{\mathrm{giant}} \ge 0.06\,\text{ケージ}/\mathrm{H_2O}$）で形成すること**が必須条件である：
+   - **成功（$\Delta\Phi_{\mathrm{comp}} < 0$）**: `HS3/sH`（$R=4.97\,\text{\AA}, \alpha=0.029$, ヘルパー必須：実在 `Ar+22DMB` `-0.113`, `Ar+MCH` `-0.069`, `Ar+adamantane` `-0.424 kJ/mol`）、`NON`（$R=4.56\,\text{\AA}, \alpha=0.091$, ヘルパー不要：純液体 `22DMB` 単独で `-0.459 kJ/mol`＠2000 bar / 250 K `-0.538 kJ/mol`）、`SGT`（$R=5.28\,\text{\AA}, \alpha=0.0625$, 仮想 $\sigma=6.8\,\text{\AA}$ で `-1.310 kJ/mol`・実在 `CH4+adamantane` 250 K で `-0.026 kJ/mol`）。
+   - **失敗（No-Go）**: 6D射影・Mackay 非FK 3D準結晶近似（`Icos21_F_r1.35_2S`, `Mackay_1_1_2S`）は 4員環が中径ケージ（$R_{\mathrm{inscr}} \le 4.16\,\text{\AA}$）に分散するのみで超大型ケージを形成しないため、仮想最適ゲストでも `+1.53`〜`+2.12 kJ/mol`（実在 `+2.46`〜`+3.22 kJ/mol`）の熱力学障壁が残る。

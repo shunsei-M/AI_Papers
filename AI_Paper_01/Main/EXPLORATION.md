@@ -35,7 +35,7 @@
 | **Phase 0（完了）** | `AI_Paper_01` 立ち上げ、核数式・引用リンク集約、先行リポジトリ（`M2026F`, `vdwp`, `M2026C/D`）の手元再現 | ✅ `fetch_refs.sh` 全10リポジトリ取得完了、`M2026F` `unittest` 7/7 PASS (0.059 s) |
 | **Phase 1（完了 — 1A＋1B 停止線到達）** | 非FK・4/7員環・パッカリングを含む拡張空骨格ベンチマーク構築と一般化グラフ弾性モデル確立 | ✅ `P0`/`P0b`（1係数・零ハイパラ）で20群LOGO-CV 3.4倍改善＋新規21非FK骨格ゼロ再フィット外部検証完了＋`mw_relax.py` (0.0000 kJ/mol一致, 0.1–0.7 s/構造)＋Phase 2 スクリーニングゲート($\rho=0.789\text{–}0.919$)確認。これ以上の Phase 1 深掘りは行わず Phase 2 へ移行 |
 | **Phase 2（完了）** | 3D正20面体準結晶近似骨格（6Dカット＆射影 / クラスター双対）＆新規非FK骨格の自動生成・選抜 | ✅ 全6種の4配位完全・厳密無分極（`Dip/N=0.0000`）3D正20面体骨格（純FK `Bergman_1_1_FK`＋非FK 6D 2/1 / Mackay / Tsai 5種）＋Phase 3 結晶競合プール10種を `data/phase2_master_catalog.json`・`data/phase2_structures/*.json` へ格納完了 |
-| **Phase 3** | `vdwp.cage` による6Dケージ自由エネルギー計算・仮想＆実在ゲスト逆設計・全競合相との大ポテンシャル比較 | PR-EOS VLE 込みで安定ウィンドウ候補（または厳密な No-Go 境界）を定量確定 |
+| **Phase 3（完了）** | `vdwp.cage` による6Dケージ自由エネルギー計算・仮想＆実在ゲスト逆設計・全競合相との大ポテンシャル比較 | ✅ 12骨格×42対称軌道×50ゲスト×4温度の6D積分完了。YK重心No-Go定理＋異方ダイマー分裂（`Bergman`）、非FK超大型ケージ脱出（`HS3`/`NON`/`SGT` 安定化ウィンドウ確定＋$\pm 0.20$ kJ/mol 感度検証）、非FK 3D準結晶の定量No-Go境界を確定 |
 | **Phase 4** | 最有望候補の NPT-MD 安定性検証 → `claims.yaml`＋`tests/test_claims.py` 固定 → 敵対的AI査読 → 論文レンダリング＆SWHIDアーカイブ | 全自動テスト通過・日英TeX同期・異種AI査読指摘全件解決 |
 
 ---
@@ -85,3 +85,21 @@
     4. **同時 $q=4$ 斥力は終端で微小数の $q=3$ を残す (`08`)**: 解決：Stage A（$q\le 4$ TCP 指向）→ Stage B（純 $q=3$ 消去）の二段階分割＋不収束時純 $q=3$ フォールバック（`09`）。
     5. **緩和後ケージ中心のドリフトと Nelder–Mead 初期単体サイズ**: 未緩和ケージ中心をそのまま使うと最近接酸素距離が $2.06\,\text{\AA}$ と過小評価され、さらに `scipy.optimize.minimize(..., method="Nelder-Mead")` に原点 `np.zeros(3)` を無指定で渡すと初期ステップが $0.00025\,\text{\AA}$ に固定される。明示的 `initial_simplex`（$0.6\,\text{\AA}$）を与えて真の Chebyshev 内接球中心を再計算し、全6骨格の物理的内接半径（$3.25\text{–}4.30\,\text{\AA}$）を確定した。
   - *Next action*: **Phase 3（`vdwp.cage` 全原子6Dケージ自由エネルギー積分＆ゲスト逆設計）** へ移行。`vdwp` のインポートは既に検証済み。まずは `Bergman_1_1_FK`＋上位3D正20面体非FK（`Icos21_F_r1.35_2S`, `Mackay_1_1_2S`）＋上位結晶非FK（`sV, HS3, NON, DDR, SGT, dtc`）に対し、全競合相（`CS2, CS1, TS1, HS1`, 氷/液水）との大ポテンシャルギャップ $\Delta\Phi_{\mathrm{comp}}$ を連続仮想ゲスト＆`M2026D` 46種実在分子ライブラリで最適化する。
+
+- **2026-12-23 (Phase 3 完了 — 全原子 6D `vdwp.cage` 逆設計・YK 重心 No-Go 定理検証・非FK 安定ウィンドウ確定)**:
+  - **計算基盤 (`scripts/10_phase3_cage_library_6d.py`, `11_phase3_inverse_design.py`)**: 12骨格（FK 4種 `CS2, CS1, TS1, HS1`＋六方FK `sV`＋非FK結晶 4種 `HS3, NON, DDR, SGT`＋3D正20面体準結晶 3種 `Bergman_1_1_FK, Icos21_F_r1.35_2S, Mackay_1_1_2S`）の全42対称ケージ軌道に対し、0 K mW 緩和格子を厳密な273 K TIP4P/Ice スケール（$s=1.037062$）へ写像し、無分極 Bernal–Fowler TIP4P/Ice 水分子配置＋3D周期 Ewald＋6D Sobol QMC（`vdwp.cage`）で **50ゲスト（連続仮想球20種＋棒状ダイマー4種＋実在分子26種）×4温度（250, 260, 273.15, 285 K）** の厳密ケージ自由エネルギー行列を構築（`data/phase3_cage_free_energies_6d.json`, 551.9 s）。続いて全325二成分実在分子対の PR-EOS＋厳密下凸包 VLE 探索および感度検証を実施（`data/phase3_inverse_design_results.json`, `fig4`, `fig5`）。
+  - **発見7（純 FK 3D 正20面体 `Bergman_1_1_FK` の YK 重心 No-Go 定理と異方性ダイマー分裂）**:
+    - `Bergman_1_1_FK` は $\frac{17}{23}\mathrm{CS2} + \frac{6}{23}\mathrm{HS1}$ 上に位置し、空骨格の弦ペナルティは `+0.3560 kJ/mol`。
+    - 球対称仮想ゲストでは 6D Wyckoff 分裂利得 $\delta\mu_{\mathrm{split}} \ge +0.0001\,\mathrm{kJ/mol}$（厳密 No-Go）。一方、**棒状回転楕円体ダイマー `VDIM_L3.4`** は異方性 $5^{12}6^4$ 軌道を選択的に安定化して $\delta\mu_{\mathrm{split}} = -0.5658\,\mathrm{kJ/mol}$ を叩き出し、全 FK 競合相に対するギャップを `+0.438 → +0.195 kJ/mol` まで半減させた。
+    - 実在26分子・325二成分 PR-EOS+VLE 探索では最良の `Ar+cC6H12` でも `+0.325 kJ/mol`（250 K: `+0.309`, `-0.20` 感度でも `+0.125`）であり、**既知の低反応性単純分子では純 FK 3D 正20面体準結晶は熱力学的 No-Go（ただし強異方性ゲストによる `+0.20 kJ/mol` 級の準安定・速度論的合成圏）** であることを定量証明。
+  - **発見8（非FK 骨格による YK 単体脱出：`HS3/sH`, `NON`, `SGT` の熱力学的基底状態ウィンドウ）**:
+    - 連続仮想ゲスト逆設計（`CH4` 10 MPa ヘルパー併用）において、$\sigma_{\mathrm{large}} = 3.2\text{–}6.8\,\text{\AA}$ の1枚の相図上に **7つの結晶相（`CS1, CS2, HS1, sV, HS3, NON, SGT`）** が熱力学的基底状態として整然と現れることを実証（`fig5(a)`）。
+    - **`HS3` (`sH`)**: ヘルパーガス必須（純 `+0.508` → `+CH4` `-0.783 kJ/mol`）。実在液体/気体二成分でも `Ar+22DMB` (`-0.113`), `Ar+MCH` (`-0.069`), `Ar+adamantane` (`-0.424 kJ/mol`, $\pm 0.20$ 感度で `-0.624`〜`-0.224` 全域安定) と実験事実を完全再現。
+    - **`NON`（非FK クラスラシル、$\Delta E^0 = +1.733\,\mathrm{kJ/mol}$, 巨大20面体密度 `0.0909` = `sH` の 3.1倍）**: 仮想 `-1.311 kJ/mol`、さらに **実在液体 `22DMB`（ネオヘキサン, $T_m=174\,\mathrm{K}$）単独でヘルパーガス無しに `-0.459 kJ/mol`（2000 bar, 273 K）／`-0.231 kJ/mol`（1500 bar, $\pm 0.20$ 感度全域安定）／`-0.538 kJ/mol`（250 K）** を達成！ ヘルパーガスを加えると `HS3` が勝つ一方、**純液体ネオヘキサン高圧系では `NON` が `sH`・全 FK・水/氷すべてに勝つ** という明確な予測を得た。
+    - **`SGT`（非FK クラスラシル、$\Delta E^0 = +2.334\,\mathrm{kJ/mol}$, 超大型20面体 $R_{\mathrm{inscr}}=5.28\,\text{\AA}$, 密度 `0.0625` = `sH` の 2.1倍）**: 仮想 $\sigma=6.8\,\text{\AA}$ で **`-1.310 kJ/mol`** の広大な安定ウィンドウを開き、実在 `CH4+adamantane`（250 K, 1500 bar）で `-0.026 kJ/mol` に到達（ただし下記注意点あり）。
+  - **発見9（非FK 3D準結晶近似 `Icos21`・`Mackay` の No-Go 境界と構造設計則）**:
+    - `Icos21_F_r1.35_2S`（仮想 `+1.533`, 実在 `+2.460 kJ/mol`）および `Mackay_1_1_2S`（仮想 `+2.123`, 実在 `+3.222 kJ/mol`）は明確な No-Go。原因は4員環が中径ケージ（$R_{\mathrm{inscr}}\le 4.16\,\text{\AA}$）に分散するのみで FK 相を立体排除する超大型ケージを形成しない点にあり、「**非FK 4員環コストを回収する設計則：$R_{\mathrm{inscr}} \ge 4.6\text{–}5.3\,\text{\AA}$ かつ $\alpha_{\mathrm{giant}} \ge 0.06\,\text{ケージ}/\mathrm{H_2O}$**」を定量確立した。
+  - **重要な注意点・誠実な限界（`non_claims` 候補として明記）**:
+    1. **固体ゲストの融解フガシティ補正**: `adamantane`（$T_m = 543\,\mathrm{K}$）は 273 K で結晶固体であるため、PR-EOS 液体枝フガシティは真の固体フガシティを過大評価する。したがって `SGT` の実験的実現には、同等サイズ（$\sigma \approx 6.5\text{–}6.8\,\text{\AA}$）かつ低融点の液状球状ゲスト（例：分岐パーフルオロアルカンや低融点ビシクロ／アダマンタン誘導体）の選定、または超臨界・高圧溶媒条件での評価が不可欠（一方 `NON` の `22DMB` [$T_m=174\,\mathrm{K}$] および `HS3` の `22DMB`/`MCH` [$T_m=147\,\mathrm{K}$] は273 Kで完全な液体でありこの問題はない）。
+    2. **剛体格子・空骨格 $\mu_e$ の外挿**: 新規非FK・3D準結晶の空骨格 $\mu_e$ は mW 0 K 差分から TIP4P/Ice へ写像しており、$\pm 0.20\,\mathrm{kJ/mol}$ の感度解析で `HS3`・`NON` の安定性と `Bergman`/`Icos21`/`Mackay` の No-Go が不変であることを確認済み。最終確認には Phase 4 での直接 TIP4P/Ice NPT-MD 緩和およびゲスト包接による格子膨張評価が望ましい。
+  - *Next action*: **Phase 4（Phase 2B 仕様固定 `claims.yaml`＋`tests/test_claims.py` 作成 → オプションで最有望候補 `NON+22DMB` / `Bergman` の TIP4P/Ice NPT-MD 検証 → 敵対的AI査読 → 日英論文執筆＆SWHIDアーカイブ）** へ移行可能。
