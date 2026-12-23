@@ -78,6 +78,14 @@ $$E^0(\mathcal{G}) = E_{\mathrm{Ih}} + K_{3b}\,B_{\mathrm{eff}}(\mathcal{G}) + k
 - **Stillinger–Weber mW の解析的剛性**: $K_{3b}^{\mathrm{mW}} = 6 \lambda \epsilon \exp\!\left(\frac{2\gamma}{r_0/\sigma - a}\right) = 104.12\,\mathrm{kJ\,mol^{-1}}$（85構造 OLS 傾き $98.25\text{–}99.18\,\mathrm{kJ\,mol^{-1}}$ と5%以内で第一原理一致）。
 - **検証実績（`scripts/02_phase1_unified_model.py`, 全85構造 = 74 FK + 11 non-FK＋未学習7準結晶近似）**:
   - ハイパーパラメータ零・フィット定数わずか1個（$k_{\mathrm{bih}}$）で、全85構造 $R^2 = 0.916\text{–}0.928$、厳密な20群 LOGO-CV RMSE = $0.190\text{–}0.205\,\mathrm{kJ\,mol^{-1}}$（`M2026F` $0.652$ の 3.4倍改善）、FK 14群 LOGO-CV = $122.5\text{–}133.8\,\mathrm{J\,mol^{-1}}$（`M2026F` $138.3$ を上回る）、未学習7準結晶近似 MAE = $20.4\text{–}35.8\,\mathrm{J\,mol^{-1}}$、Laves 5多型単調性および Stampfli 12回対称順序を厳密保持。
+- **Phase 1B 外部検証と適用限界の確定（`scripts/03_phase1b_expanded_and_www.py`, 重複除外済み新規21非FK骨格）**:
+  - **2体 vs 3体分解（`mw_relax.py`：LAMMPS 10構造と `0.0000 kJ/mol` 一致）**: クラスレート／通常ゼオライト領域では $E_{2b} \approx -51.75\text{–}-51.85\,\mathrm{kJ\,mol^{-1}}$ でほぼ一定であり、多型間エネルギー差の 95–100% が純粋な3体角曲げ $E_{3b}$ に由来する。
+  - **適用領域（クラスレート適合非FK・単4員環ゼオライト）**: 未学習の新規 `GenIce3` 骨格（`sV`, `dtc`, `IWV`, `c2te`, `MAR`, `LTA`）に対し、再フィット零の `P0b` が誤差 `-0.008`〜`-0.533 kJ/mol` で外挿成功（一方 `M2026F` 平面1pは全21構造で RMSE `5.685 kJ/mol`, $\rho=-0.108$ に崩壊）。未緩和座標 `Raw P0` でも順位相関 $\rho = 0.789$（4/5 Top-5一致）を示し、Phase 2 のゼロMD一次選抜器として十分な性能を確認。
+  - **明確な物理的適用限界（`non_claims` 候補）**:
+    1. **高密度氷・非結合第2近接侵入領域**（`ice2`, `ice12`, `c1te`, `PCOD8007225`, `PCOD8301974`）：非水素結合第2近接分子が mW カットオフ（$r_{\mathrm{cut}}=4.3065\,\text{\AA}$）内へ侵入し、$E_{2b} \approx -58\text{〜}-66\,\mathrm{kJ\,mol^{-1}}$・$E_{3b} \approx +10\text{〜}+19\,\mathrm{kJ\,mol^{-1}}$ となる領域。
+    2. **二重4員環（D4R 立方体）高歪みゼオライト**（`FAU`, `EMT`, `RHO`, `BSV`, `ACO`）：4員環対角線 $\sqrt{2}r_0 \approx 3.80\,\text{\AA} < 4.31\,\text{\AA}$ が頂点あたり3本集積し、2体伸縮（$+1\text{〜}+2\,\mathrm{kJ\,mol^{-1}}$）と極端な3体歪み（$+7\text{〜}+11\,\mathrm{kJ\,mol^{-1}}$）が生じる（いずれも `Ih` より $+8\text{〜}+13\,\mathrm{kJ\,mol^{-1}}$ 高く、ハイドレート候補圏外）。
+    3. **環平均角近似の天井（`ice17`/`PCOD8204698`）**: ねじれた大環（8〜10員環）では平均角が $\theta_{\mathrm{tet}}$ でも環内個々の結合角分散が残るため $+0.5\text{〜}+0.8\,\mathrm{kJ\,mol^{-1}}$ の残差が残る。
+  - **個別環パッカリング曲率 $\tilde{S}_{\mathrm{bih}}$ の棄却**: WWW 4/7員環欠陥で7員環曲率のみを緩和すると 4/7 双極子相殺が壊れて**非遮蔽正モノポール**が生成され、誤差が `P0_scalar` (`1.13–2.15x`) より悪化 (`2.89–5.62x`) することを実証。スカラー幾何軟化 `P0` / `P0b` を Phase 1 最終モデルとして確定。
 
 ---
 

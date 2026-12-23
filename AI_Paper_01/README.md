@@ -1,6 +1,6 @@
 # AI_Paper_01: 3次元準結晶ハイドレート・非 Frank–Kasper 骨格の安定性予測とゲスト逆設計
 
-- **ステータス**: **Phase 1 一次突破完了（一般化空骨格エネルギー式 `P0`/`P0b` 検証済み）** / `agent-native-paper` Native-First Mode (Phase 2A)
+- **ステータス**: **Phase 1 完了（1A 統一モデル＋1B 外部検証・適用限界確定・`mw_relax.py` 構築）→ Phase 2 移行準備完了** / `agent-native-paper` Native-First Mode (Phase 2A)
 - **目的**:
   1. 松本研の最新理論 [`M2026F`](https://github.com/vitroid/M2026F)（6員環転傾線の双調和グラフ弾性）が明示した **非 Frank–Kasper（非FK）骨格および 4/7 員環・パッカリング領域の限界** を突破し、一般4配位クラスレート骨格の歪みエネルギー予測理論を構築する。
   2. 未踏課題である **3次元正20面体準結晶ハイドレート近似結晶** および新規非FK骨格を自動生成・高速選抜する。
@@ -20,8 +20,11 @@
 | [`references/REPOS_MANIFEST.yaml`](references/REPOS_MANIFEST.yaml) | **参照リポジトリ固定マニフェスト**：依存コードの URL・推奨タグ・コミット・SWHID・インストール手順 |
 | [`references/fetch_refs.sh`](references/fetch_refs.sh) | **ローカル参照取得スクリプト**：`references/_external/`（`.gitignore` 対象）へ主要公開リポジトリを shallow clone する補助スクリプト |
 | [`scripts/01_phase1_nonfk_diagnostics.py`](scripts/01_phase1_nonfk_diagnostics.py) | **Phase 1 初期診断**：非FK 11構造・WWW 16欠陥・FK 74構造の特徴量比較とモデル探索 |
-| [`scripts/02_phase1_unified_model.py`](scripts/02_phase1_unified_model.py) | **Phase 1 統一モデル検証**：解析的 mW 曲げ剛性＋幾何軟化双調和弾性（`P0`/`P0b`）の厳密20群 LOGO-CV、TIP4P/Ice 検証、診断図生成 |
-| [`figures/fig1_phase1_unified_strain.png`](figures/fig1_phase1_unified_strain.png) | Phase 1 3パネル診断図（FK+non-FKパリティ、LOGO-CV＆QC外挿、ゼロショットWWW欠陥比較） |
+| [`scripts/02_phase1_unified_model.py`](scripts/02_phase1_unified_model.py) | **Phase 1A 統一モデル検証**：解析的 mW 曲げ剛性＋幾何軟化双調和弾性（`P0`/`P0b`）の厳密20群 LOGO-CV、TIP4P/Ice 検証、診断図生成 |
+| [`scripts/mw_relax.py`](scripts/mw_relax.py) | **純Python mW 0 K 緩和器**：解析的力・ビリアル勾配による `L-BFGS-B` 三斜晶緩和（LAMMPS 10構造と `0.0000 kJ/mol` 一致、$E_{2b}/E_{3b}$ 正確分解） |
+| [`scripts/03_phase1b_expanded_and_www.py`](scripts/03_phase1b_expanded_and_www.py) | **Phase 1B 外部検証＆WWW反証**：重複除外済み新規21 `GenIce3` 非FK 骨格へのゼロ再フィット検証、WWW 4/7欠陥での `PerRing` 反証、Phase 2 未緩和スクリーニング検証 |
+| [`figures/fig1_phase1_unified_strain.png`](figures/fig1_phase1_unified_strain.png) | Phase 1A 3パネル診断図（FK+non-FKパリティ、LOGO-CV＆QC外挿、ゼロショットWWW欠陥比較） |
+| [`figures/fig2_phase1b_external_and_www.png`](figures/fig2_phase1b_external_and_www.png) | Phase 1B 2パネル診断図（新規21非FK骨格ゼロ再フィット外部検証、Phase 2 未緩和 vs 緩和スクリーニング） |
 
 ---
 
