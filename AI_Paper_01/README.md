@@ -14,7 +14,8 @@
 |---|---|
 | [`AGENTS.md`](AGENTS.md) / [`claims.yaml`](claims.yaml) | **Agent-Native 中核仕様**：Source-of-Truth 階層、仮定 `A1`–`A6`、モデル出処、定量主張 `C1`–`C6`、明示的非主張 `NC1`–`NC6` |
 | [`tests/test_claims.py`](tests/test_claims.py) | **自動検証スイート（7/7 PASS, 0.04 s）**：Python 標準ライブラリのみで `C1`–`C6`・メタデータ・日英 LaTeX 数値同期・LaTeX 構文衛生を検証 |
-| [`paper/AI_Paper_01-en.tex`](paper/AI_Paper_01-en.tex) & [`paper/AI_Paper_01-ja.tex`](paper/AI_Paper_01-ja.tex) | **日英同期 LaTeX 論文原稿**（[`paper/references.bib`](paper/references.bib), [`Makefile`](Makefile) 付き；Overleaf / TeX Live で即コンパイル可能） |
+| [`paper/AI_Paper_01-en.pdf`](paper/AI_Paper_01-en.pdf) / [`paper/AI_Paper_01-ja.pdf`](paper/AI_Paper_01-ja.pdf) | **v1.0 内部向け完成 PDF（日英同期）**：MacTeX 2026 ビルド・全ページ目視検証済み（英語 11 頁 / 日本語 10 頁） |
+| [`paper/AI_Paper_01-en.tex`](paper/AI_Paper_01-en.tex) & [`paper/AI_Paper_01-ja.tex`](paper/AI_Paper_01-ja.tex) | **日英同期 LaTeX ソース**（[`paper/references.bib`](paper/references.bib), [`Makefile`](Makefile) 付き） |
 | [`CITATION.cff`](CITATION.cff), [`codemeta.json`](codemeta.json), [`LICENSE`](LICENSE) | **引用・索引・ライセンス仕様**：CFF 1.2.0、CodeMeta 3.0、MIT / CC-BY-4.0 デュアルライセンス、`.github/ISSUE_TEMPLATE/` オープン査読テンプレート |
 | [`Main/THEORY_CORE.md`](Main/THEORY_CORE.md) | **研究の核となる数式集**：離散 Regge 曲率、パッカリング角・幾何軟化双調和弾性 $P_0/P_{0\mathrm{b}}$、二段階 Pachner 双対、YK 重心 No-Go 定理、大ポテンシャル逆設計 |
 | [`Main/EXPLORATION.md`](Main/EXPLORATION.md) | **探索ログ・ロードマップ（Phase 0〜4）**：検証仮説、既知の死路（`M2026F`/`M2026` からの引き継ぎ）、数値的注意点、フェーズごとの検証ゲート |

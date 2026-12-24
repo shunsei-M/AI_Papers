@@ -8,6 +8,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage{microtype}
+\emergencystretch=1.5em
 
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.85}
@@ -136,7 +137,7 @@ Figure~\ref{fig:p1a} summarizes the performance of the unified formula~\eqref{eq
   \label{fig:p1a}
 \end{figure}
 
-External zero-refit validation on 21 deduplicated unseen \texttt{GenIce3}~\cite{matsumoto2026genice3} non-FK topologies (Figure~\ref{fig:p1b}) confirms both accuracy and screening utility: whereas planar \texttt{M2026F} collapses to RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$ (Spearman $\rho = -0.108$), zero-refit $P_0/P_{0\mathrm{b}}$ tracks open non-FK clathrates and single-4-ring zeolites (\texttt{sV}, \texttt{dtc}, \texttt{IWV}, \texttt{MAR}, \texttt{LTA}, \texttt{c2te}) within $-0.008$ to $-0.533\,\mathrm{kJ\,mol^{-1}}$ ($\rho = 0.701\text{--}0.703$), and unrelaxed coordinate screening (\texttt{Raw P0}) reaches $\rho = 0.789$ with 4/5 Top-5 overlap. Exact $E_{2b}+E_{3b}$ decomposition proves that polymorph energy differences across the clathrate/zeolite window originate 95--100\% from three-body angular strain ($E_{2b} \approx -51.75\text{--}-51.85\,\mathrm{kJ\,mol^{-1}}$). Crucially, direct tests on four relaxed \texttt{CS2}/\texttt{CS1} WWW 4/7-ring defects \emph{falsify} graph-level per-ring puckered curvature attenuation (\texttt{PerRing}): attenuating seven-ring curvature alone destroys local 4/7 dipole cancellation and creates an unscreened positive monopole that inflates biharmonic energy to $2.89\text{--}5.62\times$ the true defect energy, whereas scalar geometric softening ($P_0$) remains within $1.13\text{--}2.15\times$.
+External zero-refit validation on 21 deduplicated unseen \texttt{GenIce3}~\cite{matsumoto2026genice3} non-FK topologies (Figure~\ref{fig:p1b}) confirms both accuracy and screening utility: whereas planar \texttt{M2026F} collapses to RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$ (Spearman $\rho = -0.108$), zero-refit $P_0/P_{0\mathrm{b}}$ tracks open non-FK clathrates and single-4-ring zeolites (\texttt{sV}, \texttt{dtc}, \texttt{IWV}, \texttt{MAR}, \texttt{LTA}, \texttt{c2te}) within $-0.008$ to $-0.533\,\mathrm{kJ\,mol^{-1}}$ ($\rho = 0.701\text{--}0.703$), and unrelaxed coordinate screening (\texttt{Raw P0}) reaches $\rho = 0.789$ with 4/5 Top-5 overlap. Exact $E_{2b}+E_{3b}$ decomposition proves that polymorph energy differences across the clathrate/zeolite window originate 95--100\% from three-body angular strain ($E_{2b} \approx -51.75\text{ to }-51.85\,\mathrm{kJ\,mol^{-1}}$). Crucially, direct tests on four relaxed \texttt{CS2}/\texttt{CS1} WWW 4/7-ring defects \emph{falsify} graph-level per-ring puckered curvature attenuation (\texttt{PerRing}): attenuating seven-ring curvature alone destroys local 4/7 dipole cancellation and creates an unscreened positive monopole that inflates biharmonic energy to $2.89\text{--}5.62\times$ the true defect energy, whereas scalar geometric softening ($P_0$) remains within $1.13\text{--}2.15\times$.
 
 \begin{figure}[t]
   \centering
@@ -154,7 +155,8 @@ Table~\ref{tab:p2} and Figure~\ref{fig:p2} present the six intact, strictly four
   \centering
   \caption{Verified Phase~2 catalog of intact, strictly four-coordinated, zero-dipole ($\mathrm{Dip}/N_w < 10^{-4}$) 3D icosahedral quasicrystal clathrate approximants (mW 0~K relaxed; $R_{\mathrm{inscr}}$ on 0~K mW scale).}
   \label{tab:p2}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
   \begin{tabular}{llrrrrrrrr}
     \toprule
     Framework & Type ($q_4$) & $N_w$ & Cages & $Q_6$ & $E^0_{\mathrm{mW}}$ & $\Delta E^0_{\mathrm{CS2}}$ & $V_w$ & $P_0$ err & $R_{\mathrm{inscr}}$ (\AA) \\
@@ -206,10 +208,12 @@ Breaking out of the YK simplex opens dramatic thermodynamic ground-state windows
   \centering
   \caption{Phase~3 grand-potential competition results across target frameworks ($\dPhi < 0$ denotes global thermodynamic ground state vs.\ all 11 other frameworks and water/ice; $T=273.15\,\mathrm{K}$ unless noted; $R_{\mathrm{inscr}}$ on 273~K TIP4P/Ice scale).}
   \label{tab:p3}
-  \small
-  \begin{tabular}{lrrrrrrr}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrrrrlr}
     \toprule
-    Target & $\Delta E^0_{\mathrm{mW}}$ & $R_{\mathrm{inscr}}^{\max}$ (\AA) & $\alpha_{\mathrm{giant}}$ & Virt.\ $\dPhi$ & Real PR-EOS $\dPhi$ & Best Real System & 250~K $\dPhi$ \\
+    Target & $\Delta E^0_{\mathrm{mW}}$ & $R_{\mathrm{inscr}}^{\max}$ (\AA) & $\alpha_{\mathrm{giant}}$ & Virt.\ $\dPhi$ & Real $\dPhi$ & Best Real System & 250~K $\dPhi$ \\
     \midrule
     \texttt{HS3} (sH)           & $+0.743$ & 4.97 & 0.0294 & $-0.783$ & $-0.424$ & \texttt{Ar+Ada} (\texttt{Ar+22DMB}: $-0.113$) & $-0.518$ \\
     \texttt{NON}                & $+1.733$ & 4.56 & 0.0909 & $-1.311$ & $-0.459^\dagger$ & Pure \texttt{22DMB} ($-0.231$ @ 1500 bar) & $-0.538$ \\
@@ -220,7 +224,7 @@ Breaking out of the YK simplex opens dramatic thermodynamic ground-state windows
     \texttt{Mackay\_1\_1\_2S}   & $+3.442$ & 4.16 & 0.0000 & $+2.123$ & $+3.222$ & \texttt{CF3Br+SO2F2} & $+2.911$ \\
     \bottomrule
     \multicolumn{8}{l}{\footnotesize $^\dagger$Pure high-pressure PR-EOS at 2000 bar; $^*$unconstrained binary \texttt{VLJ\_s4.0\_e350+VDIM\_L3.4} ($+0.243$ with \texttt{CH4}).}
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 Full real-molecule PR-EOS + lower convex-hull VLE screening across all 26 pure guests and 325 binary pairs (Figure~\ref{fig:p3_nonfk}b) reveals three decisive findings:

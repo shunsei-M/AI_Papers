@@ -1,4 +1,7 @@
-.PHONY: test validate paper-en paper-ja paper
+PATH := /Library/TeX/texbin:$(PATH)
+export PATH
+
+.PHONY: test validate paper-en paper-ja paper clean-aux
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -20,3 +23,6 @@ paper-ja:
 		&& lualatex -interaction=nonstopmode AI_Paper_01-ja.tex
 
 paper: paper-en paper-ja
+
+clean-aux:
+	rm -f paper/*.aux paper/*.bbl paper/*.blg paper/*.log paper/*.out paper/*.toc paper/*.fls paper/*.fdb_latexmk

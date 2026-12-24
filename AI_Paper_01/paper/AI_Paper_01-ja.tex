@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{ltjsarticle}
 
-\usepackage[margin=2.4cm]{geometry}
+\usepackage[margin=2.25cm]{geometry}
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -144,7 +144,8 @@ FK 競合 4 相（\texttt{CS2}, \texttt{CS1}, Wyckoff 8i/8j 分離済み \texttt
   \centering
   \caption{Phase~2 で確定した完全 4 配位・厳密無分極（$\mathrm{Dip}/N_w < 10^{-4}$）3D 正 20 面体準結晶クラスレート 6 骨格（mW 0~K 緩和値；$R_{\mathrm{inscr}}$ は 0~K mW スケール）。}
   \label{tab:p2}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
   \begin{tabular}{llrrrrrrrr}
     \toprule
     骨格名 & 種別 ($q_4$) & $N_w$ & ケージ & $Q_6$ & $E^0_{\mathrm{mW}}$ & $\Delta E^0_{\mathrm{CS2}}$ & $V_w$ & $P_0$ 誤差 & $R_{\mathrm{inscr}}$ (\AA) \\
@@ -196,8 +197,10 @@ YK 単体の外へ脱出することで、連続仮想ゲスト相図（$\sigma_
   \centering
   \caption{Phase~3 大ポテンシャル相競合結果（$\dPhi < 0$ が全 11 競合相＋水／氷に対する一意の基底状態；特記なき限り $T=273.15\,\mathrm{K}$；$R_{\mathrm{inscr}}$ は 273~K TIP4P/Ice スケール）。}
   \label{tab:p3}
-  \small
-  \begin{tabular}{lrrrrrrr}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrrrrlr}
     \toprule
     標的骨格 & $\Delta E^0_{\mathrm{mW}}$ & $R_{\mathrm{inscr}}^{\max}$ (\AA) & $\alpha_{\mathrm{giant}}$ & 仮想 $\dPhi$ & 実在 $\dPhi$ & 最良実在系 & 250~K $\dPhi$ \\
     \midrule
@@ -210,7 +213,7 @@ YK 単体の外へ脱出することで、連続仮想ゲスト相図（$\sigma_
     \texttt{Mackay\_1\_1\_2S}   & $+3.442$ & 4.16 & 0.0000 & $+2.123$ & $+3.222$ & \texttt{CF3Br+SO2F2} & $+2.911$ \\
     \bottomrule
     \multicolumn{8}{l}{\footnotesize $^\dagger$2000 bar 純成分 PR-EOS；$^*$非拘束二成分 \texttt{VLJ\_s4.0\_e350+VDIM\_L3.4}（\texttt{CH4} 併用で $+0.243$）。}
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 全 26 純成分・全 325 二成分 PR-EOS＋厳密 VLE 探索（図~\ref{fig:p3_nonfk}b）から以下 3 点が確定した。
