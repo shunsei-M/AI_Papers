@@ -1,0 +1,295 @@
+# Machine-Readable Scientific Claims & Provenance Specification for AI_Paper_01
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "AI_Paper_01"
+  title: "Framework Strain, Icosahedral Quasicrystal Approximants, and Guest Inverse Design Beyond the Frank-Kasper Simplex in Clathrate Hydrates"
+  title_ja: "包接水和物における非 Frank--Kasper 骨格歪み理論・3次元正20面体準結晶近似の創製およびゲスト逆設計"
+  version: "1.0.0"
+  authors:
+    - "Shunsei-M"
+  repository_url: "https://github.com/shunsei-M/AI_Papers"
+  manuscripts:
+    en: "paper/AI_Paper_01-en.tex"
+    ja: "paper/AI_Paper_01-ja.tex"
+  dependencies:
+    - name: "M2026F"
+      repository: "https://github.com/vitroid/M2026F"
+      tag: "v1.0"
+      swhid: "swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25"
+      role: "Baseline 75 FK + 7 QC + 12 non-FK + 16 WWW defect benchmarks and biharmonic graph elasticity"
+    - name: "vdwp"
+      repository: "https://github.com/vitroid/vdwp"
+      tag: "M2026C-v3"
+      swhid: "swh:1:rel:89be66e116036a6e6a7180c240c8b023447b4764"
+      role: "Atomistic 6D Sobol QMC cage free-energy integration (vdwp.cage), PR-EOS + lower convex-hull VLE, and water/ice reference potentials"
+    - name: "M2026D"
+      repository: "https://github.com/vitroid/M2026D"
+      tag: "v1.0"
+      swhid: "swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f"
+      role: "Low-Tc OPLS-AA/TraPPE/EPM2 guest molecular library and TIP4P/Ice empty-lattice conventions"
+    - name: "GenIce3"
+      repository: "https://github.com/genice-dev/GenIce3"
+      tag: "3.1.3"
+      role: "Built-in clathrate, clathrasil, and zeolitic four-coordinated unit-cell catalog for external validation"
+
+assumptions:
+  - id: A1
+    statement: >-
+      Empty-framework energies E^0 in Phase 1 and Phase 2 are static 0 K potential
+      energies of strictly four-coordinated water networks relaxed under triclinic
+      Stillinger-Weber mW (exact E_2b + E_3b decomposition verified to 0.0000 kJ/mol
+      against LAMMPS on 10 reference structures), with TIP4P/Ice cross-validation
+      on 75 FK and 7 quasicrystal approximants.
+    scope: "Phase 1A (85 structures), Phase 1B (21 deduplicated unseen GenIce3 non-FK frameworks + 4 direct WWW defects), and Phase 2 (6 intact 3D icosahedral frameworks + 10 reference crystals)."
+  - id: A2
+    statement: >-
+      For any q-membered ring with equilibrium O-O bond length r_0 and out-of-plane
+      RMSD amplitude z_q, alternating puckering yields the zero-parameter effective
+      internal angle cos(alpha_q^eff) = -cos(2*pi/q) + (4*z_q^2/r_0^2)*(1 + cos(2*pi/q)),
+      capped at cos(theta_tet) = -1/3 for q >= 6 and unrelaxed (planar) for q <= 5.
+      The characteristic softening length is fixed analytically at the ideal chair
+      6-ring amplitude z_c = r_0 / 6 (0.44758 A in mW, matching relaxed Ic to 5 digits).
+    scope: "Valid for clathrates, quasicrystal approximants, and open single-4-ring zeolites where non-H-bonded second neighbors lie outside the mW cutoff (4.3065 A)."
+  - id: A3
+    statement: >-
+      3D icosahedral clathrate frameworks are generated as exact 4-regular periodic
+      Voronoi/Laguerre duals of 6D cut-and-project (Fibonacci 2/1) and crystallographic
+      Bergman/Mackay/Tsai cage-center packings, after Two-Stage bistellar Pachner
+      annealing (Stage A: q<=4 TCP repulsion; Stage B: pure q=3 elimination) and
+      Stage 0 harmonic dual pre-inflation to remove Voronoi sliver edges without
+      breaking 4-regularity.
+    scope: "All 6 intact Phase 2 3D icosahedral frameworks pass strict 4-coordination and Eulerian zero-dipole Bernal-Fowler ice-rule orientation (Dip/N < 1e-4)."
+  - id: A4
+    statement: >-
+      Phase 3 cage free energies f_{i,k}(T) are computed with single-occupancy 6D
+      Sobol QMC + 3D periodic Ewald summation via vdwp.cage on rigid, depolarized
+      TIP4P/Ice lattices isotropically scaled from 0 K mW to the exact 273 K TIP4P/Ice
+      molar volume scale (s = (V_CS2^TIP4P / V_CS2^mW)^(1/3) = 1.037062), assuming
+      rigid nonpolarizable pairwise guest potentials (OPLS-AA, TraPPE, EPM2, spherical/prolate LJ).
+    scope: "12 frameworks, 42 symmetry/radius-stratified cage orbits, 50 guests (24 virtual + 26 real) across T in {250, 260, 273.15, 285} K."
+  - id: A5
+    statement: >-
+      Empty-framework chemical potentials mu_e(P_0=5 MPa) use exact vdwp.crystals
+      TIP4P/Ice values for {CS1, CS2, TS1, HS1} and are anchored by 1:1 mW energy
+      differences mu_e(alpha) = mu_e(CS2) + (E^0_mW(alpha) - E^0_mW(CS2)) for new
+      3D QC and non-FK frameworks, with constant empty molar volumes V_m^alpha and
+      explicit +-0.20 kJ/mol sensitivity audits.
+    scope: "All Phase 3 grand-potential comparisons and stability margins."
+  - id: A6
+    statement: >-
+      Real-fluid guest fugacities use the multicomponent Peng-Robinson EOS (k_ij = 0
+      baseline) with exact lower convex-hull binary VLE clipping (vdwp.eos) and
+      auto-switching liquid/ice water reference potential (vdwp.reference, SI_PP72).
+    scope: "All 26 pure and 325 binary real-molecule phase-competition screenings."
+
+models:
+  - id: P0_Unified_BihInf_1p
+    description: "Zero-hyperparameter, 1-fitted-parameter unified empty-framework energy model combining analytic mW 3-body puckered angle bending K_3b^mW * B_eff with geometrically softened unscreened biharmonic elasticity k_bih * S_bih(inf) / [1 + (z_rms / (r_0/6))^2]."
+    provenance: "hybrid"
+    caveat: "E_Ih = -51.7896 kJ/mol, K_3b^mW = 104.1193 kJ/mol, and z_c = r_0/6 = 0.44758 A are exact analytical constants; only k_bih = 69.9826 kJ/mol is fitted."
+    parameters:
+      n_fitted: 1
+      e_ih_mw_kj: -51.789552
+      k_3b_mw_exact_kj: 104.119329
+      zc_chair_A: 0.447583
+      k_bih_inf_kj: 69.982581
+
+  - id: P0b_Unified_BihXi4_1p
+    description: "Screened biharmonic (xi=4) variant of P0 with k_bih = 90.0792 kJ/mol."
+    provenance: "hybrid"
+    caveat: "Lowest 20-group LOGO-CV RMSE across all 85 FK + non-FK structures (0.190 kJ/mol) and 14-group FK LOGO-CV (122.5 J/mol)."
+    parameters:
+      n_fitted: 1
+      k_bih_xi4_kj: 90.079239
+
+  - id: Phase3_vdWP_6D_PR_VLE
+    description: "Multicomponent single-occupancy vdWP grand-potential competition using 6D vdwp.cage free energies, PR-EOS + lower convex-hull binary VLE, and pressure-dependent empty-hydrate V_m*P terms."
+    provenance: "literature"
+    caveat: "No mixture-fitted parameters; includes +-0.20 kJ/mol empty-lattice sensitivity audit."
+
+claims:
+  - id: C1
+    title: "Zero-hyperparameter 1-parameter unified framework strain law (P0/P0b) bridges FK and non-FK water networks"
+    statement: >-
+      Combining exact analytical Stillinger-Weber 3-body puckered ring bending
+      (K_3b^mW = 104.12 kJ/mol, zero-parameter z_c = r_0/6 = 0.44758 A) with
+      geometrically softened biharmonic graph elasticity reduces strictly nested
+      20-group LOGO-CV RMSE across 85 structures (74 FK + 11 non-FK) by >3x
+      relative to planar M2026F (to 0.205 kJ/mol for P0 and 0.190 kJ/mol for P0b;
+      R^2 = 0.916-0.928), improves 14-group FK LOGO-CV to 122.5-133.8 J/mol,
+      preserves held-out 7-QC MAE (20.4-35.8 J/mol), exact Laves 5-polytype
+      monotonicity, Stampfli 12-fold ordering, and TIP4P/Ice generalization
+      (14-group LOGO-CV 135.4 J/mol, QC MAE 25.0 J/mol).
+    verification:
+      data_file: "data/phase1_unified_model.json"
+      test_method: "test_01_c1_unified_strain_law"
+      invariants:
+        k_3b_mw_exact_kj: 104.1193
+        p0_logo20_rmse_kj: 0.2053
+        p0b_logo20_rmse_kj: 0.1901
+        p0_fk14_logo_j: 133.83
+        p0b_fk14_logo_j: 122.53
+        p0_qc7_mae_j: 20.38
+        tip4p_logo14_j: 135.38
+
+  - id: C2
+    title: "Zero-refit external validation on 21 unseen GenIce3 non-FK frameworks and falsification of per-ring puckered graph curvature"
+    statement: >-
+      On 21 deduplicated unseen GenIce3 non-FK frameworks relaxed with our exact
+      pure-Python mW relaxer (0.0000 kJ/mol match to LAMMPS), zero-refit P0/P0b
+      outperforms planar M2026F dramatically (Spearman rho = 0.701-0.703 vs -0.108;
+      pre-relaxation Raw P0 achieves rho = 0.789 with 4/5 Top-5 overlap for fast
+      screening). On direct CS2/CS1 WWW 4/7-ring defects, per-ring graph curvature
+      attenuation (PerRing) is falsified because relaxing 7-ring curvature alone
+      breaks 4/7 topological dipole cancellation and injects an unscreened positive
+      monopole, inflating defect errors (2.89-5.62x vs P0_scalar 1.13-2.15x).
+    verification:
+      data_file: "data/phase1b_expanded_nonfk.json"
+      test_method: "test_02_c2_external_validation_and_www_falsification"
+      invariants:
+        external_count: 21
+        m2026f_ext_rmse_kj: 5.6853
+        raw_p0_spearman_rho: 0.7892
+        p0_scalar_max_www_ratio: 2.16
+        per_ring_min_www_ratio: 2.89
+
+  - id: C3
+    title: "Two-Stage Pachner dual generation produces 6 intact, zero-dipole 3D icosahedral quasicrystal clathrate frameworks"
+    statement: >-
+      Applying Two-Stage bistellar Pachner annealing (Stage A q<=4 TCP repulsion
+      followed by Stage B pure q=3 elimination) and Stage 0 harmonic dual
+      pre-inflation yields 6 intact, strictly 4-coordinated, zero-dipole
+      (Dip/N < 1e-4) 3D icosahedral clathrate frameworks spanning pure-FK
+      Bergman 1/1 (Im-3, Nw=460, 81 cages, E^0 = -50.8739 kJ/mol, +0.438 kJ/mol
+      vs CS2, zero-refit P0 error = +0.035 kJ/mol) and 5 novel non-FK 3D
+      icosahedral approximants (6D 2/1 F/P-type, Mackay 1/1, Tsai 1/1:
+      E^0 = -48.493 to -47.298 kJ/mol, +2.819 to +4.013 kJ/mol vs CS2,
+      Chebyshev inscribed cage radii R_inscr = 3.25-4.30 A).
+    verification:
+      data_file: "data/phase2_master_catalog.json"
+      test_method: "test_03_c3_3d_icosahedral_catalog"
+      invariants:
+        n_viable_3d_icosahedral: 6
+        bergman_nw: 460
+        bergman_cages: 81
+        bergman_mw_e0_kj: -50.8739
+        bergman_p0_err_kj: 0.0347
+        best_nonfk_3d_mw_e0_kj: -48.4930
+
+  - id: C4
+    title: "YK Barycentric No-Go Theorem for pure-FK 3D icosahedral Bergman 1/1 and anisotropic prolate-dimer Wyckoff splitting"
+    statement: >-
+      Bergman 1/1 lies identically on the CS2-HS1 edge of the Frank-Kasper YK
+      simplex: alpha(Bergman) = (17/23)*alpha(CS2) + (6/23)*alpha(HS1), with a
+      biharmonic empty-framework chord penalty of +0.3560 kJ/mol. Atomistic 6D
+      vdwp.cage calculations across all 7 symmetry orbits confirm that isotropic
+      spherical guests (sigma = 3.2-6.8 A) produce zero favorable Wyckoff
+      splitting (delta_mu_split >= +0.0001 kJ/mol, strict No-Go). Prolate
+      anisotropic dimers (VDIM_L3.4) break cage transferability strongly
+      (delta_mu_split = -0.5658 kJ/mol), halving the global competition gap from
+      +0.438 to +0.1949 kJ/mol, but across all 26 real molecules and 325 binary
+      PR-EOS+VLE mixtures Bergman 1/1 remains metastable (best gap +0.3247 kJ/mol
+      for Ar+cC6H12 at 273.15 K; +0.3086 kJ/mol at 250 K; +0.1247 kJ/mol even at
+      -0.20 kJ/mol empty-lattice shift).
+    verification:
+      data_file: "data/phase3_inverse_design_results.json"
+      test_method: "test_04_c4_yk_nogo_and_anisotropic_splitting"
+      invariants:
+        chord_penalty_kj: 0.3560
+        prolate_dimer_split_kj: -0.5658
+        best_virtual_bin_gap_kj: 0.1949
+        best_real_bin_gap_kj: 0.3247
+
+  - id: C5
+    title: "Non-FK escape from the YK simplex: thermodynamic ground-state windows for HS3 (sH), helper-free NON, and ultra-large-cage SGT"
+    statement: >-
+      Breaking out of the YK simplex enables seven distinct hydrate structures
+      (CS1, CS2, HS1, sV, HS3, NON, SGT) to emerge as thermodynamic ground states
+      on a single continuous virtual-guest inverse-design map (sigma = 3.2-6.8 A,
+      CH4 helper 10 MPa). Under full real-molecule PR-EOS+VLE competition against
+      all 12 frameworks and water/ice: (i) HS3 (sH) requires a helper gas and wins
+      robustly (-0.424 kJ/mol for Ar+adamantane; -0.113 kJ/mol for liquid Ar+22DMB;
+      -0.069 kJ/mol for Ar+MCH); (ii) non-FK clathrasil NON (Delta E^0 = +1.733 kJ/mol,
+      3.1x giant-cage density vs sH) is stabilized WITHOUT any helper gas by pure
+      liquid 2,2-dimethylbutane (22DMB, T_m = 174 K) with gap -0.459 kJ/mol at
+      2000 bar (-0.231 kJ/mol at 1500 bar, surviving +-0.20 kJ/mol sensitivity;
+      -0.538 kJ/mol at 250 K); (iii) SGT (Delta E^0 = +2.334 kJ/mol, R_inscr = 5.28 A,
+      2.1x giant-cage density vs sH) reaches -1.310 kJ/mol for virtual sigma = 6.8 A
+      guests and -0.026 kJ/mol for CH4+adamantane at 250 K, 1500 bar.
+    verification:
+      data_file: "data/phase3_inverse_design_results.json"
+      test_method: "test_05_c5_nonfk_escape_windows"
+      invariants:
+        n_ground_states_virtual_map: 7
+        hs3_real_bin_gap_kj: -0.4237
+        non_real_pure_gap_kj: -0.4593
+        non_real_bin_gap_kj: -0.2305
+        non_gap_250k_kj: -0.5377
+        sgt_virtual_gap_kj: -1.3103
+        sgt_gap_250k_kj: -0.0263
+
+  - id: C6
+    title: "Quantitative No-Go boundary and giant-cage density design rule for non-FK 3D icosahedral quasicrystals"
+    statement: >-
+      Generic 6D cut-and-project and Mackay non-FK 3D icosahedral approximants
+      (Icos21_F_r1.35_2S and Mackay_1_1_2S) face robust thermodynamic No-Go
+      barriers (+1.533 and +2.123 kJ/mol virtual; +2.460 and +3.222 kJ/mol real
+      PR-EOS+VLE) because their 4-membered rings incur +2.82-3.44 kJ/mol bending
+      strain while dispersing into medium cages (R_inscr <= 4.16 A) that fail to
+      sterically exclude FK competitors. Contrast with NON (R=4.56 A, alpha=0.091)
+      and SGT (R=5.28 A, alpha=0.0625) establishes a quantitative design rule:
+      repaying non-FK 4-ring strain requires assembling ultra-large cages
+      (R_inscr >= 4.6-5.3 A) at high density (alpha_giant >= 0.06 cages/H2O).
+    verification:
+      data_file: "data/phase3_inverse_design_results.json"
+      test_method: "test_06_c6_nonfk_3d_qc_nogo_rule"
+      invariants:
+        icos21_virtual_gap_kj: 1.5330
+        icos21_real_gap_kj: 2.4600
+        mackay_virtual_gap_kj: 2.1234
+        mackay_real_gap_kj: 3.2221
+
+non_claims:
+  - id: NC1
+    statement: >-
+      P0/P0b does NOT apply to high-density ice polymorphs (ice2, ice12, c1te,
+      dense PCOD) where non-H-bonded second neighbors intrude inside the mW
+      cutoff (4.3065 A), nor to double-4-ring (D4R cube) zeolites (FAU, EMT, RHO,
+      BSV, ACO) where three square diagonals (3.80 A < 4.31 A) meet per vertex
+      (+8-13 kJ/mol above Ih, outside the clathrate hydrate window).
+  - id: NC2
+    statement: >-
+      We do NOT claim that Bergman 1/1 is thermodynamically stable under any real
+      molecule in our 26-guest library; rather, we prove an isotropic YK No-Go
+      theorem and quantify that strong prolate anisotropy reduces its metastability
+      gap to +0.195 kJ/mol (virtual) and +0.325 kJ/mol (real Ar+cC6H12).
+  - id: NC3
+    statement: >-
+      Adamantane (T_m = 543 K) is a crystalline solid at 250-273 K, so the PR-EOS
+      liquid-branch fugacity used in Phase 3 overestimates true solid adamantane
+      fugacity by the solid-liquid fusion penalty; therefore SGT stabilization at
+      250 K (-0.026 kJ/mol) indicates proximity to the stability threshold for a
+      ~6.8 A spherical guest rather than an immediate experimental recipe using
+      solid adamantane. By contrast, 22DMB (T_m = 174 K) for NON and 22DMB/MCH
+      (T_m = 147 K) for HS3 are true liquids at 273 K.
+  - id: NC4
+    statement: >-
+      Phase 3 empty-framework chemical potentials for non-FK and 3D QC frameworks
+      are mapped from 0 K mW energy differences to the 273 K TIP4P/Ice scale
+      (supported by R^2 = 0.9935 across 82 FK+QC structures and +-0.20 kJ/mol
+      sensitivity checks) rather than direct finite-temperature TIP4P/Ice free-energy
+      integration or flexible-lattice NPT-MD; finite-temperature host flexibility
+      and guest-induced swelling remain future Phase 4B MD verification targets.
+  - id: NC5
+    statement: >-
+      All vdWP calculations assume single cage occupancy; multiple occupancy of
+      small helper gases (N2, Ar, H2) in giant cages (HS3, NON, DDR, SGT) at
+      high pressure (> 50 MPa) could further shift phase boundaries in favor of
+      giant-cage non-FK frameworks.
+  - id: NC6
+    statement: >-
+      The 6D cut-and-project and Bergman/Mackay/Tsai catalog explores 1/1 and 2/1
+      periodic approximants (Nw = 334-460), not infinite aperiodic quasicrystals;
+      configurational phason entropy of a true aperiodic 3D quasicrystal is
+      omitted from the static free-energy balance.

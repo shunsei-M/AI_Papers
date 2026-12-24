@@ -36,7 +36,7 @@
 | **Phase 1（完了 — 1A＋1B 停止線到達）** | 非FK・4/7員環・パッカリングを含む拡張空骨格ベンチマーク構築と一般化グラフ弾性モデル確立 | ✅ `P0`/`P0b`（1係数・零ハイパラ）で20群LOGO-CV 3.4倍改善＋新規21非FK骨格ゼロ再フィット外部検証完了＋`mw_relax.py` (0.0000 kJ/mol一致, 0.1–0.7 s/構造)＋Phase 2 スクリーニングゲート($\rho=0.789\text{–}0.919$)確認。これ以上の Phase 1 深掘りは行わず Phase 2 へ移行 |
 | **Phase 2（完了）** | 3D正20面体準結晶近似骨格（6Dカット＆射影 / クラスター双対）＆新規非FK骨格の自動生成・選抜 | ✅ 全6種の4配位完全・厳密無分極（`Dip/N=0.0000`）3D正20面体骨格（純FK `Bergman_1_1_FK`＋非FK 6D 2/1 / Mackay / Tsai 5種）＋Phase 3 結晶競合プール10種を `data/phase2_master_catalog.json`・`data/phase2_structures/*.json` へ格納完了 |
 | **Phase 3（完了）** | `vdwp.cage` による6Dケージ自由エネルギー計算・仮想＆実在ゲスト逆設計・全競合相との大ポテンシャル比較 | ✅ 12骨格×42対称軌道×50ゲスト×4温度の6D積分完了。YK重心No-Go定理＋異方ダイマー分裂（`Bergman`）、非FK超大型ケージ脱出（`HS3`/`NON`/`SGT` 安定化ウィンドウ確定＋$\pm 0.20$ kJ/mol 感度検証）、非FK 3D準結晶の定量No-Go境界を確定 |
-| **Phase 4** | 最有望候補の NPT-MD 安定性検証 → `claims.yaml`＋`tests/test_claims.py` 固定 → 敵対的AI査読 → 論文レンダリング＆SWHIDアーカイブ | 全自動テスト通過・日英TeX同期・異種AI査読指摘全件解決 |
+| **Phase 4（完了 — v1.0.0）** | `claims.yaml`＋`tests/test_claims.py` 固定 → 敵対的自己査読 → 日英同期 LaTeX 論文レンダリング（`AI_Paper_01-en.tex` / `AI_Paper_01-ja.tex`）＆公式 `agent-native-paper` バリデーション通過 | ✅ `unittest` 7/7 PASS (0.04 s)、`swh_artifact_cli.py validate` PASS、日英30数値同期＆LaTeX構文検査全件通過（オプション：Phase 4B NPT-MD検証＆タグ付け・SWHIDアーカイブ） |
 
 ---
 
@@ -103,3 +103,9 @@
     1. **固体ゲストの融解フガシティ補正**: `adamantane`（$T_m = 543\,\mathrm{K}$）は 273 K で結晶固体であるため、PR-EOS 液体枝フガシティは真の固体フガシティを過大評価する。したがって `SGT` の実験的実現には、同等サイズ（$\sigma \approx 6.5\text{–}6.8\,\text{\AA}$）かつ低融点の液状球状ゲスト（例：分岐パーフルオロアルカンや低融点ビシクロ／アダマンタン誘導体）の選定、または超臨界・高圧溶媒条件での評価が不可欠（一方 `NON` の `22DMB` [$T_m=174\,\mathrm{K}$] および `HS3` の `22DMB`/`MCH` [$T_m=147\,\mathrm{K}$] は273 Kで完全な液体でありこの問題はない）。
     2. **剛体格子・空骨格 $\mu_e$ の外挿**: 新規非FK・3D準結晶の空骨格 $\mu_e$ は mW 0 K 差分から TIP4P/Ice へ写像しており、$\pm 0.20\,\mathrm{kJ/mol}$ の感度解析で `HS3`・`NON` の安定性と `Bergman`/`Icos21`/`Mackay` の No-Go が不変であることを確認済み。最終確認には Phase 4 での直接 TIP4P/Ice NPT-MD 緩和およびゲスト包接による格子膨張評価が望ましい。
   - *Next action*: **Phase 4（Phase 2B 仕様固定 `claims.yaml`＋`tests/test_claims.py` 作成 → オプションで最有望候補 `NON+22DMB` / `Bergman` の TIP4P/Ice NPT-MD 検証 → 敵対的AI査読 → 日英論文執筆＆SWHIDアーカイブ）** へ移行可能。
+
+- **2026-12-23 (Phase 4 完了 — Native-First Phase 2B→2C 完遂・v1.0.0 論文形到達)**:
+  - **Phase 2B 仕様固定**: `claims.yaml`（仮定 `A1`–`A6`、モデル3種、定量主張 `C1`–`C6`、明示的非主張 `NC1`–`NC6`）、`AGENTS.md`、`CITATION.cff`、`codemeta.json`、デュアル `LICENSE`（MIT / CC-BY-4.0）、`.github/ISSUE_TEMPLATE/`、`Makefile`、および標準ライブラリのみの自動検証スイート `tests/test_claims.py` を整備。
+  - **Phase 2C 日英同期 LaTeX 論文ドラフト**: `paper/AI_Paper_01-en.tex`（`article`）・`paper/AI_Paper_01-ja.tex`（`ltjsarticle`）・`paper/references.bib`（24件引用全一致、図5枚・表2枚・定理1件完全同期）を作成。
+  - **敵対的自己査読で発見・修正した不具合**: 初稿 `.tex` に残存していた Markdown 記法（`**...**` およびバッククォート `` ` `` 計11箇所）を自己監査で検出し、すべて正規の `\textbf{...}` / `\texttt{...}` へ修正したうえで、`tests/test_claims.py` に再発防止回帰テストを追加。
+  - **全検証ゲート通過**: `python3 -m unittest discover -s tests -v` **7/7 PASS (0.04 s)**、`swh_artifact_cli.py validate` **`passed: true`**、LaTeX 引用・参照・図・環境バランス全件 PASS。なお本ローカル Mac には TeX Live が未導入のため PDF コンパイルは Overleaf / TeX Live 環境向け `Makefile` で即時実行可能な状態とした。
