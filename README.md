@@ -18,10 +18,11 @@ AI駆動研究（Agent-Native Research Artifact ワークフロー）による�
 - **`AI_Paper_01`（v2.0 確定に向けた 2 大補強）**:
   - **補強 A（`NC3` 解消）**: `NON` ($N_w=88$) の直接 TIP4P/Ice 空骨格エネルギー評価および GROMACS による `NON + 純液体 22DMB` 柔軟格子 NPT-MD 安定性検証。
   - **補強 B（`NC2` 解消）**: `SGT` 向けに 273 K で完全な液体となる超大型ゲスト（`1,3-dimethyladamantane`, `1-ethyladamantane`, `perfluoromethylcyclohexane`, `tert-butylcyclohexane`, `cis-decalin` 等）の 6D `vdwp.cage`＋PR-EOS/VLE 追加スクリーニング。
-- **`AI_Paper_02`（v1.0 執筆に向けた重点補強）**:
-  - **補強 1（核心）**: `AI_Paper_01` の巨大ケージ密度設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を適用した巨大ケージ内蔵型 3D 正20面体準結晶の創製。
-  - **補強 2**: `Bergman 1/1` 向け実在棒状・異方ゲスト探索および三成分混合検証。
-  - **補強 3**: 直接 TIP4P/Ice 評価およびフェイゾンエントロピー見積り。
+- **`AI_Paper_02`（v0.5.0-dev → v1.0.0：Dual-Route 補強ロードマップ）**:
+  - **R1（最優先・Non-FK Giant-Cage Route / `NC1`）**: 重み付きラゲール膨張・多殻クラスター装飾＋二段階 Pachner で `AI_Paper_01` 設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を満たす 3D 正20面体準結晶を創製（$\Delta\Phi_{\mathrm{comp}} < 0$ 突破、または正20面体幾何パレート限界の定量証明）。
+  - **R2（短期・Pure-FK Anisotropic Route / `NC1`）**: `Bergman_1_1_FK` 全 7 Wyckoff 軌道での実在棒状・異方ゲスト逆設計＋三成分混合最適化、および `+0.195 kJ/mol` ギャップ突破の最小異方性ウィンドウ確定。
+  - **R3（厳密検証 / `NC2`・`NC3`）**: 直接 TIP4P/Ice 空骨格エネルギー評価（弦ペナルティの水モデル依存性確認）、$1/1 \to 2/1$ フェイゾンエントロピー上限見積り、および有望候補の GROMACS 250–273 K 柔軟格子 NPT-MD。
+  - **R4（v1.0 論文化）**: `claims.yaml`・`tests/test_claims.py` 拡張および日英 PDF 作成。
 
 ---
 

@@ -28,10 +28,16 @@
 
 ---
 
-## 3. 今後の補強計画（`AI_Paper_02` をポジティブ発見へ昇華させるロードマップ）
+## 3. 改定ロードマップ（`v0.5.0-dev` → `v1.0.0`：Dual-Route 設計と Go/No-Go ゲート）
 
-| 優先度 | 補強項目 | 具体的な手法と目標 |
-|---|---|---|
-| **P1（核心）** | **巨大ケージ内蔵型 3D 正20面体準結晶の逆設計** | `AI_Paper_01` で確立した設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を 3D 正 20 面体クラスターへ直接適用。重み付きラゲール（Power diagram）双対＋クラスター内巨大多面体空孔設計＋二段階 Pachner により、FK 相を立体排除して $\Delta\Phi_{\mathrm{comp}} < 0$ を達成する 3D 準結晶ハイドレート候補を創製する。 |
-| **P2** | **`Bergman 1/1` 向け実在棒状・異方ゲスト探索** | 仮想ダイマー `VDIM_L3.4`（ギャップ `+0.195 kJ/mol`）の物理を実在分子へ翻訳し、棒状低 $T_c$ 分子（`n-C4H10`, `n-C3F8`, `CF3-C#C-CF3`, `OCS`, `CS2`, 直鎖フルオロエーテル等）＋三成分混合で `Bergman 1/1` のギャップ極小化・安定化可否を確定する。 |
-| **P3** | **直接 TIP4P/Ice 評価＆フェイゾンエントロピー見積り** | `Bergman_1_1_FK` ($N_w=460$) および新規巨大ケージ 3D 準結晶の直接 TIP4P/Ice エネルギー評価、および $1/1 \to 2/1 \to 3/2$ 近似系列でのフェイゾンエントロピー寄与を見積もる。 |
+`AI_Paper_02` を決定的な独立論文とするため、**2 つの独立な安定化突破ルート（R1・R2）**と**厳密検証（R3）**を明確な判断ゲート付きで進める。どちらのルートで熱力学的基底状態（$\Delta\Phi_{\mathrm{comp}} < 0$）が達成されても（**Route A：ポジティブ発見**）、仮に達成されない場合でも厳密な幾何学的パレート限界・最小必要異方性条件として完結できる設計（**Route B：厳密 No-Go 境界定理**）とする。
+
+| 段階 | 補強項目 | 解消 NC | 具体的な手法 | Go / No-Go 判断ゲート・成果目標 |
+|---|---|---|---|---|
+| **R1（最優先・核心）** | **巨大ケージ内蔵型 3D 正20面体準結晶の創製**<br>*(Non-FK Giant-Cage Route)* | `NC1` | **(1a) 重み付きラゲール（Power diagram）膨張**: `Bergman` `2a`・`Tsai` 中心・6D 高配位サイトにパワー重み $w_{\mathrm{giant}} > 0$ を与え、共球退縮（死路 1）を回避しつつ $R_{\mathrm{inscr}} \ge 4.8\text{–}5.5\,\text{\AA}$ の巨大空孔を生成。<br>**(1b) 多殻クラスター装飾**: `AI_Paper_01` 設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を目標に、二段階 Pachner → $P_0$ 高速スクリーニング（$\Delta E^0 \lesssim +2.5\,\mathrm{kJ/mol}$）→ 6D `vdwp.cage`＋PR-EOS/VLE 競合評価を実施。 | **Go（Route A）**: $\Delta\Phi_{\mathrm{comp}} < 0$ の 3D 正20面体準結晶を発見し、R3 の直接 TIP4P/Ice＋NPT-MD 検証へ直行。<br>**No-Go（Route B）**: 正20面体対称性下での $(R_{\mathrm{inscr}}, \alpha_{\mathrm{giant}}, \Delta E^0)$ パレート限界を定量証明する。 |
+| **R2（高効率・短期）** | **`Bergman 1/1`（純 FK）向け実在棒状・異方ゲスト逆設計＆三成分混合**<br>*(Pure-FK Anisotropic Route)* | `NC1` | **(2a) 実在異方分子 6D スクリーニング**: 棒状・偏長／扁平な低 $T_c$ 分子（`n-C4H10`, `n-C5H12`, `n-C3F8`, `n-C4F10`, `CF3-C#C-CF3`, `C2N2`, `OCS`, `CS2`, `CO2`, `N2O`, `C2H2`, 直鎖フルオロエーテル等）を `Bergman_1_1_FK` 全 7 Wyckoff 軌道で評価。<br>**(2b) 三成分混合（Small + Medium + Prolate Large）**: 4 種ケージ（$5^{12}, 5^{12}6^2, 5^{12}6^3, 5^{12}6^4$）の同時選択占有で `CS2`–`HS1` 弦を突破できるか凸包 VLE で検証。<br>**(2c) 異方性ウィンドウ解析**: 仮想異方モデル（$L/\sigma, \varepsilon$）で `+0.195 kJ/mol` ギャップを閉じる必要最小異方性を特定。 | 実在 2〜3 成分系で $\Delta\Phi_{\mathrm{comp}} < 0$ または `+0.10 kJ/mol` 以下（R3 のフェイゾン／TIP4P 補正圏内）に到達できるかを確定。 |
+| **R3（厳密検証）** | **直接 TIP4P/Ice 評価・フェイゾンエントロピー見積り・NPT-MD**<br>*(Atomistic & Aperiodic Rigor)* | `NC2`, `NC3` | **(3a) 直接 TIP4P/Ice 空骨格エネルギー**: `Bergman_1_1_FK` ($N_w=460$) および R1 最良候補の直接 TIP4P/Ice 0 K 緩和を行い、弦ペナルティ `+0.356 kJ/mol` の水モデル依存性を確認。<br>**(3b) フェイゾンエントロピー上限**: $1/1 \to 2/1$ 近似列・3D タイリングの局所フェイゾンフリップ密度から $-T\Delta S_{\mathrm{phason}}$（$\mathrm{kJ/mol\,H_2O}$）を見積もり、R2 残余ギャップと定量比較。<br>**(3c) 柔軟格子 NPT-MD**: R1/R2 最良候補を GROMACS（250–273 K）で動力学・熱的安定性検証。 | `NC2`（近似体限界・フェイゾン寄与）および `NC3`（直接 TIP4P/Ice・格子柔軟性）を解消し、v1.0 論文化の根拠を確定。 |
+| **R4（公開準備）** | **`AI_Paper_02` v1.0 論文化・Agent-Native 検証完結** | — | R1–R3 の結果に基づき `claims.yaml`（`C4` 以降追加）・`tests/test_claims.py`・図表・日英 LaTeX/PDF（`AI_Paper_02-en.pdf` / `AI_Paper_02-ja.pdf`）を作成。 | 全自動テスト PASS ＆ `swh_artifact_cli.py validate` PASS で `AI_Paper_02` v1.0 リリース。 |
+
+### 推奨実行順序（`AI_Paper_01` との関係）
+- **全体推奨**: まず `AI_Paper_01` の補強 B・A を完了して基盤論文 v2.0 を確定するか、あるいは並行して短時間で結果が出る **R2（既存 `Bergman_1_1_FK` への異方ゲスト＆三成分探索）** を先行し、続けて **R1（重み付きラゲール巨大ケージ 3D 準結晶創製）** → **R3（TIP4P/Ice・フェイゾン・MD）** → **R4（v1.0 論文化）** の順で進める。

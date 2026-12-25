@@ -18,11 +18,18 @@
 
 ---
 
-## 今後の補強ロードマップ（v1.0 論文執筆前の必須・重点項目）
+## 今後の補強ロードマップ（v0.5.0-dev → v1.0.0：Dual-Route 設計）
 
-1. **補強 1（核心）— 巨大ケージ内蔵型 3D 正20面体準結晶の創製**: `AI_Paper_01` の巨大ケージ密度設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を重み付きラゲール双対・クラスター空孔装飾へ直接適用し、$\Delta\Phi_{\mathrm{comp}} < 0$ を達成する 3D 正20面体準結晶骨格を設計。
-2. **補強 2 — `Bergman 1/1` 向け実在棒状・異方ゲスト逆設計**: 直鎖／棒状低 $T_c$ 分子（`n-C4H10`, `n-C3F8`, `CF3-C#C-CF3`, `OCS`, `CS2` 等）および三成分混合で `+0.195 kJ/mol` ギャップの突破可否を検証。
-3. **補強 3 — 直接 TIP4P/Ice 評価およびフェイゾンエントロピー見積り**: `Bergman_1_1_FK` と新規巨大ケージ 3D 準結晶の直接 TIP4P/Ice 評価・$1/1 \to 2/1 \to 3/2$ 近似列でのエントロピー評価。
+詳細は [`EXPLORATION.md`](EXPLORATION.md) および [`claims.yaml`](claims.yaml)（`planned_v1_reinforcements`）を参照。
+
+1. **R1（最優先・核心 / Non-FK Giant-Cage Route, `NC1` 解消）**:
+   - `AI_Paper_01` の巨大ケージ密度設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を重み付きラゲール（Power diagram）膨張・多殻クラスター装飾＋二段階 Pachner へ適用し、$\Delta\Phi_{\mathrm{comp}} < 0$ を達成する 3D 正20面体準結晶骨格を設計（未達の場合も正20面体対称性下の幾何学的パレート限界を定量証明）。
+2. **R2（高効率・短期 / Pure-FK Anisotropic Route, `NC1` 解消）**:
+   - `Bergman_1_1_FK` の全 7 Wyckoff 軌道で実在棒状・偏長／扁平低 $T_c$ 分子（`n-C4H10`, `n-C5H12`, `n-C3F8`, `n-C4F10`, `CF3-C#C-CF3`, `C2N2`, `OCS`, `CS2`, `CO2`, `N2O`, `C2H2`, 直鎖フルオロエーテル等）と **三成分混合**（4 種ケージ同時選択占有）を検証し、`+0.195 kJ/mol` ギャップの突破可否と最小必要異方性ウィンドウを確定。
+3. **R3（厳密検証 / `NC2`・`NC3` 解消）**:
+   - `Bergman_1_1_FK` ($N_w=460$) および R1 最良候補の直接 TIP4P/Ice 0 K エネルギー評価（弦ペナルティ `+0.356 kJ/mol` の水モデル依存性確認）、$1/1 \to 2/1$ 近似列でのフェイゾンエントロピー上限（$-T\Delta S_{\mathrm{phason}}$）見積り、および有望候補の GROMACS 250–273 K 柔軟格子 NPT-MD 検証。
+4. **R4（v1.0 論文化・公開準備）**:
+   - R1–R3 を反映した `claims.yaml`・`tests/test_claims.py` 拡張および日英 LaTeX/PDF 執筆（`swh_artifact_cli.py validate` 通過）。
 
 ---
 

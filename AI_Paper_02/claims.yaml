@@ -10,6 +10,56 @@ artifact:
     - "Shunsei-M"
   repository_url: "https://github.com/shunsei-M/AI_Papers"
   companion_paper: "../AI_Paper_01/claims.yaml"
+  planned_v1_reinforcements:
+    - id: R1
+      priority: "P1 (Core - Non-FK Giant-Cage Route)"
+      resolves: "NC1"
+      description: >-
+        Construct giant-cage-decorated 3D icosahedral approximants applying
+        AI_Paper_01's design rule (R_inscr >= 4.6-5.3 A, alpha_giant >= 0.06
+        cages/H2O) via weighted Laguerre (Power-diagram) expansion of Bergman 2a,
+        Tsai center, and 6D high-coordination sites (avoiding cospherical collapse)
+        plus multi-shell cluster decoration, Two-Stage Pachner cleanup, P0
+        pre-screening, and 6D vdwp.cage + PR-EOS/VLE competition.
+      decision_gate: >-
+        Route A (Positive Breakthrough) if any intact 3D icosahedral framework
+        achieves Delta_Phi_comp < 0; Route B (Pareto Bound) otherwise by mapping
+        the exact (R_inscr, alpha_giant, Delta E^0) Pareto frontier under
+        icosahedral symmetry.
+    - id: R2
+      priority: "P2 (Fast-Turnaround - Pure-FK Anisotropic Route)"
+      resolves: "NC1"
+      description: >-
+        Translate the prolate-dimer Wyckoff splitting of pure-FK Bergman_1_1_FK
+        (+0.195 kJ/mol virtual gap) to real anisotropic low-Tc molecules
+        (n-C4H10, n-C5H12, n-C3F8, n-C4F10, CF3-C#C-CF3, C2N2, OCS, CS2, CO2,
+        N2O, C2H2, linear hydrofluoroethers) across all 7 Im-3 Wyckoff orbits,
+        evaluate ternary mixtures (Small + Medium + Prolate Large) exploiting all
+        4 cage types simultaneously, and map the minimum anisotropy window
+        (L/sigma, epsilon) required to close the +0.195 kJ/mol gap.
+      decision_gate: >-
+        Determine whether any real binary/ternary mixture reaches Delta_Phi_comp < 0
+        or enters the <= +0.10 kJ/mol phason/TIP4P-compensation threshold.
+    - id: R3
+      priority: "P3 (Atomistic & Aperiodic Rigor)"
+      resolves: "NC2, NC3"
+      description: >-
+        Perform direct TIP4P/Ice 0 K relaxation and empty-lattice energy
+        evaluation for Bergman_1_1_FK (Nw=460) and top R1 giant-cage 3D QC
+        candidates (testing whether the +0.356 kJ/mol CS2-HS1 chord penalty
+        shrinks or persists in TIP4P/Ice), estimate upper bounds on configurational
+        phason entropy (-T*Delta S_phason per H2O) across 1/1 -> 2/1 approximants,
+        and run GROMACS 250-273 K flexible-lattice NPT-MD on leading candidates.
+      decision_gate: >-
+        Resolve NC2 (finite approximant / phason bound) and NC3 (direct TIP4P/Ice
+        energetics and mechanical stability) prior to v1.0 manuscript freeze.
+    - id: R4
+      priority: "P4 (v1.0 Manuscript & Agent-Native Release)"
+      resolves: "Release"
+      description: >-
+        Promote verified R1-R3 findings into claims.yaml (C4+), extend
+        tests/test_claims.py, generate publication figures, and build synchronized
+        EN/JA LaTeX/PDF manuscripts (AI_Paper_02-en.pdf / AI_Paper_02-ja.pdf).
   dependencies:
     - name: "AI_Paper_01"
       repository: "https://github.com/shunsei-M/AI_Papers"

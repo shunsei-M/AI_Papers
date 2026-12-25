@@ -15,12 +15,17 @@ This folder (`AI_Paper_02/`) is an **Agent-Native Research Artifact** (migrated 
 python3 -m unittest discover -s AI_Paper_02/tests -v
 ```
 
-## 3. Planned Reinforcements (Before Drafting AI_Paper_02 v1.0 Manuscript)
+## 3. Revised Roadmap (v0.5.0-dev -> v1.0.0; Dual-Route Strategy with Decision Gates)
 
-1. **Reinforcement 1 — Giant-Cage-Decorated 3D Icosahedral Approximant Design (Core Positive Breakthrough)**:
-   - Apply `AI_Paper_01`'s giant-cage density design rule ($R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$) directly to 3D icosahedral cluster tilings (weighted Laguerre / Power-diagram duals with multi-radius icosahedral shells, controlled vacancy/mega-cage decoration avoiding cospherical `2a` collapse, and Two-Stage Pachner cleanup).
-   - Target: construct intact, zero-dipole 3D icosahedral frameworks possessing true giant cavities ($R_{\mathrm{inscr}}\ge 4.8\,\text{\AA}$) that sterically exclude all FK competitors and achieve $\Delta\Phi_{\mathrm{comp}} < 0$!
-2. **Reinforcement 2 — Real Anisotropic / Prolate Guest Inverse Design for `Bergman_1_1_FK`**:
-   - Current baseline proved prolate virtual dimer `VDIM_L3.4` breaks the `CS2`–`HS1` chord by `-0.566 kJ/mol` (`gap = +0.195 kJ/mol`). Screen real prolate/rod-like low-$T_c$ molecules (e.g., `n-C4H10`, `n-C3F8`, `CF3-C#C-CF3`, `C2N2`, `OCS`, `CS2`, `C4F10`, linear/prolate hydrofluoroethers) + ternary mixtures to test whether any real prolate guest closes the remaining `+0.195 kJ/mol` gap.
-3. **Reinforcement 3 — Direct TIP4P/Ice Empty-Lattice Energy & Phason-Entropy Estimate**:
-   - Compute direct TIP4P/Ice 0 K / 273 K energies for `Bergman_1_1_FK` ($N_w=460$) and new giant-cage 3D QC candidates, plus estimate configurational phason entropy contributions for $1/1 \to 2/1 \to 3/2$ approximant series.
+See `claims.yaml` (`planned_v1_reinforcements`) and `EXPLORATION.md` for full details.
+
+1. **R1 (P1 Core — Non-FK Giant-Cage Route; resolves `NC1`)**:
+   - Apply `AI_Paper_01`'s giant-cage density design rule ($R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$) to 3D icosahedral cluster tilings via weighted Laguerre (Power-diagram) expansion of `Bergman` `2a`, `Tsai` center, and 6D high-coordination sites (avoiding cospherical collapse) + multi-shell cluster decoration + Two-Stage Pachner cleanup + $P_0$ pre-screening + 6D `vdwp.cage` / PR-EOS+VLE competition.
+   - *Gate*: Route A (positive breakthrough, $\Delta\Phi_{\mathrm{comp}} < 0$) vs Route B (exact icosahedral $(R_{\mathrm{inscr}}, \alpha_{\mathrm{giant}}, \Delta E^0)$ Pareto bound).
+2. **R2 (P2 Fast-Turnaround — Pure-FK Anisotropic Route; resolves `NC1`)**:
+   - Translate `Bergman_1_1_FK`'s prolate-dimer Wyckoff splitting (`+0.195 kJ/mol` virtual gap) to real anisotropic low-$T_c$ guests (`n-C4H10`, `n-C5H12`, `n-C3F8`, `n-C4F10`, `CF3-C#C-CF3`, `C2N2`, `OCS`, `CS2`, `CO2`, `N2O`, `C2H2`, linear hydrofluoroethers) across all 7 $Im\bar{3}$ orbits, optimize **ternary mixtures** (Small + Medium + Prolate Large) exploiting all 4 cage types, and map the minimum anisotropy window ($L/\sigma, \varepsilon$).
+   - *Gate*: Test whether real binary/ternary mixtures reach $\Delta\Phi_{\mathrm{comp}} < 0$ or enter the $\le +0.10\,\mathrm{kJ/mol}$ phason/TIP4P compensation window.
+3. **R3 (P3 Rigor — Direct TIP4P/Ice, Phason Entropy, & NPT-MD; resolves `NC2`, `NC3`)**:
+   - Direct TIP4P/Ice 0 K relaxation/energetics for `Bergman_1_1_FK` ($N_w=460$) and top R1 candidates (testing whether the `+0.356 kJ/mol` chord penalty persists or shrinks), configurational phason-entropy upper bound ($-T\Delta S_{\mathrm{phason}}$ per $\mathrm{H_2O}$) across $1/1 \to 2/1$ approximants, and GROMACS 250–273 K flexible-lattice NPT-MD on leading candidates.
+4. **R4 (P4 Release — v1.0 Manuscript & Verification)**:
+   - Update `claims.yaml` (`C4+`), extend `tests/test_claims.py`, and compile synchronized EN/JA manuscripts (`AI_Paper_02-en.pdf`, `AI_Paper_02-ja.pdf`) passing `swh_artifact_cli.py validate`.
