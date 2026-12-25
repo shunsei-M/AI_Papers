@@ -1,14 +1,13 @@
-"""Automated verification suite for AI_Paper_01 scientific claims (C1-C6) and EN/JA manuscript sync.
+"""Automated verification suite for AI_Paper_01 (v1.1.0-dev restructured Paper 1 scope).
 
 Uses Python 3 standard library only (optional PyYAML enables full YAML parsing).
-Run from the AI_Paper_01 directory or repository root:
-    python3 -m unittest discover -s tests -v
+Run from the repository root:
+    python3 -m unittest discover -s AI_Paper_01/tests -v
 """
 
 from __future__ import annotations
 
 import json
-import math
 import pathlib
 import re
 import unittest
@@ -27,13 +26,12 @@ MANUSCRIPT_FILES = [
 
 
 class TestAIPaper01Claims(unittest.TestCase):
-    """Verify Agent-Native metadata, EN/JA code-vs-LaTeX sync, and quantitative claims C1-C6."""
+    """Verify Agent-Native metadata, EN/JA code-vs-LaTeX sync, and Paper 1 claims C1-C4."""
 
     @classmethod
     def setUpClass(cls) -> None:
         cls.p1a = json.loads((DATA_DIR / "phase1_unified_model.json").read_text(encoding="utf-8"))
         cls.p1b = json.loads((DATA_DIR / "phase1b_expanded_nonfk.json").read_text(encoding="utf-8"))
-        cls.p2 = json.loads((DATA_DIR / "phase2_master_catalog.json").read_text(encoding="utf-8"))
         cls.p3 = json.loads((DATA_DIR / "phase3_inverse_design_results.json").read_text(encoding="utf-8"))
 
     def test_00_metadata_and_manuscript_sync(self) -> None:
@@ -54,9 +52,8 @@ class TestAIPaper01Claims(unittest.TestCase):
             "paper/AI_Paper_01-ja.tex",
             "figures/fig1_phase1_unified_strain.png",
             "figures/fig2_phase1b_external_and_www.png",
-            "figures/fig3_phase2_3d_qc_landscape.png",
-            "figures/fig4_phase3_yk_nogo_and_bergman.png",
-            "figures/fig5_phase3_nonfk_inverse_design.png",
+            "figures/fig3_nonfk_design_rule.png",
+            "figures/fig4_nonfk_real_margins.png",
         ]
         for rel in required_files:
             fpath = REPO_ROOT / rel
@@ -67,7 +64,6 @@ class TestAIPaper01Claims(unittest.TestCase):
                 placeholders = re.findall(r"\{\{[A-Z0-9_]+\}\}", raw)
                 self.assertEqual(placeholders, [], f"Unfilled placeholders in {rel}: {placeholders}")
 
-        # Validate codemeta.json
         cm = json.loads((REPO_ROOT / "codemeta.json").read_text(encoding="utf-8"))
         self.assertEqual(cm.get("@type"), "SoftwareSourceCode")
         self.assertIn("agent-native-paper", cm.get("keywords", []))
@@ -77,11 +73,11 @@ class TestAIPaper01Claims(unittest.TestCase):
                 parsed = yaml.safe_load((REPO_ROOT / fname).read_text(encoding="utf-8"))
                 self.assertIsInstance(parsed, dict, f"{fname} did not parse as YAML mapping")
             cdoc = yaml.safe_load((REPO_ROOT / "claims.yaml").read_text(encoding="utf-8"))
-            self.assertEqual(len(cdoc["assumptions"]), 6)
-            self.assertEqual(len(cdoc["claims"]), 6)
-            self.assertEqual(len(cdoc["non_claims"]), 6)
+            self.assertEqual(len(cdoc["assumptions"]), 5)
+            self.assertEqual(len(cdoc["claims"]), 4)
+            self.assertEqual(len(cdoc["non_claims"]), 4)
+            self.assertEqual(len(cdoc["artifact"]["planned_v2_reinforcements"]), 2)
 
-        # Verify synchronized key quantitative invariants appear in BOTH EN and JA manuscripts
         must_appear = [
             r"104\.12",       # K_3b^mW exact analytic stiffness
             r"0\.44758",      # z_c = r_0 / 6 chair amplitude
@@ -95,24 +91,16 @@ class TestAIPaper01Claims(unittest.TestCase):
             r"135\.4",        # TIP4P/Ice 14-group LOGO-CV (J/mol)
             r"5\.685",        # M2026F planar RMSE on 21 external GenIce3 non-FK
             r"0\.789",        # Pre-relaxation Raw P0 Spearman rho
-            r"50\.8739",      # Bergman_1_1_FK E^0
-            r"0\.438",        # Bergman Delta E^0 vs CS2
-            r"0\.035",        # Bergman zero-refit P0 error
-            r"48\.4930",      # Icos21_F_r1.35_2S E^0
-            r"47\.8702",      # Mackay_1_1_2S E^0
-            r"0\.356",        # Bergman YK chord penalty
-            r"0\.566",        # VDIM_L3.4 Wyckoff splitting gain
-            r"0\.195",        # Bergman best virtual gap
-            r"0\.325",        # Bergman best real binary gap
             r"0\.424",        # HS3 Ar+adamantane gap
             r"0\.459",        # NON pure 22DMB 2000 bar gap
             r"0\.231",        # NON 1500 bar gap
             r"0\.538",        # NON 250 K gap
             r"1\.310",        # SGT virtual gap
             r"0\.026",        # SGT 250 K gap
-            r"1\.533",        # Icos21 virtual No-Go
-            r"2\.460",        # Icos21 real No-Go
-            r"3\.222",        # Mackay real No-Go
+            r"0\.791",        # DDR virtual gap
+            r"1\.253",        # DDR real gap
+            r"0\.0909",       # NON giant-cage density
+            r"0\.0625",       # SGT giant-cage density
         ]
         for tex_path in MANUSCRIPT_FILES:
             txt = tex_path.read_text(encoding="utf-8")
@@ -131,7 +119,6 @@ class TestAIPaper01Claims(unittest.TestCase):
         self.assertAlmostEqual(p0["zc_full_A"], 0.447583, places=5)
         self.assertAlmostEqual(p0["w_full_kj"][0], 69.9826, places=3)
         self.assertAlmostEqual(p0b["w_full_kj"][0], 90.0792, places=3)
-
         self.assertAlmostEqual(p0["nested_logo_all_kj"], 0.2053, places=3)
         self.assertAlmostEqual(p0b["nested_logo_all_kj"], 0.1901, places=3)
         self.assertGreater(p0["r2_all"], 0.915)
@@ -165,88 +152,37 @@ class TestAIPaper01Claims(unittest.TestCase):
             ratio_ring = row["pred_ring_total_kj"] / row["e_def_true_kj"]
             self.assertLess(ratio_scalar, 2.20)
             self.assertGreater(ratio_ring, 2.85)
-            self.assertLess(ratio_scalar, ratio_ring, "PerRing must be strictly worse than P0_scalar")
+            self.assertLess(ratio_scalar, ratio_ring)
 
-    def test_03_c3_3d_icosahedral_catalog(self) -> None:
-        """C3: 6 intact zero-dipole 3D icosahedral frameworks & Bergman 1/1 exact YK cages."""
-        v3d = self.p2["viable_3d_icosahedral"]
-        self.assertEqual(len(v3d), 6)
-        by_name = {r["name"]: r for r in v3d}
-
-        berg = by_name["Bergman_1_1_FK"]
-        self.assertTrue(berg["is_pure_fk"])
-        self.assertEqual(berg["nw"], 460)
-        self.assertEqual(berg["n_cages"], 81)
-        self.assertEqual(berg["cage_types"], {"5^12": 49, "5^12.6^4": 20, "5^12.6^2": 6, "5^12.6^3": 6})
-        self.assertAlmostEqual(berg["mw_e0"], -50.8739, places=3)
-        self.assertAlmostEqual(berg["p0_err_kj"], 0.0347, places=3)
-
-        for r in v3d:
-            self.assertTrue(r["ice_rule_ok"], f"{r['name']} failed ice rule")
-            self.assertLess(r["dipole_per_mol"], 1e-3, f"{r['name']} non-zero dipole")
-            self.assertGreaterEqual(r["cage_radii"]["r_inscribed_min_A"], 3.20)
-            self.assertLessEqual(r["cage_radii"]["r_inscribed_max_A"], 4.35)
-
-        self.assertAlmostEqual(by_name["Icos21_F_r1.35_2S"]["mw_e0"], -48.4930, places=3)
-        self.assertAlmostEqual(by_name["Mackay_1_1_2S"]["mw_e0"], -47.8702, places=3)
-
-    def test_04_c4_yk_nogo_and_anisotropic_splitting(self) -> None:
-        """C4: Exact YK barycentric chord identity & anisotropic prolate-dimer splitting."""
-        aud = self.p3["bergman_yk_audit"]
-        self.assertAlmostEqual(aud["yk_weights"]["CS2"], 17.0 / 23.0, places=8)
-        self.assertAlmostEqual(aud["yk_weights"]["HS1"], 6.0 / 23.0, places=8)
-        self.assertAlmostEqual(aud["chord_penalty_kj"], 0.3560, places=3)
-
-        # Verify exact algebraic YK cage-ratio identity: 340/460 * CS2 + 120/460 * HS1 = Bergman
-        self.assertEqual(340 + 120, 460)
-        self.assertAlmostEqual(340 * (16 / 136) + 120 * (6 / 80), 49.0, places=10)
-        self.assertAlmostEqual(120 * (4 / 80), 6.0, places=10)
-        self.assertAlmostEqual(340 * (8 / 136), 20.0, places=10)
-
-        top_pure = aud["best_pure_records"][0]
-        self.assertEqual(top_pure["guest"], "VDIM_L3.4")
-        self.assertAlmostEqual(top_pure["min_split_vs_chord_kj"], -0.5658, places=3)
-        self.assertAlmostEqual(aud["best_binary_unconstrained"]["gap_kj"], 0.1949, places=3)
-
-        # Real-molecule binary best remains strictly metastable (No-Go)
-        berg_real = self.p3["real_binary_best_gap"]["Bergman_1_1_FK"]
-        self.assertAlmostEqual(berg_real["gap_kj"], 0.3247, places=3)
-        self.assertGreater(self.p3["sensitivity_audit"]["Bergman_1_1_FK"]["gap_mu_minus_020_kj"], 0.0)
-
-    def test_05_c5_nonfk_escape_windows(self) -> None:
-        """C5: 7 ground states in virtual map; HS3, helper-free NON, and SGT stability."""
+    def test_03_c3_nonfk_escape_windows(self) -> None:
+        """C3: 7 ground states in virtual map; HS3, helper-free NON, and SGT stability."""
         vm = self.p3["virtual_inverse_design"]
         self.assertEqual(len(vm["present_ground_states_in_map"]), 7)
         for p in ("CS1", "CS2", "HS1", "sV", "HS3", "NON", "SGT"):
             self.assertIn(p, vm["present_ground_states_in_map"])
 
-        # HS3: helper-required stabilization
         hs3_v = vm["min_gaps_by_framework"]["HS3"]
         self.assertGreater(hs3_v["min_gap_pure_kj"], 0.0)
         self.assertLess(hs3_v["min_gap_bin_kj"], -0.70)
         self.assertAlmostEqual(self.p3["real_binary_best_gap"]["HS3"]["gap_kj"], -0.4237, places=3)
         self.assertLess(self.p3["sensitivity_audit"]["HS3"]["gap_mu_plus_020_kj"], 0.0)
 
-        # NON: helper-free pure liquid 22DMB stabilization
         self.assertAlmostEqual(self.p3["real_pure_best_gap"]["NON"]["gap_kj"], -0.4593, places=3)
         self.assertEqual(self.p3["real_pure_best_gap"]["NON"]["guest"], "22DMB")
         self.assertAlmostEqual(self.p3["real_binary_best_gap"]["NON"]["gap_kj"], -0.2305, places=3)
         self.assertLess(self.p3["sensitivity_audit"]["NON"]["gap_mu_plus_020_kj"], 0.0)
         self.assertAlmostEqual(self.p3["sensitivity_audit"]["NON"]["gap_250K_kj"], -0.5377, places=3)
 
-        # SGT: ultra-large-cage virtual stability & 250 K threshold
         self.assertAlmostEqual(vm["min_gaps_by_framework"]["SGT"]["min_gap_pure_kj"], -1.3103, places=3)
         self.assertAlmostEqual(self.p3["sensitivity_audit"]["SGT"]["gap_250K_kj"], -0.0263, places=3)
 
-    def test_06_c6_nonfk_3d_qc_nogo_rule(self) -> None:
-        """C6: Quantitative No-Go barrier for medium-cage non-FK 3D icosahedral QC."""
+    def test_04_c4_giant_cage_design_rule(self) -> None:
+        """C4: Quantitative giant-cage density design rule separating NON/SGT from DDR."""
         vm = self.p3["virtual_inverse_design"]["min_gaps_by_framework"]
-        self.assertAlmostEqual(vm["Icos21_F_r1.35_2S"]["min_gap_pure_kj"], 1.5330, places=3)
-        self.assertAlmostEqual(vm["Mackay_1_1_2S"]["min_gap_pure_kj"], 2.1234, places=3)
-        self.assertAlmostEqual(self.p3["real_binary_best_gap"]["Icos21_F_r1.35_2S"]["gap_kj"], 2.4600, places=3)
-        self.assertAlmostEqual(self.p3["real_binary_best_gap"]["Mackay_1_1_2S"]["gap_kj"], 3.2221, places=3)
-        self.assertGreater(self.p3["sensitivity_audit"]["Icos21_F_r1.35_2S"]["gap_mu_minus_020_kj"], 2.0)
-        self.assertGreater(self.p3["sensitivity_audit"]["Mackay_1_1_2S"]["gap_mu_minus_020_kj"], 2.8)
+        self.assertAlmostEqual(vm["NON"]["min_gap_pure_kj"], -1.3113, places=3)
+        self.assertAlmostEqual(vm["SGT"]["min_gap_pure_kj"], -1.3103, places=3)
+        self.assertAlmostEqual(vm["DDR"]["min_gap_bin_kj"], 0.7913, places=3)
+        self.assertAlmostEqual(self.p3["real_binary_best_gap"]["DDR"]["gap_kj"], 1.2529, places=3)
 
 
 if __name__ == "__main__":

@@ -4,23 +4,34 @@ AI駆動研究（Agent-Native Research Artifact ワークフロー）による�
 
 ## 収録プロジェクト
 
+*(Open Peer Review [Issue #1](https://github.com/shunsei-M/AI_Papers/issues/1) の構成見直し提案に基づき、2026-12-25 に 2 報体制へ整理しました。)*
+
 | ID | フォルダ | タイトル | ステータス | 主要成果物 |
 |---|---|---|---|---|
-| **01** | [`AI_Paper_01/`](AI_Paper_01/) | 包接水和物における非 Frank–Kasper 骨格歪み理論・3次元正20面体準結晶近似の創製およびゲスト逆設計<br>*Framework Strain, Icosahedral Quasicrystal Approximants, and Guest Inverse Design Beyond the Frank–Kasper Simplex in Clathrate Hydrates* | **Phase 4 完了（v1.0 内部版 PDF 完成・自動検証 7/7 PASS）** | [EN PDF](AI_Paper_01/paper/AI_Paper_01-en.pdf) / [JA PDF](AI_Paper_01/paper/AI_Paper_01-ja.pdf) / [`claims.yaml`](AI_Paper_01/claims.yaml) / [`tests/test_claims.py`](AI_Paper_01/tests/test_claims.py) |
+| **01** | [`AI_Paper_01/`](AI_Paper_01/) | Frank–Kasper 単体を超えた包接水和物の統一骨格歪み理論とゲスト逆設計：ヘルパー不要 `NON` および超大型ケージ `SGT` 水和物の発見<br>*Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free `NON` and Ultra-Large-Cage `SGT` Hydrates* | **v1.1.0-dev（構成改訂・自動検証 5/5 PASS；補強 A・B 後に v2.0 確定予定）** | [EN PDF](AI_Paper_01/paper/AI_Paper_01-en.pdf) / [JA PDF](AI_Paper_01/paper/AI_Paper_01-ja.pdf) / [`claims.yaml`](AI_Paper_01/claims.yaml) / [`tests/test_claims.py`](AI_Paper_01/tests/test_claims.py) |
+| **02** | [`AI_Paper_02/`](AI_Paper_02/) | 3次元正20面体準結晶クラスレートハイドレート：二段階 Pachner 双対創製・YK 重心 No-Go 境界および巨大ケージ安定化経路<br>*Three-Dimensional Icosahedral Quasicrystal Clathrate Hydrates: Two-Stage Pachner Dual Generation, YK Barycentric No-Go Bounds, and Giant-Cage Stabilization Pathways* | **v0.5.0-dev（ベースライン `C1`–`C3` 分離・自動検証 4/4 PASS；巨大ケージ 3D 準結晶設計へ進行中）** | [`AGENTS.md`](AI_Paper_02/AGENTS.md) / [`claims.yaml`](AI_Paper_02/claims.yaml) / [`EXPLORATION.md`](AI_Paper_02/EXPLORATION.md) / [`tests/test_claims.py`](AI_Paper_02/tests/test_claims.py) |
 
-### AI_Paper_01 進捗サマリ（Phase 0 → Phase 4 完遂）
-- **Phase 0**: 研究基盤・核数式（[`Main/THEORY_CORE.md`](AI_Paper_01/Main/THEORY_CORE.md)）・参照リポジトリ取得（[`references/fetch_refs.sh`](AI_Paper_01/references/fetch_refs.sh)）整備。
-- **Phase 1（1A＋1B）**: 零ハイパーパラメータ・1係数統一空骨格歪み理論（$P_0/P_{0\mathrm{b}}$：20群 LOGO-CV RMSE `0.190–0.205 kJ/mol`）の確立、純Python mW 0 K 緩和器（`mw_relax.py`：LAMMPS と `0.0000 kJ/mol` 一致）、未学習 `GenIce3` 非FK 21 構造ゼロ再フィット検証、WWW 4/7 員環欠陥での `PerRing` 反証。
-- **Phase 2**: 二段階ビステラー Pachner アニーリング＋調和双対プリインフレーションによる完全4配位・厳密無分極（`Dip/N < 1e-4`）3D 正20面体準結晶クラスレート 6 骨格（純FK `Bergman_1_1_FK`＋非FK 6D 2/1 / Mackay / Tsai 5 骨格）の創製とカタログ化。
-- **Phase 3**: 全原子 6D `vdwp.cage`（12 骨格×42 対称軌道×50 ゲスト×4 温度）＋PR-EOS・厳密下凸包 VLE 逆設計により、純FK `Bergman 1/1` の **YK 重心 No-Go 定理と棒状異方ダイマー分裂**、純液体 `22DMB` による非FK **`NON` のヘルパー不要安定化**、および FK 単体脱出のための **巨大ケージ密度設計則**（$R_{\mathrm{inscr}} \ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}} \ge 0.06$）を定量確定。
-- **Phase 4（v1.0 内部向け版）**: `claims.yaml`・`CITATION.cff`・`codemeta.json`・デュアル `LICENSE`（MIT / CC-BY-4.0）・`tests/test_claims.py`（**7/7 PASS**）・公式 `agent-native-paper` バリデーション通過、および日英同期 PDF（[EN 11頁](AI_Paper_01/paper/AI_Paper_01-en.pdf) / [JA 10頁](AI_Paper_01/paper/AI_Paper_01-ja.pdf)）のビルド・目視検証を完了。
+---
+
+### 今後の補強ロードマップ
+
+- **`AI_Paper_01`（v2.0 確定に向けた 2 大補強）**:
+  - **補強 A（`NC3` 解消）**: `NON` ($N_w=88$) の直接 TIP4P/Ice 空骨格エネルギー評価および GROMACS による `NON + 純液体 22DMB` 柔軟格子 NPT-MD 安定性検証。
+  - **補強 B（`NC2` 解消）**: `SGT` 向けに 273 K で完全な液体となる超大型ゲスト（`1,3-dimethyladamantane`, `1-ethyladamantane`, `perfluoromethylcyclohexane`, `tert-butylcyclohexane`, `cis-decalin` 等）の 6D `vdwp.cage`＋PR-EOS/VLE 追加スクリーニング。
+- **`AI_Paper_02`（v1.0 執筆に向けた重点補強）**:
+  - **補強 1（核心）**: `AI_Paper_01` の巨大ケージ密度設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を適用した巨大ケージ内蔵型 3D 正20面体準結晶の創製。
+  - **補強 2**: `Bergman 1/1` 向け実在棒状・異方ゲスト探索および三成分混合検証。
+  - **補強 3**: 直接 TIP4P/Ice 評価およびフェイゾンエントロピー見積り。
+
+---
 
 ## クイック検証
 
 ```bash
 python3 -m unittest discover -s AI_Paper_01/tests -v
+python3 -m unittest discover -s AI_Paper_02/tests -v
 ```
 
 ## 設計方針
 - 松本正和准教授の [`vitroid/agent-native-paper`](https://github.com/vitroid/agent-native-paper) における **Native-First Mode（Phase 2A → 2B → 2C）** に準拠。
-- 各論文フォルダでは、研究の核となる数式・探索ログを `Main/` に、引用文献・参照リポジトリ・再現取得スクリプトを `references/` に整理し、主要発見が結晶化した段階で `claims.yaml`・`tests/test_claims.py`・日英同期 LaTeX/PDF へ固定化する。
+- 各論文フォルダは `AGENTS.md`・`claims.yaml`・`EXPLORATION.md`・`tests/test_claims.py`・`CITATION.cff`・`codemeta.json`・デュアル `LICENSE`（MIT / CC-BY-4.0）を備えた独立した Agent-Native Research Artifact として管理する。

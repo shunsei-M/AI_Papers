@@ -1,0 +1,144 @@
+# Machine-Readable Scientific Claims & Provenance Specification for AI_Paper_02
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "AI_Paper_02"
+  title: "Three-Dimensional Icosahedral Quasicrystal Clathrate Hydrates: Two-Stage Pachner Dual Generation, YK Barycentric No-Go Bounds, and Giant-Cage Stabilization Pathways"
+  title_ja: "3次元正20面体準結晶クラスレートハイドレート：二段階 Pachner 双対創製・YK 重心 No-Go 境界および巨大ケージ安定化経路"
+  version: "0.5.0-dev"
+  authors:
+    - "Shunsei-M"
+  repository_url: "https://github.com/shunsei-M/AI_Papers"
+  companion_paper: "../AI_Paper_01/claims.yaml"
+  dependencies:
+    - name: "AI_Paper_01"
+      repository: "https://github.com/shunsei-M/AI_Papers"
+      role: "Unified non-FK framework strain law (P0/P0b) and giant-cage density design rule (R_inscr >= 4.6-5.3 A, alpha_giant >= 0.06)"
+    - name: "M2026F"
+      repository: "https://github.com/vitroid/M2026F"
+      tag: "v1.0"
+      swhid: "swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25"
+      role: "Biharmonic graph elasticity baseline and 2D quasicrystal approximant benchmarks"
+    - name: "vdwp"
+      repository: "https://github.com/vitroid/vdwp"
+      tag: "M2026C-v3"
+      swhid: "swh:1:rel:89be66e116036a6e6a7180c240c8b023447b4764"
+      role: "Atomistic 6D Sobol QMC cage free-energy integration (vdwp.cage) and PR-EOS + lower convex-hull VLE"
+
+assumptions:
+  - id: A1
+    statement: >-
+      3D icosahedral clathrate frameworks are generated as exact 4-regular periodic
+      Voronoi/Laguerre duals of 6D cut-and-project (Fibonacci 2/1) and crystallographic
+      Bergman/Mackay/Tsai cage-center packings, after Two-Stage bistellar Pachner
+      annealing (Stage A: q<=4 TCP repulsion; Stage B: pure q=3 elimination) and
+      Stage 0 harmonic dual pre-inflation to remove Voronoi sliver edges without
+      breaking 4-regularity.
+    scope: "All 6 intact 3D icosahedral frameworks pass strict 4-coordination under triclinic Stillinger-Weber mW 0 K relaxation and Eulerian zero-dipole Bernal-Fowler ice-rule orientation (Dip/N < 1e-4)."
+  - id: A2
+    statement: >-
+      6D cage free energies f_{i,k}(T) are computed via vdwp.cage (3D periodic Ewald,
+      tricubic B-splines, 2-stage stratified 6D Sobol QMC) on rigid depolarized
+      TIP4P/Ice lattices isotropically scaled from 0 K mW to the exact 273 K TIP4P/Ice
+      molar volume scale (s = 1.037062), assuming single occupancy and rigid nonpolarizable
+      guest potentials.
+    scope: "7 symmetry orbits of Bergman_1_1_FK and 6 radius-stratified bins each of Icos21_F_r1.35_2S and Mackay_1_1_2S, compared against all 9 crystalline competitors."
+  - id: A3
+    statement: >-
+      Empty-framework chemical potentials mu_e(P_0=5 MPa) use exact vdwp.crystals
+      values for {CS1, CS2, TS1, HS1} and 1:1 mW-anchored offsets for 3D QC and non-FK
+      frameworks, audited with +-0.20 kJ/mol sensitivity shifts and multicomponent
+      PR-EOS + lower convex-hull binary VLE.
+    scope: "All grand-potential gap evaluations at T in {250, 273.15} K."
+
+models:
+  - id: TwoStage_Pachner_Dual
+    description: "Two-Stage bistellar Pachner annealing (Stage A q<=4 TCP repulsion -> Stage B pure q=3 cleanup, with q=3 fallback) + Stage 0 harmonic dual pre-inflation."
+    provenance: "chosen_in_regime"
+    caveat: "Guarantees n(q=3)=0 and strict 4-regular dual topology prior to triclinic mW relaxation."
+
+  - id: Phase3_vdWP_6D_PR_VLE
+    description: "Multicomponent single-occupancy vdWP grand-potential competition using 6D vdwp.cage free energies and PR-EOS + lower convex-hull binary VLE."
+    provenance: "literature"
+    caveat: "Includes +-0.20 kJ/mol empty-lattice sensitivity audit."
+
+claims:
+  - id: C1
+    title: "Two-Stage Pachner dual generation produces 6 intact, zero-dipole 3D icosahedral quasicrystal clathrate frameworks"
+    statement: >-
+      Two-Stage bistellar Pachner annealing plus Stage 0 harmonic dual pre-inflation
+      yields 6 intact, strictly 4-coordinated, zero-dipole (Dip/N < 1e-4) 3D icosahedral
+      clathrate frameworks spanning pure-FK Bergman 1/1 (Im-3, Nw=460, 81 cages with exact
+      YK counts 5^12:49, 5^12.6^2:6, 5^12.6^3:6, 5^12.6^4:20, E^0 = -50.8739 kJ/mol,
+      +0.438 kJ/mol vs CS2, zero-refit P0 error +0.035 kJ/mol) and 5 novel non-FK 3D
+      icosahedral approximants (6D 2/1 F/P-type, Mackay 1/1, Tsai 1/1: E^0 = -48.4930
+      to -47.2983 kJ/mol, R_inscr = 3.25-4.30 A).
+    verification:
+      data_file: "data/phase2_master_catalog.json"
+      test_method: "test_01_c1_3d_icosahedral_catalog"
+      invariants:
+        n_viable_3d_icosahedral: 6
+        bergman_nw: 460
+        bergman_cages: 81
+        bergman_mw_e0_kj: -50.8739
+        bergman_p0_err_kj: 0.0347
+        best_nonfk_3d_mw_e0_kj: -48.4930
+
+  - id: C2
+    title: "YK Barycentric No-Go Theorem for pure-FK Bergman 1/1 and anisotropic prolate-dimer Wyckoff splitting"
+    statement: >-
+      Bergman 1/1 lies identically on the CS2-HS1 edge of the Frank-Kasper YK simplex:
+      alpha(Bergman) = (17/23)*alpha(CS2) + (6/23)*alpha(HS1), with an empty-framework
+      chord penalty of +0.3560 kJ/mol. Atomistic 6D vdwp.cage calculations across all
+      7 Im-3 symmetry orbits prove that isotropic spherical guests (sigma = 3.2-6.8 A)
+      yield zero favorable Wyckoff splitting (delta_mu_split >= +0.0001 kJ/mol, strict
+      No-Go). Prolate anisotropic dimers (VDIM_L3.4) break cage transferability by
+      -0.5658 kJ/mol, halving the global competition gap to +0.1949 kJ/mol (virtual
+      binary) and +0.3247 kJ/mol (real Ar+cC6H12 at 273.15 K; +0.3086 kJ/mol at 250 K).
+    verification:
+      data_file: "data/phase3_inverse_design_results.json"
+      test_method: "test_02_c2_yk_nogo_and_anisotropic_splitting"
+      invariants:
+        chord_penalty_kj: 0.3560
+        prolate_dimer_split_kj: -0.5658
+        best_virtual_bin_gap_kj: 0.1949
+        best_real_bin_gap_kj: 0.3247
+
+  - id: C3
+    title: "Quantitative No-Go barrier for medium-cage non-FK 3D icosahedral approximants and giant-cage design target"
+    statement: >-
+      Generic 6D cut-and-project and Mackay non-FK 3D icosahedral approximants
+      (Icos21_F_r1.35_2S and Mackay_1_1_2S) face robust No-Go barriers (+1.533 and
+      +2.123 kJ/mol virtual; +2.460 and +3.222 kJ/mol real PR-EOS+VLE) because their
+      4-rings incur +2.82-3.44 kJ/mol bending strain while dispersing into medium cages
+      (R_inscr <= 4.16 A) unable to sterically exclude FK competitors. Combined with
+      AI_Paper_01's giant-cage density design rule, stabilizing a non-FK 3D icosahedral
+      quasicrystal requires engineering giant cavities (R_inscr >= 4.6-5.3 A) at high
+      density (alpha_giant >= 0.06 cages/H2O) inside the icosahedral cluster tiling.
+    verification:
+      data_file: "data/phase3_inverse_design_results.json"
+      test_method: "test_03_c3_nonfk_3d_qc_nogo_barrier"
+      invariants:
+        icos21_virtual_gap_kj: 1.5330
+        icos21_real_gap_kj: 2.4600
+        mackay_virtual_gap_kj: 2.1234
+        mackay_real_gap_kj: 3.2221
+
+non_claims:
+  - id: NC1
+    statement: >-
+      Current v0.5 baseline does NOT claim a thermodynamically stable 3D icosahedral
+      quasicrystal hydrate; breaking the No-Go boundary via giant-cage-decorated 3D
+      icosahedral packings and anisotropic real-guest design is the active next-stage
+      reinforcement target of AI_Paper_02.
+  - id: NC2
+    statement: >-
+      The catalog currently explores finite 1/1 and 2/1 periodic approximants
+      (Nw = 334-460) and omits configurational phason entropy of true aperiodic
+      3D quasicrystals.
+  - id: NC3
+    statement: >-
+      Empty-framework chemical potentials are mapped from 0 K mW to TIP4P/Ice (with
+      +-0.20 kJ/mol sensitivity audits) assuming rigid single-occupancy lattices;
+      direct TIP4P/Ice relaxation of Bergman 1/1 and giant-cage 3D QC candidates is
+      planned prior to manuscript drafting.

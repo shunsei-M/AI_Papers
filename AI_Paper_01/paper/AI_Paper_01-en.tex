@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=2.4cm]{geometry}
+\usepackage[margin=2.3cm]{geometry}
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -22,8 +22,6 @@
   urlcolor=blue!60!black
 }
 
-\newtheorem{theorem}{Theorem}
-
 \newcommand{\kB}{k_{\mathrm{B}}}
 \newcommand{\Sbih}{S_{\mathrm{bih}}}
 \newcommand{\Beff}{B_{\mathrm{eff}}}
@@ -33,37 +31,37 @@
 \newcommand{\kappac}{\boldsymbol{\kappa}_c}
 \newcommand{\dPhi}{\Delta\Phi_{\mathrm{comp}}}
 
-\title{\textbf{Framework Strain, Icosahedral Quasicrystal Approximants, and Guest Inverse Design Beyond the Frank--Kasper Simplex in Clathrate Hydrates}}
+\title{\textbf{Escaping the Frank--Kasper Simplex in Clathrate Hydrates:\\Unified Framework Strain Theory and Inverse Design of\\Helper-Free \texttt{NON} and Ultra-Large-Cage \texttt{SGT} Hydrates}}
 
 \author{Shunsei-M\thanks{Email: \texttt{ies02nuhs01@gmail.com}}\\
 \small Theoretical Chemistry Laboratory, Okayama University,\\
 \small 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan}
 
-\date{December 23, 2026}
+\date{December 25, 2026 \quad (\textit{v1.1.0-dev Restructured Draft; v2.0 Planned After Reinforcements A \& B})}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Predicting the thermodynamic stability of non-Frank--Kasper (non-FK) clathrate hydrates and three-dimensional (3D) icosahedral quasicrystal approximants requires uniting an accurate empty-framework strain theory beyond planar five- and six-membered rings with rigorous multicomponent guest thermodynamics. Here we establish an integrated three-stage computational framework addressing this challenge. First, we derive a zero-hyperparameter, single-fitted-parameter unified empty-framework energy law ($P_0/P_{0\mathrm{b}}$) combining exact analytical Stillinger--Weber three-body puckered-ring angle bending ($K_{3b}^{\mathrm{mW}} = 104.12\,\mathrm{kJ\,mol^{-1}}$; geometric chair six-ring amplitude $z_c \equiv r_0/6 = 0.44758\,\text{\AA}$) with geometrically softened biharmonic graph elasticity ($k_{\mathrm{bih}} = 69.98$ and $90.08\,\mathrm{kJ\,mol^{-1}}$). Under strictly nested 20-group leave-one-group-out cross-validation across 85 FK and non-FK water networks, $P_0/P_{0\mathrm{b}}$ reduces root-mean-square error more than threefold relative to planar biharmonic elasticity (to $0.205$ and $0.190\,\mathrm{kJ\,mol^{-1}}$, $R^2 = 0.916\text{--}0.928$), improves 14-group FK generalization ($122.5\text{--}133.8\,\mathrm{J\,mol^{-1}}$), maintains held-out quasicrystal accuracy ($20.4\,\mathrm{J\,mol^{-1}}$ mW; $135.4\,\mathrm{J\,mol^{-1}}$ LOGO-CV and $25.0\,\mathrm{J\,mol^{-1}}$ QC MAE in TIP4P/Ice), validates zero-refit across 21 unseen \texttt{GenIce3} non-FK topologies (pre-relaxation Spearman $\rho = 0.789$ vs.\ $-0.108$ and RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$ for planar theory), and falsifies per-ring curvature attenuation on 4/7-ring WWW defects due to unscreened topological monopoles. Second, we introduce Two-Stage bistellar Pachner annealing coupled with harmonic dual pre-inflation to construct six intact, strictly four-coordinated, zero-dipole 3D icosahedral quasicrystal clathrate frameworks spanning pure-FK Bergman 1/1 ($Im\bar{3}$, $N_w = 460$, 81 cages, $E^0 = -50.8739\,\mathrm{kJ\,mol^{-1}}$, $+0.438\,\mathrm{kJ\,mol^{-1}}$ vs.\ CS-II, zero-refit $P_0$ error $+0.035\,\mathrm{kJ\,mol^{-1}}$) and five novel non-FK 3D icosahedral approximants (6D 2/1 Fibonacci, Mackay 1/1, and Tsai 1/1: $E^0 = -48.4930$ to $-47.2983\,\mathrm{kJ\,mol^{-1}}$). Third, full atomistic six-dimensional cage free-energy integration (\texttt{vdwp.cage}) across 12 frameworks, 42 symmetry-resolved cage orbits, and 50 guests with Peng--Robinson equation-of-state and convex-hull VLE competition proves an exact Yarmolyuk--Kripyakevich (YK) barycentric No-Go bound for pure-FK Bergman 1/1 (chord penalty $+0.356\,\mathrm{kJ\,mol^{-1}}$, zero splitting for isotropic spheres), demonstrates that prolate anisotropic dimers break transferability by $-0.566\,\mathrm{kJ\,mol^{-1}}$ (halving the metastability gap to $+0.195\,\mathrm{kJ\,mol^{-1}}$ virtual and $+0.325\,\mathrm{kJ\,mol^{-1}}$ real), and reveals how non-FK clathrasils escape the YK simplex: pure liquid 2,2-dimethylbutane stabilizes \texttt{NON} without any helper gas ($\dPhi = -0.459\,\mathrm{kJ\,mol^{-1}}$ at 2000 bar; $-0.231\,\mathrm{kJ\,mol^{-1}}$ at 1500 bar; $-0.538\,\mathrm{kJ\,mol^{-1}}$ at 250 K), while \texttt{HS3} (sH) wins with helper gases ($-0.424\,\mathrm{kJ\,mol^{-1}}$) and ultra-large-cage \texttt{SGT} reaches $-1.310\,\mathrm{kJ\,mol^{-1}}$ virtually ($-0.026\,\mathrm{kJ\,mol^{-1}}$ at 250 K). Contrasting these winners against non-FK 3D icosahedral approximants (No-Go barriers $+1.533$ to $+3.222\,\mathrm{kJ\,mol^{-1}}$) yields a quantitative giant-cage density design rule ($R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$, $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$) for escaping the Frank--Kasper simplex.
+Clathrate hydrates belonging to the Frank--Kasper (FK) family are confined by the Yarmolyuk--Kripyakevich (YK) linear constraint to a two-dimensional cage-composition simplex spanned by cubic structure~I (CS-I), cubic structure~II (CS-II), and hexagonal structure~I (HS-I). Discovering stable non-Frank--Kasper (non-FK) hydrates beyond hexagonal structure~H (\texttt{HS3}/sH) requires uniting an accurate empty-framework strain theory beyond planar five- and six-membered rings with rigorous atomistic multicomponent guest thermodynamics. Here we establish both components and identify quantitative structural and guest design rules for escaping the FK simplex. First, we derive a zero-hyperparameter, single-fitted-parameter unified empty-framework energy law ($P_0/P_{0\mathrm{b}}$) combining exact analytical Stillinger--Weber three-body puckered-ring angle bending ($K_{3b}^{\mathrm{mW}} = 104.12\,\mathrm{kJ\,mol^{-1}}$; zero-parameter chair six-ring amplitude $z_c \equiv r_0/6 = 0.44758\,\text{\AA}$) with geometrically softened biharmonic graph elasticity ($k_{\mathrm{bih}} = 69.98$ and $90.08\,\mathrm{kJ\,mol^{-1}}$). Under strictly nested 20-group leave-one-group-out cross-validation across 85 FK and non-FK water networks, $P_0/P_{0\mathrm{b}}$ reduces RMSE more than threefold relative to planar biharmonic theory (to $0.205$ and $0.190\,\mathrm{kJ\,mol^{-1}}$, $R^2 = 0.916\text{--}0.928$), improves 14-group FK generalization ($122.5\text{--}133.8\,\mathrm{J\,mol^{-1}}$), maintains held-out quasicrystal accuracy ($20.4\,\mathrm{J\,mol^{-1}}$ mW; $135.4\,\mathrm{J\,mol^{-1}}$ LOGO-CV and $25.0\,\mathrm{J\,mol^{-1}}$ QC MAE in TIP4P/Ice), validates zero-refit across 21 unseen \texttt{GenIce3} non-FK topologies (pre-relaxation Spearman $\rho = 0.789$ vs.\ $-0.108$ and RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$ for planar theory), and falsifies per-ring curvature attenuation on 4/7-ring WWW defects due to unscreened topological monopoles. Second, atomistic six-dimensional cage free-energy integration (\texttt{vdwp.cage}) across five FK competitors and four low-strain non-FK frameworks (\texttt{HS3}, \texttt{NON}, \texttt{DDR}, \texttt{SGT}) with Peng--Robinson equation-of-state and exact lower convex-hull VLE competition reveals seven thermodynamic ground states on a single continuous virtual-guest map. Under real-molecule competition (26 pure guests and 325 binary mixtures), we reproduce the helper-gas requirement of \texttt{HS3} ($\dPhi = -0.424\,\mathrm{kJ\,mol^{-1}}$ for \texttt{Ar+adamantane}; $-0.113\,\mathrm{kJ\,mol^{-1}}$ for liquid \texttt{Ar+22DMB}), predict \textbf{helper-free thermodynamic stabilization of non-FK \texttt{NON} by pure liquid 2,2-dimethylbutane} ($\dPhi = -0.459\,\mathrm{kJ\,mol^{-1}}$ at 2000 bar; $-0.231\,\mathrm{kJ\,mol^{-1}}$ at 1500 bar, surviving $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity; $-0.538\,\mathrm{kJ\,mol^{-1}}$ at 250~K), and identify a wide stability window for ultra-large-cage \texttt{SGT} ($\dPhi = -1.310\,\mathrm{kJ\,mol^{-1}}$ virtually; $-0.026\,\mathrm{kJ\,mol^{-1}}$ at 250~K). Contrasting \texttt{NON} ($\alpha_{\mathrm{giant}} = 0.0909$) and \texttt{SGT} ($\alpha_{\mathrm{giant}} = 0.0625$, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$) against metastable \texttt{DDR} ($\alpha_{\mathrm{giant}} = 0.0500$, $\dPhi = +0.791/+1.253\,\mathrm{kJ\,mol^{-1}}$) establishes a quantitative giant-cage density design rule ($R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$, $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$) governing thermodynamic escape from the Frank--Kasper simplex.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Clathrate hydrates are tetrahedrally coordinated hydrogen-bonded water frameworks enclosing guest molecules in polyhedral cages~\cite{sloan2008}. Within van der Waals--Platteeuw (vdWP) statistical thermodynamics~\cite{vdwp1959}, polymorph selectivity hinges on the delicate competition between the guest-free (empty) framework chemical potential $\mu_e^\alpha(P)$ and the guest-occupancy stabilization term $\Delta\mu_{\mathrm{occ}}^\alpha(T,\mathbf{f})$. For the Frank--Kasper (FK) clathrate family built solely from five- and six-membered rings~\cite{frank1958}---including cubic structure~I (CS-I), cubic structure~II (CS-II), hexagonal structure~I (HS-I), tetragonal structure~I (TS-I), and two-dimensional (2D) dodecagonal/decagonal quasicrystal approximants~\cite{cockayne1995}---the Yarmolyuk--Kripyakevich (YK) linear constraint confines every cage composition vector to the two-dimensional simplex spanned by $\{\mathrm{CS\text{-}I}, \mathrm{CS\text{-}II}, \mathrm{HS\text{-}I}\}$~\cite{matsumoto2011,kawahara2026}.
+Clathrate hydrates are tetrahedrally coordinated hydrogen-bonded water crystals whose polyhedral cages enclathrate guest molecules~\cite{sloan2008}. Within van der Waals--Platteeuw (vdWP) thermodynamics~\cite{vdwp1959}, polymorph selectivity balances the guest-free (empty) framework chemical potential $\mu_e^\alpha(P)$ against the guest-occupancy stabilization $\Delta\mu_{\mathrm{occ}}^\alpha(T,\mathbf{f})$. In the Frank--Kasper (FK) clathrate family composed solely of five- and six-membered rings~\cite{frank1958}---cubic structure~I (CS-I), cubic structure~II (CS-II), hexagonal structure~I (HS-I), tetragonal structure~I (TS-I), hexagonal Laves \texttt{sV} (\texttt{C14}), and two-dimensional (2D) quasicrystal approximants~\cite{cockayne1995}---the Yarmolyuk--Kripyakevich (YK) linear constraint confines all cage compositions to the two-dimensional simplex spanned by $\{\mathrm{CS\text{-}I}, \mathrm{CS\text{-}II}, \mathrm{HS\text{-}I}\}$~\cite{matsumoto2011,kawahara2026}.
 
-Recent breakthroughs have clarified both halves of FK hydrate thermodynamics. On the host side, Matsumoto~\cite{matsumoto2026f} demonstrated that empty FK framework energies are governed by the long-range biharmonic graph elasticity $\Sbih = N_w^{-1}\kappac^\top (L^+)^2 \kappac$ of six-ring disclinations~\cite{nelson1983,sadoc1999,regge1961}, achieving $136\text{--}138\,\mathrm{J\,mol^{-1}}$ leave-one-group-out cross-validation (LOGO-CV) accuracy without hyperparameters. On the guest side, grand-potential phase-diagram formulations~\cite{matsumoto2026}, fast six-dimensional (6D) atomistic cage free-energy integration (\texttt{vdwp.cage})~\cite{matsumoto2026c}, and real-fluid design rules incorporating Peng--Robinson equations of state (PR-EOS) and exact lower convex-hull vapor--liquid equilibrium (VLE)~\cite{matsumoto2026d} have enabled accurate prediction of multicomponent FK phase competition, including Wyckoff cage-splitting stabilization of TS-I.
+Recent Agent-Native studies have established sharp theoretical foundations within the FK simplex. Matsumoto~\cite{matsumoto2026f} demonstrated that empty FK framework energies are governed by the long-range biharmonic graph elasticity $\Sbih = N_w^{-1}\kappac^\top (L^+)^2 \kappac$ of six-ring disclinations~\cite{nelson1983,sadoc1999,regge1961} ($136\text{--}138\,\mathrm{J\,mol^{-1}}$ LOGO-CV accuracy), while grand-potential phase diagrams~\cite{matsumoto2026}, fast six-dimensional (6D) atomistic cage integration (\texttt{vdwp.cage})~\cite{matsumoto2026c}, and Peng--Robinson equation-of-state (PR-EOS) plus exact lower convex-hull vapor--liquid equilibrium (VLE) screening~\cite{matsumoto2026d} resolved real-fluid multicomponent competition among FK crystals.
 
-Three fundamental questions, however, remain open beyond the planar FK regime:
+Outside the FK simplex, however, two decisive gaps persist. First, planar biharmonic elasticity breaks down in non-FK networks containing four- or seven-membered rings due to intra-vertex 4/6-ring sign cancellation (underestimating sodalite \texttt{SOD}) and three-dimensional (3D) puckering of six- and seven-membered rings (overestimating ice~$\mathrm{I_h}$ and Wooten--Winer--Weaire [WWW] 4/7-ring defects)~\cite{matsumoto2026f}. Second, apart from the celebrated hexagonal structure~H (\texttt{HS3}/sH) discovered by Ripmeester et al.~\cite{ripmeester1987}---which requires a small helper gas alongside a bulky guest---the thermodynamic conditions under which other low-strain non-FK clathrasils (\texttt{NON}, \texttt{DDR}, \texttt{SGT}) can defeat \emph{all} competing FK phases and water/ice remain largely uncharted.
+
+In this work, we address three focused research questions:
 \begin{enumerate}
-  \item \emph{Unified empty-framework strain law}: Planar $\Sbih$ fails outside the FK family due to intra-vertex 4/6-ring sign cancellation (underestimating sodalite \texttt{SOD}) and three-dimensional (3D) puckering of six- and seven-membered rings (overestimating ice $\mathrm{I_h}$ and Wooten--Winer--Weaire [WWW] 4/7-ring defects)~\cite{matsumoto2026f}. Can a first-principles, low-parameter analytical law bridge FK clathrates, non-FK clathrates/clathrasils, ice polymorphs, and amorphous networks without sacrificing FK precision?
-  \item \emph{3D icosahedral quasicrystal clathrate frameworks}: While 2D axial quasicrystal hydrates are well-characterized FK structures, intact four-coordinated, zero-dipole 3D icosahedral quasicrystal clathrate approximants (Bergman~\cite{bergman1957}, Mackay~\cite{mackay1962}, Tsai~\cite{takakura2007}, and 6D cut-and-project Fibonacci packings) have remained largely unexplored because generic periodic Voronoi duals suffer short sliver edges and unstable triangular ($q=3$) water rings.
-  \item \emph{Thermodynamic stability and guest inverse design}: Can tailored single- or multi-component guests stabilize a 3D icosahedral quasicrystal hydrate or a non-FK clathrasil against \emph{all} competing FK phases, hexagonal structure~H (\texttt{HS3}/sH)~\cite{ripmeester1987}, and ice/liquid water---or are there rigorous topological No-Go boundaries?
+  \item \textbf{RQ1 (Unified non-FK strain law)}: Can a first-principles, low-parameter analytical law bridge FK clathrates, non-FK clathrates/clathrasils, ice polymorphs, and amorphous networks while improving FK accuracy?
+  \item \textbf{RQ2 (Non-FK thermodynamic winners)}: Which non-FK frameworks achieve true global thermodynamic stability ($\dPhi < 0$) against all competing FK phases, \texttt{HS3}, and water/ice under virtual and real-fluid (PR-EOS+VLE) guest inverse design?
+  \item \textbf{RQ3 (Quantitative escape rule)}: What geometric cage criteria are required for guest stabilization to repay the four-membered-ring bending strain tax and escape the FK simplex?
 \end{enumerate}
-
-In this work, structured as a Native-First Agent-Native Research Artifact, we answer all three questions quantitatively across Phases~1--3. Section~\ref{sec:methods} presents the unified puckered-angle plus softened-biharmonic theory, the Two-Stage Pachner 3D icosahedral dual generator, and the 6D \texttt{vdwp.cage} + PR-EOS/VLE inverse-design workflow. Section~\ref{sec:results} reports all quantitative findings, including the YK barycentric No-Go theorem for pure-FK 3D icosahedral Bergman 1/1, anisotropic prolate-dimer splitting, helper-free stabilization of non-FK \texttt{NON} by pure liquid 2,2-dimethylbutane, and the giant-cage density design rule. Section~\ref{sec:discussion} delineates explicit physical boundaries and non-claims.
 
 \section{Theory and Computational Methods}
 \label{sec:methods}
@@ -71,51 +69,45 @@ In this work, structured as a Native-First Agent-Native Research Artifact, we an
 \subsection{Unified Puckered-Ring Bending and Softened Biharmonic Elasticity}
 \label{sec:methods_strain}
 
-In a four-coordinated water network of $N_w$ vertices, each vertex $i$ possesses six $\mathrm{O\text{--}O\text{--}O}$ bond angles spanned by six shortest-path (King~\cite{king1967}) rings of sizes $q_{i,a}$ ($a=1,\dots,6$). For a planar $q$-membered ring, the discrete Regge angular deficit is $\delta_q = 2\pi - q\thetaT$ with $\thetaT = \arccos(1/3) \approx 70.5288^\circ$, defining centered vertex curvature $\kappa_{c,i} = \frac{1}{6}\sum_a \delta_{q_{i,a}} - \bar{\kappa}$ and biharmonic graph elasticity $\Sbih(\infty) = N_w^{-1}\kappac^\top (L^+)^2 \kappac$ (or screened $\Sbih(\xi) = N_w^{-1}\kappac^\top (L+\xi^{-2}I)^{-2}\kappac$)~\cite{matsumoto2026f}.
+At each four-coordinated water vertex $i$ of an $N_w$-molecule hydrogen-bond graph $\mathcal{G}$, the six $\mathrm{O\text{--}O\text{--}O}$ bond angles are spanned by six shortest-path (King~\cite{king1967}) rings of sizes $q_{i,a}$ ($a=1,\dots,6$). Planar $q$-rings carry discrete Regge angular deficit $\delta_q = 2\pi - q\thetaT$ with $\thetaT = \arccos(1/3) \approx 70.5288^\circ$, defining centered curvature $\kappa_{c,i} = \frac{1}{6}\sum_a \delta_{q_{i,a}} - \bar{\kappa}$ and biharmonic graph elasticity $\Sbih(\infty) = N_w^{-1}\kappac^\top (L^+)^2 \kappac$ (or screened $\Sbih(\xi) = N_w^{-1}\kappac^\top (L+\xi^{-2}I)^{-2}\kappac$)~\cite{matsumoto2026f}.
 
-To resolve both non-FK failure modes simultaneously from geometry alone, consider a $q$-membered ring of equilibrium $\mathrm{O\text{--}O}$ bond length $r_0$ undergoing alternating out-of-plane puckering with root-mean-square displacement $z_q$ from its best-fit plane. Elementary geometry yields the parameter-free effective internal bond angle $\alpha_q^{\mathrm{eff}}(z_q)$:
+Consider a $q$-membered ring of equilibrium $\mathrm{O\text{--}O}$ bond length $r_0$ undergoing alternating out-of-plane puckering of root-mean-square amplitude $z_q$. Exact geometry yields the zero-parameter effective internal bond angle $\alpha_q^{\mathrm{eff}}(z_q)$:
 \begin{equation}
   \cos\alpha_q^{\mathrm{eff}}(z_q) = -\cos\!\left(\frac{2\pi}{q}\right) + \frac{4 z_q^2}{r_0^2}\!\left[1 + \cos\!\left(\frac{2\pi}{q}\right)\right].
   \label{eq:puckered_angle}
 \end{equation}
-For $q \le 5$, planar angles ($90^\circ, 108^\circ$) already lie below the tetrahedral angle $\thetatet = \arccos(-1/3) \approx 109.4712^\circ$, so puckering cannot relax angular strain; we retain planar $\cos\alpha_q^{\mathrm{eff}} = -\cos(2\pi/q)$. For $q \ge 6$, planar angles ($120^\circ, 128.6^\circ, 135^\circ$) exceed $\thetatet$, so 3D puckering relaxes $\cos\alpha_q^{\mathrm{eff}}$ toward $-1/3$ (capped at $-1/3$). Setting $\cos\alpha_6^{\mathrm{eff}}(z_c) = -1/3$ gives the exact geometric chair six-ring amplitude
+For $q \le 5$, planar angles ($90^\circ, 108^\circ$) already lie below the tetrahedral angle $\thetatet = \arccos(-1/3) \approx 109.4712^\circ$, so puckering cannot relax strain ($\cos\alpha_q^{\mathrm{eff}} = -\cos(2\pi/q)$). For $q \ge 6$, planar angles ($120^\circ, 128.6^\circ, 135^\circ$) exceed $\thetatet$ and relax toward $-1/3$ (capped at $-1/3$). Setting $\cos\alpha_6^{\mathrm{eff}}(z_c) = -1/3$ fixes the exact chair six-ring amplitude analytically:
 \begin{equation}
   z_c \equiv \frac{r_0}{6} \quad \left(r_0^{\mathrm{mW}} = 2.6855\,\text{\AA} \implies z_c = 0.44758\,\text{\AA}\right),
   \label{eq:zc_chair}
 \end{equation}
-which matches relaxed Stillinger--Weber mW~\cite{molinero2009} cubic ice $\mathrm{I_c}$ ($0.44758\,\text{\AA}$) to five significant digits with zero adjustable parameters.
+matching relaxed Stillinger--Weber mW~\cite{molinero2009} cubic ice $\mathrm{I_c}$ ($0.44758\,\text{\AA}$) to five digits with zero adjustable parameters.
 
-Defining the six-angle-averaged local puckering-relaxed bending strain $\Beff(\mathcal{G}) \equiv \sum_q f_{q,\mathrm{ang}}\,(\cos\alpha_q^{\mathrm{eff}}(z_q) + \frac{1}{3})^2$ and coupling it with F\"oppl--von K\'arm\'an-like geometric softening of long-range biharmonic elasticity governed by the same analytical scale $z_c = r_0/6$, we obtain the zero-hyperparameter, single-fitted-parameter unified empty-framework energy formula ($P_0$ for $\Sbih(\infty)$; $P_{0\mathrm{b}}$ for $\Sbih(\xi=4)$):
+Defining the six-angle-averaged local puckering-relaxed bending strain $\Beff(\mathcal{G}) \equiv \sum_q f_{q,\mathrm{ang}}\,(\cos\alpha_q^{\mathrm{eff}}(z_q) + \frac{1}{3})^2$ and coupling it with geometric softening of long-range biharmonic elasticity on the same scale $z_c$, we obtain the zero-hyperparameter, single-fitted-parameter unified empty-framework energy formula ($P_0$ for $\Sbih(\infty)$; $P_{0\mathrm{b}}$ for $\Sbih(\xi=4)$):
 \begin{equation}
   E^0(\mathcal{G}) = E_{\mathrm{I_h}} + K_{3b}^{\mathrm{mW}}\,\Beff(\mathcal{G}) + k_{\mathrm{bih}}\,\frac{\Sbih(\mathcal{G})}{1 + (\zrms / z_c)^2}.
   \label{eq:unified_p0}
 \end{equation}
-Here $E_{\mathrm{I_h}} = -51.7896\,\mathrm{kJ\,mol^{-1}}$ is the reference ice~$\mathrm{I_h}$ energy and
+Here $E_{\mathrm{I_h}} = -51.7896\,\mathrm{kJ\,mol^{-1}}$ and
 \begin{equation}
   K_{3b}^{\mathrm{mW}} = 6\lambda\epsilon\exp\!\left(\frac{2\gamma}{r_0/\sigma - a}\right) = 104.12\,\mathrm{kJ\,mol^{-1}}
   \label{eq:k3b_analytic}
 \end{equation}
-is the exact analytical Stillinger--Weber mW three-body angular stiffness (matching the unconstrained 85-structure OLS slope $98.3\text{--}99.2\,\mathrm{kJ\,mol^{-1}}$ within 5\%). Only the single long-range coefficient $k_{\mathrm{bih}}$ is fitted ($k_{\mathrm{bih}}^{P_0} = 69.98\,\mathrm{kJ\,mol^{-1}}$, $k_{\mathrm{bih}}^{P_{0\mathrm{b}}} = 90.08\,\mathrm{kJ\,mol^{-1}}$).
+is the exact analytical Stillinger--Weber mW three-body stiffness (within 5\% of the unconstrained 85-structure OLS slope $98.3\text{--}99.2\,\mathrm{kJ\,mol^{-1}}$); only $k_{\mathrm{bih}}$ is fitted ($k_{\mathrm{bih}}^{P_0} = 69.98\,\mathrm{kJ\,mol^{-1}}$, $k_{\mathrm{bih}}^{P_{0\mathrm{b}}} = 90.08\,\mathrm{kJ\,mol^{-1}}$).
 
-For rapid 0~K triclinic structural relaxation and exact two-body/three-body ($E_{2b}+E_{3b}$) decomposition without external MD binaries, we implemented a vectorized analytical-gradient L-BFGS-B Stillinger--Weber mW relaxer (\texttt{scripts/mw\_relax.py}), verified against all 10 \texttt{M2026F} LAMMPS reference crystals (\texttt{Ih}, \texttt{Ic}, \texttt{CS2}, \texttt{CS1}, \texttt{HS3}, \texttt{SOD}, \texttt{ice17}, \texttt{DDR}, \texttt{SGT}, \texttt{NON}) to $0.0000\,\mathrm{kJ\,mol^{-1}}$.
+\subsection{Benchmarks, Pure-Python mW Relaxer, and Crystal Competition Pool}
+\label{sec:methods_pool}
 
-\subsection{3D Icosahedral Dual Generation via Two-Stage Pachner Annealing}
-\label{sec:methods_qc}
+To perform rapid 0~K triclinic relaxation and exact $E_{2b}+E_{3b}$ decomposition, we implemented an analytical-gradient L-BFGS-B Stillinger--Weber mW relaxer (\texttt{scripts/mw\_relax.py}), verified against all 10 \texttt{M2026F} LAMMPS reference crystals (\texttt{Ih}, \texttt{Ic}, \texttt{CS2}, \texttt{CS1}, \texttt{HS3}, \texttt{SOD}, \texttt{ice17}, \texttt{DDR}, \texttt{SGT}, \texttt{NON}) to $0.0000\,\mathrm{kJ\,mol^{-1}}$. Phase~1A is evaluated on the 85-structure benchmark (74 FK + 11 non-FK) plus 7 held-out quasicrystal approximants (and TIP4P/Ice 75 FK + 7 QC) from \texttt{M2026F}~\cite{matsumoto2026f}. Phase~1B performs zero-refit external validation on 21 deduplicated unseen \texttt{GenIce3}~\cite{matsumoto2026genice3} non-FK topologies (excluding known topological aliases) plus four direct \texttt{CS2}/\texttt{CS1} WWW 4/7-ring defects.
 
-Every generic periodic 3D Delaunay triangulation $\mathcal{T}(\mathcal{P})$ of cage centers $\mathcal{P}\subset\mathbb{T}^3$ defines an exact four-regular periodic dual hydrogen-bond graph $\mathcal{G}_{\mathrm{dual}}=(V,E)$, where each tetrahedron corresponds to a water oxygen, each shared triangular face to an H-bond, and the number of tetrahedra $q(e_{\mathrm{Del}})$ around each Delaunay edge to the dual water-ring size. We construct seed cage-center packings from (i)~exact crystallographic Bergman 1/1 ($Im\bar{3}$, 81 cages in BCC primitive cell)~\cite{bergman1957}, Mackay 1/1~\cite{mackay1962}, and Tsai 1/1~\cite{takakura2007} clusters, and (ii)~6D hypercubic cut-and-project Fibonacci $2/1$ icosahedral approximants ($\mathrm{F}$ and $\mathrm{P}$ lattices).
-
-Raw 6D projections and Lennard-Jones (LJ) relaxed packings invariably contain $q=3$ Delaunay edges (triangular $60^\circ$ water rings) that collapse under mW, and short Voronoi edges ($0.2\text{--}1.8\,\text{\AA}$) that explode under the hard core. We overcome both obstacles in two stages:
-\begin{enumerate}
-  \item \emph{Two-Stage bistellar Pachner annealing}~\cite{pachner1991}: Starting from LJ-relaxed cage centers, Stage~A applies repulsive forces along $q=3$ and $q=4$ Delaunay edges (plus gentle attraction on $q\ge 7$) to induce $3\to 2$ Pachner flips, reducing four-ring density while raising icosahedral Steinhardt $Q_6$ order~\cite{steinhardt1983}. Stage~B turns off $q=4$ repulsion and eliminates remaining $q=3$ edges solely (falling back to direct pure-$q=3$ cleanup if needed), guaranteeing $n(q=3)=0$.
-  \item \emph{Stage~0 harmonic dual pre-inflation and verification}: The exact four-regular dual graph $E_{\mathrm{dual}}$ is smoothly inflated toward $r_0 = 2.70\,\text{\AA}$ and $\cos\thetatet=-1/3$ before full triclinic mW relaxation. Surviving networks are verified for strict four-coordination, exact zero-dipole Bernal--Fowler 2-in/2-out ice-rule orientation via Eulerian circuit decomposition and cycle-reversal depolarization ($\|\mathbf{P}\|/N_w < 10^{-4}$), and Chebyshev maximum inscribed cage radii $R_{\mathrm{inscr}}$ (free radius $R_{\mathrm{free}} = R_{\mathrm{inscr}} - 1.40\,\text{\AA}$).
-\end{enumerate}
+From the lowest-strain non-FK frameworks possessing closed polyhedral cages, we select four prime non-FK targets---\texttt{HS3} (sH, $\Delta E^0_{\mathrm{mW}} = +0.743\,\mathrm{kJ\,mol^{-1}}$), \texttt{NON} ($+1.733\,\mathrm{kJ\,mol^{-1}}$), \texttt{DDR} ($+2.166\,\mathrm{kJ\,mol^{-1}}$), and \texttt{SGT} ($+2.334\,\mathrm{kJ\,mol^{-1}}$)---and compete them directly against all five low-energy FK phases: \texttt{CS2} ($0.000$), \texttt{sV} (\texttt{C14}, $+0.036$), \texttt{CS1} ($+0.170$), \texttt{TS1} ($+0.209$, resolving Wyckoff 8i/8j 14-hedra), and \texttt{HS1} ($+0.338\,\mathrm{kJ\,mol^{-1}}$).
 
 \subsection{Atomistic 6D Cage Integration and Multicomponent PR-EOS/VLE Inverse Design}
 \label{sec:methods_vdwp}
 
-Twelve frameworks---four FK competitors (\texttt{CS2}, \texttt{CS1}, \texttt{TS1} with resolved Wyckoff 8i/8j 14-hedra, \texttt{HS1}), hexagonal Laves FK twin \texttt{sV} (\texttt{C14}), four low-strain non-FK crystals (\texttt{HS3}/sH, \texttt{NON}, \texttt{DDR}, \texttt{SGT}), and three flagship 3D icosahedral approximants (\texttt{Bergman\_1\_1\_FK}, \texttt{Icos21\_F\_r1.35\_2S}, \texttt{Mackay\_1\_1\_2S})---are mapped isotropically from 0~K mW to the exact 273~K TIP4P/Ice~\cite{abascal2005} molar-volume scale ($s = (V_{\mathrm{CS2}}^{\mathrm{TIP4P}}/V_{\mathrm{CS2}}^{\mathrm{mW}})^{1/3} = 1.037062$) and decorated with zero-dipole TIP4P/Ice water orientations. Distinct symmetry/radius cage orbits (42 orbits in total) are extracted using true polyhedral wall shells ($z_{\mathrm{wall}} = 14\text{--}38$) and evaluated via \texttt{vdwp.cage}~\cite{matsumoto2026c} (3D periodic Ewald summation, tricubic B-spline fields, 2-stage stratified 6D Sobol QMC, 4 replicates, reweighted at $T \in \{250, 260, 273.15, 285\}\,\mathrm{K}$) across 50 guests: 20 virtual LJ spheres ($\sigma \in [3.2, 6.8]\,\text{\AA}$, $\varepsilon/\kB \in \{150, 350\}\,\mathrm{K}$), 4 prolate LJ dimers ($L \in [1.8, 4.2]\,\text{\AA}$, $\sigma = 3.6\,\text{\AA}$, $\varepsilon/\kB = 200\,\mathrm{K}$), and 26 real all-atom molecules spanning small helper gases (\texttt{CH4}, \texttt{CO2}, \texttt{Xe}, \texttt{N2}, \texttt{Ar}, \texttt{C2H6}), 13 low-$T_c$ \texttt{M2026D} guests~\cite{matsumoto2026d}, and 7 large/giant guests (\texttt{iC4H10}, \texttt{neoC5H12}, \texttt{cC5H10}, 2,2-dimethylbutane \texttt{22DMB}, \texttt{cC6H12}, methylcyclohexane \texttt{MCH}, and \texttt{adamantane}).
+All frameworks are mapped isotropically from 0~K mW to the exact 273~K TIP4P/Ice~\cite{abascal2005} molar-volume scale ($s = (V_{\mathrm{CS2}}^{\mathrm{TIP4P}}/V_{\mathrm{CS2}}^{\mathrm{mW}})^{1/3} = 1.037062$) and decorated with zero-dipole Bernal--Fowler 2-in/2-out TIP4P/Ice water orientations ($\|\mathbf{P}\|/N_w < 10^{-4}$). Distinct symmetry cage orbits (including small and giant cavities located via periodic Voronoi vertices and Chebyshev inscribed-sphere optimization) are extracted with true polyhedral wall shells ($z_{\mathrm{wall}} = 14\text{--}38$) and integrated via \texttt{vdwp.cage}~\cite{matsumoto2026c} (3D periodic Ewald, tricubic B-splines, 2-stage stratified 6D Sobol QMC, 4 replicates, reweighted at $T \in \{250, 260, 273.15, 285\}\,\mathrm{K}$) across 50 guests: 20 spherical virtual LJ guests ($\sigma \in [3.2, 6.8]\,\text{\AA}$, $\varepsilon/\kB \in \{150, 350\}\,\mathrm{K}$), 4 prolate virtual dimers, and 26 real all-atom molecules spanning 6 helper gases (\texttt{CH4}, \texttt{CO2}, \texttt{Xe}, \texttt{N2}, \texttt{Ar}, \texttt{C2H6}), 13 low-$T_c$ \texttt{M2026D} guests~\cite{matsumoto2026d}, and 7 bulky/giant guests (\texttt{iC4H10}, \texttt{neoC5H12}, \texttt{cC5H10}, 2,2-dimethylbutane \texttt{22DMB}, \texttt{cC6H12}, methylcyclohexane \texttt{MCH}, and \texttt{adamantane}).
 
-For each phase $\alpha$, the relative grand potential $\Phi^\alpha(T,P,\mathbf{f}) = \mu_e^\alpha(P) + \Delta\mu_{\mathrm{occ}}^\alpha(T,\mathbf{f}) - \mu_w^W(T,P)$ uses exact \texttt{vdwp.crystals} TIP4P/Ice empty chemical potentials for $\{\mathrm{CS1,CS2,TS1,HS1}\}$, 1:1 mW-anchored offsets $\mu_e^\alpha(P_0) = \mu_e^{\mathrm{CS2}}(P_0) + \Delta E^0_{\mathrm{mW}}(\alpha)$ (supported by $R^2 = 0.9935$ between mW and TIP4P/Ice across 82 FK+QC lattices, and audited with $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity shifts), $V_m^\alpha(P-P_0)$ volume work, auto-switching liquid/ice water reference $\mu_w^W(T,P)$~\cite{matsumoto2026}, and multicomponent PR-EOS~\cite{peng1976} with exact lower convex-hull binary VLE clipping across all 26 pure guests and all 325 binary pairs. Thermodynamic stability of target $\alpha^*$ is measured by its minimum competition gap
+For each phase $\alpha$, the relative grand potential $\Phi^\alpha(T,P,\mathbf{f}) = \mu_e^\alpha(P) + \Delta\mu_{\mathrm{occ}}^\alpha(T,\mathbf{f}) - \mu_w^W(T,P)$ uses exact \texttt{vdwp.crystals} TIP4P/Ice empty chemical potentials for $\{\mathrm{CS1,CS2,TS1,HS1}\}$, 1:1 mW-anchored offsets $\mu_e^\alpha(P_0) = \mu_e^{\mathrm{CS2}}(P_0) + \Delta E^0_{\mathrm{mW}}(\alpha)$ (supported by $R^2 = 0.9935$ between mW and TIP4P/Ice across 82 FK+QC lattices, audited with $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity shifts), $V_m^\alpha(P-P_0)$ work, auto-switching liquid/ice water reference~\cite{matsumoto2026}, and PR-EOS~\cite{peng1976} with exact lower convex-hull binary VLE clipping across all 26 pure guests and 325 binary pairs. Stability of target $\alpha^*$ is quantified by its minimum competition gap
 \begin{equation}
   \dPhi(\alpha^*) \equiv \Phi^{\alpha^*} - \min\!\left(0,\;\min_{\alpha' \neq \alpha^*} \Phi^{\alpha'}\right),
   \label{eq:gap}
@@ -125,141 +117,118 @@ where $\dPhi < 0$ certifies that $\alpha^*$ is the unique global thermodynamic g
 \section{Results}
 \label{sec:results}
 
-\subsection{Unified Empty-Framework Strain Law and External Validation (Phase 1)}
-\label{sec:results_p1}
+\subsection{Unified Empty-Framework Strain Law ($P_0/P_{0\mathrm{b}}$)}
+\label{sec:results_p1a}
 
-Figure~\ref{fig:p1a} summarizes the performance of the unified formula~\eqref{eq:unified_p0} across the 85-structure benchmark (74 FK + 11 non-FK) and 7 held-out quasicrystal approximants. Under strictly nested 20-group LOGO-CV (14 FK groups + 6 non-FK groups), $P_0$ and $P_{0\mathrm{b}}$ achieve total RMSEs of $0.205$ and $0.190\,\mathrm{kJ\,mol^{-1}}$ ($R^2 = 0.916$ and $0.928$), improving by more than threefold over planar \texttt{M2026F} ($0.652\,\mathrm{kJ\,mol^{-1}}$) and fourfold on the 6 non-FK groups ($1.699 \to 0.422\,\mathrm{kJ\,mol^{-1}}$). Simultaneously, 14-group FK LOGO-CV improves to $133.8\,\mathrm{J\,mol^{-1}}$ ($P_0$) and $122.5\,\mathrm{J\,mol^{-1}}$ ($P_{0\mathrm{b}}$) versus $138.3\,\mathrm{J\,mol^{-1}}$ for planar \texttt{M2026F}, held-out 7-QC MAE remains $20.4\text{--}35.8\,\mathrm{J\,mol^{-1}}$, and both exact Laves 5-polytype monotonicity and Stampfli 12-fold ordering are preserved. Cross-validation on atomistic TIP4P/Ice (75 FK + 7 QC) yields 14-group LOGO-CV RMSE $135.4\,\mathrm{J\,mol^{-1}}$ and held-out QC MAE $25.0\,\mathrm{J\,mol^{-1}}$.
+Figure~\ref{fig:p1a} demonstrates the accuracy of Eq.~\eqref{eq:unified_p0} across 85 FK and non-FK networks and 7 held-out quasicrystal approximants. Under strictly nested 20-group LOGO-CV (14 FK + 6 non-FK groups), $P_0$ and $P_{0\mathrm{b}}$ achieve total RMSEs of $0.205$ and $0.190\,\mathrm{kJ\,mol^{-1}}$ ($R^2 = 0.916$ and $0.928$), improving more than threefold over planar \texttt{M2026F} ($0.652\,\mathrm{kJ\,mol^{-1}}$) and fourfold across the 6 non-FK groups ($1.699 \to 0.422\,\mathrm{kJ\,mol^{-1}}$). Simultaneously, 14-group FK LOGO-CV improves to $133.8\,\mathrm{J\,mol^{-1}}$ ($P_0$) and $122.5\,\mathrm{J\,mol^{-1}}$ ($P_{0\mathrm{b}}$) versus $138.3\,\mathrm{J\,mol^{-1}}$ for planar \texttt{M2026F}, held-out 7-QC MAE remains $20.4\text{--}35.8\,\mathrm{J\,mol^{-1}}$, and exact Laves 5-polytype monotonicity and Stampfli 12-fold ordering are retained. TIP4P/Ice cross-validation (75 FK + 7 QC) yields 14-group LOGO-CV RMSE $135.4\,\mathrm{J\,mol^{-1}}$ and QC MAE $25.0\,\mathrm{J\,mol^{-1}}$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\linewidth]{../figures/fig1_phase1_unified_strain.png}
-  \caption{Phase~1A unified framework strain theory ($P_0/P_{0\mathrm{b}}$): (a)~parity across 74 FK + 11 non-FK mW structures with zero hyperparameters and one fitted parameter; (b)~nested 20-group LOGO-CV and held-out 7-QC extrapolation; (c)~zero-shot reduction of WWW 4/7-ring defect overestimation.}
+  \caption{Unified framework strain law ($P_0/P_{0\mathrm{b}}$): (a)~parity across 74 FK + 11 non-FK mW structures with zero hyperparameters and one fitted parameter; (b)~nested 20-group LOGO-CV and held-out 7-QC extrapolation; (c)~zero-shot reduction of WWW 4/7-ring defect overestimation.}
   \label{fig:p1a}
 \end{figure}
 
-External zero-refit validation on 21 deduplicated unseen \texttt{GenIce3}~\cite{matsumoto2026genice3} non-FK topologies (Figure~\ref{fig:p1b}) confirms both accuracy and screening utility: whereas planar \texttt{M2026F} collapses to RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$ (Spearman $\rho = -0.108$), zero-refit $P_0/P_{0\mathrm{b}}$ tracks open non-FK clathrates and single-4-ring zeolites (\texttt{sV}, \texttt{dtc}, \texttt{IWV}, \texttt{MAR}, \texttt{LTA}, \texttt{c2te}) within $-0.008$ to $-0.533\,\mathrm{kJ\,mol^{-1}}$ ($\rho = 0.701\text{--}0.703$), and unrelaxed coordinate screening (\texttt{Raw P0}) reaches $\rho = 0.789$ with 4/5 Top-5 overlap. Exact $E_{2b}+E_{3b}$ decomposition proves that polymorph energy differences across the clathrate/zeolite window originate 95--100\% from three-body angular strain ($E_{2b} \approx -51.75\text{ to }-51.85\,\mathrm{kJ\,mol^{-1}}$). Crucially, direct tests on four relaxed \texttt{CS2}/\texttt{CS1} WWW 4/7-ring defects \emph{falsify} graph-level per-ring puckered curvature attenuation (\texttt{PerRing}): attenuating seven-ring curvature alone destroys local 4/7 dipole cancellation and creates an unscreened positive monopole that inflates biharmonic energy to $2.89\text{--}5.62\times$ the true defect energy, whereas scalar geometric softening ($P_0$) remains within $1.13\text{--}2.15\times$.
+\subsection{External Validation on 21 Unseen Non-FK Frameworks and \texttt{PerRing} Falsification}
+\label{sec:results_p1b}
+
+Zero-refit external validation on 21 deduplicated unseen \texttt{GenIce3} non-FK frameworks (Figure~\ref{fig:p1b}) sharply separates valid and out-of-scope regimes. Whereas planar \texttt{M2026F} collapses to RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$ ($\rho = -0.108$), zero-refit $P_0/P_{0\mathrm{b}}$ predicts open non-FK clathrates and single-4-ring zeolites (\texttt{sV}, \texttt{dtc}, \texttt{IWV}, \texttt{MAR}, \texttt{LTA}, \texttt{c2te}) within $-0.008$ to $-0.533\,\mathrm{kJ\,mol^{-1}}$ ($\rho = 0.701\text{--}0.703$), and unrelaxed coordinate screening (\texttt{Raw P0}) reaches $\rho = 0.789$ with 4/5 Top-5 overlap. Exact $E_{2b}+E_{3b}$ decomposition proves that polymorph energy differences across the clathrate window arise 95--100\% from three-body angular strain ($E_{2b} \approx -51.75\text{ to }-51.85\,\mathrm{kJ\,mol^{-1}}$). On direct relaxed \texttt{CS2}/\texttt{CS1} WWW 4/7-ring defects, per-ring graph curvature attenuation (\texttt{PerRing}) is \emph{falsified}: relaxing 7-ring curvature alone breaks local 4/7 dipole cancellation and injects an unscreened positive monopole that inflates errors to $2.89\text{--}5.62\times$ the true defect energy, whereas scalar geometric softening ($P_0$) stays within $1.13\text{--}2.15\times$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96\linewidth]{../figures/fig2_phase1b_external_and_www.png}
-  \caption{Phase~1B external validation: (a)~zero-refit $P_0/P_{0\mathrm{b}}$ vs.\ planar \texttt{M2026F} on 21 deduplicated unseen \texttt{GenIce3} non-FK networks, highlighting the clear physical boundary separating clathrate-compatible frameworks from dense high-pressure ices and D4R cube zeolites; (b)~pre-relaxation \texttt{Raw P0} screening correlation ($\rho = 0.789$).}
+  \caption{External zero-refit validation: (a)~$P_0/P_{0\mathrm{b}}$ vs.\ planar \texttt{M2026F} across 21 unseen \texttt{GenIce3} non-FK networks, delineating the boundary separating clathrate-compatible frameworks from high-density ices and D4R cube zeolites; (b)~pre-relaxation \texttt{Raw P0} screening correlation ($\rho = 0.789$).}
   \label{fig:p1b}
 \end{figure}
 
-\subsection{3D Icosahedral Quasicrystal Clathrate Catalog (Phase 2)}
-\label{sec:results_p2}
+\subsection{Continuous Virtual-Guest Seven-Phase Ground-State Map}
+\label{sec:results_virtual}
 
-Table~\ref{tab:p2} and Figure~\ref{fig:p2} present the six intact, strictly four-coordinated, zero-dipole ($\|\mathbf{P}\|/N_w \le 4\times 10^{-5}$) 3D icosahedral clathrate frameworks generated by our Two-Stage Pachner dual pipeline. Pure-FK \texttt{Bergman\_1\_1\_FK} ($Im\bar{3}$, $N_w=460$, 81 cages with exact YK composition $5^{12}:49$, $5^{12}6^2:6$, $5^{12}6^3:6$, $5^{12}6^4:20$, Steinhardt $Q_6=0.480$) relaxes to $E^0_{\mathrm{mW}} = -50.8739\,\mathrm{kJ\,mol^{-1}}$ ($+0.438\,\mathrm{kJ\,mol^{-1}}$ above CS-II, $V_w = 20.63\,\mathrm{cm^3\,mol^{-1}}$), with zero-refit $P_0$ error of only $+0.035\,\mathrm{kJ\,mol^{-1}}$ ($35\,\mathrm{J\,mol^{-1}}$). The five novel non-FK 3D icosahedral approximants (\texttt{Icos21\_F\_r1.35\_2S}, \texttt{Icos21\_F\_r1.50\_2S}, \texttt{Mackay\_1\_1\_2S}, \texttt{Icos21\_P\_r1.05\_2S}, \texttt{Tsai\_1\_1\_2S}) span $E^0_{\mathrm{mW}} = -48.4930$ to $-47.2983\,\mathrm{kJ\,mol^{-1}}$ ($+2.819$ to $+4.013\,\mathrm{kJ\,mol^{-1}}$ vs.\ CS-II) with Chebyshev inscribed cage radii $R_{\mathrm{inscr}} = 3.25\text{--}4.21\,\text{\AA}$, revealing a $\sim 2.4\,\mathrm{kJ\,mol^{-1}}$ empty-lattice gap between pure-FK and four-ring-bearing 3D icosahedral frameworks.
-
-\begin{table}[t]
-  \centering
-  \caption{Verified Phase~2 catalog of intact, strictly four-coordinated, zero-dipole ($\mathrm{Dip}/N_w < 10^{-4}$) 3D icosahedral quasicrystal clathrate approximants (mW 0~K relaxed; $R_{\mathrm{inscr}}$ on 0~K mW scale).}
-  \label{tab:p2}
-  \footnotesize
-  \setlength{\tabcolsep}{4.5pt}
-  \begin{tabular}{llrrrrrrrr}
-    \toprule
-    Framework & Type ($q_4$) & $N_w$ & Cages & $Q_6$ & $E^0_{\mathrm{mW}}$ & $\Delta E^0_{\mathrm{CS2}}$ & $V_w$ & $P_0$ err & $R_{\mathrm{inscr}}$ (\AA) \\
-    \midrule
-    \texttt{Bergman\_1\_1\_FK}    & FK (0)      & 460 & 81 & 0.480 & $-50.8739$ & $+0.438$ & 20.63 & $+0.035$ & 3.54--4.30 \\
-    \texttt{Icos21\_F\_r1.35\_2S} & non-FK (110)& 341 & 58 & 0.321 & $-48.4930$ & $+2.819$ & 21.43 & $-0.444$ & 3.25--4.20 \\
-    \texttt{Icos21\_F\_r1.50\_2S} & non-FK (158)& 396 & 67 & 0.386 & $-48.2661$ & $+3.046$ & 21.69 & $+0.179$ & 3.26--4.21 \\
-    \texttt{Mackay\_1\_1\_2S}     & non-FK (200)& 445 & 75 & 0.379 & $-47.8702$ & $+3.442$ & 21.92 & $-0.655$ & 3.28--4.18 \\
-    \texttt{Icos21\_P\_r1.05\_2S} & non-FK (182)& 334 & 56 & 0.400 & $-47.7189$ & $+3.593$ & 22.21 & $-0.237$ & 3.45--4.17 \\
-    \texttt{Tsai\_1\_1\_2S}       & non-FK (186)& 376 & 63 & 0.292 & $-47.2983$ & $+4.013$ & 22.08 & $+1.597$ & 3.42--4.20 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Figure~\ref{fig:design}a displays the continuous virtual-guest inverse-design phase diagram across large-guest diameter $\sigma_{\mathrm{large}} = 3.2\text{--}6.8\,\text{\AA}$ ($\varepsilon/\kB = 350\,\mathrm{K}$) with a realistic \texttt{CH4} helper gas at 10~MPa ($T = 273.15\,\mathrm{K}$). Seven distinct crystal structures---\texttt{CS1}, \texttt{CS2}, \texttt{HS1}, \texttt{sV}, \texttt{HS3}, \texttt{NON}, and \texttt{SGT}---emerge sequentially as unique thermodynamic ground states. Once $\sigma_{\mathrm{large}} \ge 5.8\,\text{\AA}$, steric repulsion excludes all standard FK large cages ($R_{\mathrm{inscr}} \le 4.64\,\text{\AA}$), triggering thermodynamic escape from the FK simplex into \texttt{HS3} ($\sigma = 5.8\text{--}6.8\,\text{\AA}$, $\dPhi = -0.783\,\mathrm{kJ\,mol^{-1}}$), \texttt{NON} ($\sigma \approx 6.0\,\text{\AA}$, $\dPhi = -1.311\,\mathrm{kJ\,mol^{-1}}$ even without helper gas), and \texttt{SGT} ($\sigma = 6.4\text{--}6.8\,\text{\AA}$, $\dPhi = -1.310\,\mathrm{kJ\,mol^{-1}}$).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{../figures/fig3_phase2_3d_qc_landscape.png}
-  \caption{Phase~2 structural landscape: (a)~empty-framework energy $E^0_{\mathrm{mW}}$ vs.\ molar volume $V_w$ for the 6 intact 3D icosahedral frameworks alongside FK competitors, 2D QC approximants, and top crystalline non-FK frameworks; (b)~zero-refit Phase~1 $P_0$ parity check across the new 3D icosahedral set.}
-  \label{fig:p2}
+  \includegraphics[width=0.98\linewidth]{../figures/fig3_nonfk_design_rule.png}
+  \caption{Escaping the FK simplex: (a)~continuous virtual-guest ground-state phase map ($\varepsilon/\kB = 350\,\mathrm{K}$ + \texttt{CH4} 10~MPa) displaying 7 stable hydrate phases including \texttt{HS3}, \texttt{NON}, and \texttt{SGT}; (b)~giant-cage density design map plotting empty-framework strain penalty $\Delta E^0_{\mathrm{mW}}$ against minimum virtual and real competition gaps $\dPhi$.}
+  \label{fig:design}
 \end{figure}
 
-\subsection{YK Barycentric No-Go Theorem and Anisotropic Splitting in Bergman 1/1 (Phase 3A)}
-\label{sec:results_bergman}
+\subsection{Real-Molecule PR-EOS+VLE Inverse Design: \texttt{HS3}, Helper-Free \texttt{NON}, and \texttt{SGT}}
+\label{sec:results_real}
 
-\begin{theorem}[YK Barycentric No-Go Bound for Pure-FK Bergman 1/1]
-The cage composition per water molecule of pure-FK \texttt{Bergman\_1\_1\_FK} ($N_w = 460$: $49\times 5^{12}$, $6\times 5^{12}6^2$, $6\times 5^{12}6^3$, $20\times 5^{12}6^4$) satisfies the exact convex identity on the $\mathrm{CS\text{-}II}\text{--}\mathrm{HS\text{-}I}$ edge of the YK simplex:
-\begin{equation}
-  \boldsymbol{\alpha}(\mathrm{Bergman}) = \frac{17}{23}\,\boldsymbol{\alpha}(\mathrm{CS\text{-}II}) + \frac{6}{23}\,\boldsymbol{\alpha}(\mathrm{HS\text{-}I}) \quad \left(340 + 120 = 460\;\mathrm{H_2O}\right).
-  \label{eq:yk_bergman}
-\end{equation}
-Under transferable cage free energies, $\Delta\mu_{\mathrm{occ}}^{\mathrm{trans}}(\mathrm{Bergman}) = \frac{17}{23}\Delta\mu_{\mathrm{occ}}(\mathrm{CS\text{-}II}) + \frac{6}{23}\Delta\mu_{\mathrm{occ}}(\mathrm{HS\text{-}I})$ identically for any guest mixture, pressure, and temperature. Because biharmonic disclination strain places $\mu_e(\mathrm{Bergman}) = -59.4847\,\mathrm{kJ\,mol^{-1}}$ above the chord $\frac{17}{23}\mu_e(\mathrm{CS\text{-}II}) + \frac{6}{23}\mu_e(\mathrm{HS\text{-}I}) = -59.8406\,\mathrm{kJ\,mol^{-1}}$ by $+0.356\,\mathrm{kJ\,mol^{-1}}$, Bergman 1/1 is strictly metastable ($\dPhi \ge +0.356\,\mathrm{kJ\,mol^{-1}}$) for any guest lacking non-transferable cage-splitting gain.
-\end{theorem}
-
-Exact 6D \texttt{vdwp.cage} integration across all seven $Im\bar{3}$ symmetry orbits of \texttt{Bergman\_1\_1\_FK} confirms this theorem strikingly (Figure~\ref{fig:p3_berg}a): all 20 isotropic virtual LJ spheres ($\sigma = 3.2\text{--}6.8\,\text{\AA}$) yield $\delta\mu_{\mathrm{split}} \equiv \Delta\mu_{\mathrm{occ}}^{\mathrm{6D}}(\mathrm{Bergman}) - [\frac{17}{23}\Delta\mu_{\mathrm{occ}}^{\mathrm{6D}}(\mathrm{CS\text{-}II}) + \frac{6}{23}\Delta\mu_{\mathrm{occ}}^{\mathrm{6D}}(\mathrm{HS\text{-}I})] \ge +0.0001\,\mathrm{kJ\,mol^{-1}}$, leaving Bergman strictly trapped above $+0.409\,\mathrm{kJ\,mol^{-1}}$. In sharp contrast, \textbf{prolate anisotropic dimers} exploit the elongated $Im\bar{3}$ $5^{12}6^4$ cage orbit: \texttt{VDIM\_L3.4} achieves $\delta\mu_{\mathrm{split}} = -0.566\,\mathrm{kJ\,mol^{-1}}$, decisively breaking the $-0.356\,\mathrm{kJ\,mol^{-1}}$ chord bound and halving the global competition gap from $+0.438$ to $+0.195\,\mathrm{kJ\,mol^{-1}}$ (binary \texttt{VLJ\_s4.0\_e350 + VDIM\_L3.4}). Across all 26 real molecules and 325 binary PR-EOS+VLE mixtures, however, the individual endpoints (\texttt{CS2} or \texttt{CS1}) still prevail: the best real binary gap is $+0.325\,\mathrm{kJ\,mol^{-1}}$ for \texttt{Ar+cC6H12} at 273.15~K ($+0.309\,\mathrm{kJ\,mol^{-1}}$ at 250~K; $+0.125\,\mathrm{kJ\,mol^{-1}}$ even at a $-0.20\,\mathrm{kJ\,mol^{-1}}$ empty-lattice shift).
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.98\linewidth]{../figures/fig4_phase3_yk_nogo_and_bergman.png}
-  \caption{YK No-Go theorem and non-FK escape: (a)~6D Wyckoff splitting gain $\delta\mu_{\mathrm{split}}$ of \texttt{Bergman\_1\_1\_FK} vs.\ the CS-II--HS-I chord bound ($-0.356\,\mathrm{kJ\,mol^{-1}}$), contrasting isotropic spheres (zero gain) with prolate dimers (\texttt{VDIM\_L3.4}, $-0.566\,\mathrm{kJ\,mol^{-1}}$); (b)~minimum competition gap $\dPhi$ vs.\ empty-lattice strain penalty $\Delta E^0_{\mathrm{mW}}$ across all eight target frameworks.}
-  \label{fig:p3_berg}
-\end{figure}
-
-\subsection{Non-FK Escape Windows and the Giant-Cage Density Design Rule (Phase 3B)}
-\label{sec:results_nonfk}
-
-Breaking out of the YK simplex opens dramatic thermodynamic ground-state windows (Figure~\ref{fig:p3_nonfk} and Table~\ref{tab:p3}). On a single continuous virtual-guest inverse-design map ($\sigma_{\mathrm{large}} = 3.2\text{--}6.8\,\text{\AA}$, $\varepsilon/\kB = 350\,\mathrm{K}$, with \texttt{CH4} helper at 10~MPa, Figure~\ref{fig:p3_nonfk}a), \textbf{seven distinct crystal phases} emerge as thermodynamic ground states: \texttt{CS1}, \texttt{CS2}, \texttt{HS1}, \texttt{sV}, \texttt{HS3}, \texttt{NON}, and \texttt{SGT}.
+Table~\ref{tab:nonfk} and Figure~\ref{fig:margins} summarize real-molecule PR-EOS + lower convex-hull VLE competition across all 26 pure guests and 325 binary mixtures at 273.15~K and 250.0~K:
+\begin{enumerate}
+  \item \emph{\texttt{HS3} (sH) helper-gas requirement}: \texttt{HS3} ($\Delta E^0 = +0.743\,\mathrm{kJ\,mol^{-1}}$, $5^{12}6^8$ cage $R_{\mathrm{inscr}}=4.97\,\text{\AA}$) is unstable without a helper gas (pure virtual $+0.508\,\mathrm{kJ\,mol^{-1}}$), but becomes robustly stable with small helpers: $-0.424\,\mathrm{kJ\,mol^{-1}}$ for \texttt{Ar+adamantane}, $-0.113\,\mathrm{kJ\,mol^{-1}}$ for liquid \texttt{Ar+22DMB}, and $-0.069\,\mathrm{kJ\,mol^{-1}}$ for liquid \texttt{Ar+MCH}, surviving the entire $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ empty-lattice sensitivity range ($-0.624$ to $-0.224\,\mathrm{kJ\,mol^{-1}}$) and deepening to $-0.518\,\mathrm{kJ\,mol^{-1}}$ at 250~K.
+  \item \emph{Helper-free stabilization of non-FK \texttt{NON} by pure liquid \texttt{22DMB}}: Despite a $+1.733\,\mathrm{kJ\,mol^{-1}}$ strain penalty, \texttt{NON} contains no small helper cages and packs $8/88 = 0.0909$ giant 20-hedron cavities ($R_{\mathrm{inscr}} = 4.56\,\text{\AA}$) per water molecule---$3.1\times$ the giant-cage density of \texttt{HS3}. Consequently, \textbf{pure liquid 2,2-dimethylbutane} ($T_m = 174\,\mathrm{K}$) stabilizes \texttt{NON} without any helper gas ($\dPhi = -0.459\,\mathrm{kJ\,mol^{-1}}$ at 2000 bar; $-0.231\,\mathrm{kJ\,mol^{-1}}$ at 1500 bar, surviving $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity at $-0.431$ to $-0.031\,\mathrm{kJ\,mol^{-1}}$; $-0.538\,\mathrm{kJ\,mol^{-1}}$ at 250~K). Adding \texttt{Ar} helper gas switches the ground state cleanly from \texttt{NON} to \texttt{HS3}, providing a direct experimental discriminator.
+  \item \emph{Ultra-large-cage \texttt{SGT}}: \texttt{SGT} ($\Delta E^0 = +2.334\,\mathrm{kJ\,mol^{-1}}$) hosts four-ring-bearing ultra-giant 20-hedra ($4^3 5^6 6^{11}$-type, $R_{\mathrm{inscr}} = 5.28\,\text{\AA}$) at $\alpha_{\mathrm{giant}} = 16/256 = 0.0625$ ($2.1\times$ \texttt{HS3}), yielding $\dPhi = -1.310\,\mathrm{kJ\,mol^{-1}}$ for $\sigma = 6.8\,\text{\AA}$ virtual spheres and reaching $-0.026\,\mathrm{kJ\,mol^{-1}}$ for \texttt{CH4+adamantane} at 250~K, 1500 bar ($+0.115\,\mathrm{kJ\,mol^{-1}}$ at 2000 bar, 273.15~K).
+\end{enumerate}
 
 \begin{table}[t]
   \centering
-  \caption{Phase~3 grand-potential competition results across target frameworks ($\dPhi < 0$ denotes global thermodynamic ground state vs.\ all 11 other frameworks and water/ice; $T=273.15\,\mathrm{K}$ unless noted; $R_{\mathrm{inscr}}$ on 273~K TIP4P/Ice scale).}
-  \label{tab:p3}
+  \caption{Grand-potential competition across non-FK targets ($\dPhi < 0$ certifies global ground state vs.\ all FK competitors, other non-FK phases, and water/ice; $R_{\mathrm{inscr}}^{\max}$ on 273~K TIP4P/Ice scale).}
+  \label{tab:nonfk}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
   \resizebox{\linewidth}{!}{%
-  \begin{tabular}{lrrrrrlr}
+  \begin{tabular}{lrrrrrlrr}
     \toprule
-    Target & $\Delta E^0_{\mathrm{mW}}$ & $R_{\mathrm{inscr}}^{\max}$ (\AA) & $\alpha_{\mathrm{giant}}$ & Virt.\ $\dPhi$ & Real $\dPhi$ & Best Real System & 250~K $\dPhi$ \\
+    Target & $\Delta E^0_{\mathrm{mW}}$ & $R_{\mathrm{inscr}}^{\max}$ (\AA) & $\alpha_{\mathrm{giant}}$ & Virt.\ $\dPhi$ & Real $\dPhi$ (273~K) & Best Real System & $\pm 0.20$ Range & 250~K $\dPhi$ \\
     \midrule
-    \texttt{HS3} (sH)           & $+0.743$ & 4.97 & 0.0294 & $-0.783$ & $-0.424$ & \texttt{Ar+Ada} (\texttt{Ar+22DMB}: $-0.113$) & $-0.518$ \\
-    \texttt{NON}                & $+1.733$ & 4.56 & 0.0909 & $-1.311$ & $-0.459^\dagger$ & Pure \texttt{22DMB} ($-0.231$ @ 1500 bar) & $-0.538$ \\
-    \texttt{SGT}                & $+2.334$ & 5.28 & 0.0625 & $-1.310$ & $+0.115^\dagger$ & \texttt{CH4+Ada} ($+0.219$ @ 1500 bar) & $-0.026$ \\
-    \texttt{DDR}                & $+2.166$ & 5.00 & 0.0500 & $+0.791$ & $+1.253$ & \texttt{Ar+Ada} & $+1.146$ \\
-    \texttt{Bergman\_1\_1\_FK}  & $+0.438$ & 4.46 & 0.0435 & $+0.195^*$ & $+0.325$ & \texttt{Ar+cC6H12} & $+0.309$ \\
-    \texttt{Icos21\_F\_r1.35\_2S}& $+2.819$& 4.16 & 0.0000 & $+1.533$ & $+2.460$ & \texttt{CO2+CF3Br} & $+2.096$ \\
-    \texttt{Mackay\_1\_1\_2S}   & $+3.442$ & 4.16 & 0.0000 & $+2.123$ & $+3.222$ & \texttt{CF3Br+SO2F2} & $+2.911$ \\
+    \texttt{HS3} (sH) & $+0.743$ & 4.97 & 0.0294 & $-0.783$ & $-0.424$ & \texttt{Ar+Ada} (\texttt{Ar+22DMB}: $-0.113$) & $[-0.624, -0.224]$ & $-0.518$ \\
+    \texttt{NON}      & $+1.733$ & 4.56 & 0.0909 & $-1.311$ & $-0.459^\dagger$ & Pure \texttt{22DMB} ($-0.231$ @ 1500 bar) & $[-0.431, -0.031]$ & $-0.538$ \\
+    \texttt{SGT}      & $+2.334$ & 5.28 & 0.0625 & $-1.310$ & $+0.115^\dagger$ & \texttt{CH4+Ada} ($+0.219$ @ 1500 bar) & $[+0.019, +0.419]$ & $-0.026$ \\
+    \texttt{DDR}      & $+2.166$ & 5.00 & 0.0500 & $+0.791$ & $+1.253$ & \texttt{Ar+Ada} & $[+1.053, +1.453]$ & $+1.146$ \\
     \bottomrule
-    \multicolumn{8}{l}{\footnotesize $^\dagger$Pure high-pressure PR-EOS at 2000 bar; $^*$unconstrained binary \texttt{VLJ\_s4.0\_e350+VDIM\_L3.4} ($+0.243$ with \texttt{CH4}).}
+    \multicolumn{9}{l}{\footnotesize $^\dagger$Pure high-pressure PR-EOS at 2000 bar; $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity column evaluated at 1500 bar binary baseline.}
   \end{tabular}}
 \end{table}
 
-Full real-molecule PR-EOS + lower convex-hull VLE screening across all 26 pure guests and 325 binary pairs (Figure~\ref{fig:p3_nonfk}b) reveals three decisive findings:
-\begin{enumerate}
-  \item \emph{Validation on \texttt{HS3} (sH)}: \texttt{HS3} cannot form without a helper gas (pure virtual $\dPhi = +0.508\,\mathrm{kJ\,mol^{-1}}$), but becomes robustly stable with small helpers: $-0.424\,\mathrm{kJ\,mol^{-1}}$ for \texttt{Ar+adamantane}, $-0.113\,\mathrm{kJ\,mol^{-1}}$ for liquid \texttt{Ar+22DMB}, and $-0.069\,\mathrm{kJ\,mol^{-1}}$ for liquid \texttt{Ar+MCH}, surviving the entire $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ empty-lattice sensitivity envelope ($-0.624$ to $-0.224\,\mathrm{kJ\,mol^{-1}}$).
-  \item \emph{Helper-free stabilization of non-FK \texttt{NON} by pure liquid \texttt{22DMB}}: Despite a $+1.733\,\mathrm{kJ\,mol^{-1}}$ empty-framework penalty, \texttt{NON} packs $8/88 = 0.0909$ giant 20-hedron cages ($R_{\mathrm{inscr}}=4.56\,\text{\AA}$) per water molecule---$3.1\times$ the giant-cage density of sH---with no small helper cages. Consequently, \textbf{pure liquid 2,2-dimethylbutane} ($T_m = 174\,\mathrm{K}$) stabilizes \texttt{NON} without any helper gas ($\dPhi = -0.459\,\mathrm{kJ\,mol^{-1}}$ at 2000 bar; $-0.231\,\mathrm{kJ\,mol^{-1}}$ at 1500 bar, surviving $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity at $-0.431$ to $-0.031\,\mathrm{kJ\,mol^{-1}}$; $-0.538\,\mathrm{kJ\,mol^{-1}}$ at 250~K), whereas adding small helper gas (\texttt{Ar}) switches the ground state to \texttt{HS3}.
-  \item \emph{Ultra-large-cage \texttt{SGT} and the non-FK 3D QC No-Go design rule}: \texttt{SGT} ($\Delta E^0 = +2.334\,\mathrm{kJ\,mol^{-1}}$) hosts ultra-giant 20-hedra ($R_{\mathrm{inscr}} = 5.28\,\text{\AA}$, $\alpha_{\mathrm{giant}} = 0.0625 = 2.1\times$ sH), yielding $\dPhi = -1.310\,\mathrm{kJ\,mol^{-1}}$ for $\sigma = 6.8\,\text{\AA}$ virtual spheres and reaching $-0.026\,\mathrm{kJ\,mol^{-1}}$ for \texttt{CH4+adamantane} at 250~K, 1500 bar. By contrast, \texttt{Icos21\_F\_r1.35\_2S} and \texttt{Mackay\_1\_1\_2S} remain locked behind $+1.533\text{--}2.123\,\mathrm{kJ\,mol^{-1}}$ (virtual) and $+2.460\text{--}3.222\,\mathrm{kJ\,mol^{-1}}$ (real) No-Go barriers because their four-membered rings incur $+2.82\text{--}3.44\,\mathrm{kJ\,mol^{-1}}$ bending strain while producing only medium cages ($R_{\mathrm{inscr}} \le 4.16\,\text{\AA}$) that fail to sterically exclude FK competitors. Thus, repaying non-FK four-ring strain requires assembling ultra-large cavities ($R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$) at high density ($\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$).
-\end{enumerate}
-
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{../figures/fig5_phase3_nonfk_inverse_design.png}
-  \caption{Phase~3 inverse design beyond the FK simplex: (a)~continuous virtual-guest ground-state phase map ($\varepsilon/\kB=350\,\mathrm{K}$ + \texttt{CH4} helper at 10~MPa) displaying 7 stable crystal phases including \texttt{HS3}, \texttt{NON}, and \texttt{SGT}; (b)~best real binary PR-EOS+VLE stability margins at 273.15~K with $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ empty-lattice sensitivity bars.}
-  \label{fig:p3_nonfk}
+  \includegraphics[width=0.84\linewidth]{../figures/fig4_nonfk_real_margins.png}
+  \caption{Real-molecule PR-EOS+VLE stability margins across the four low-strain non-FK frameworks at 1500 bar (273.15~K with $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ empty-lattice sensitivity bars and 250.0~K sub-zero ice reference).}
+  \label{fig:margins}
 \end{figure}
 
-\section{Scope, Physical Boundaries, and Explicit Non-Claims}
+\subsection{Quantitative Giant-Cage Density Design Rule}
+\label{sec:results_rule}
+
+Why do \texttt{NON} ($\Delta E^0 = +1.733\,\mathrm{kJ\,mol^{-1}}$) and \texttt{SGT} ($+2.334\,\mathrm{kJ\,mol^{-1}}$) win deep negative stability margins ($\sim -1.31\,\mathrm{kJ\,mol^{-1}}$ virtually) whereas \texttt{DDR} ($+2.166\,\mathrm{kJ\,mol^{-1}}$, giant 19-hedron $R_{\mathrm{inscr}} = 5.00\,\text{\AA}$) remains strictly metastable ($\dPhi = +0.791\,\mathrm{kJ\,mol^{-1}}$ virtual; $+1.253\,\mathrm{kJ\,mol^{-1}}$ real)? Figure~\ref{fig:design}b and Table~\ref{tab:nonfk} reveal the exact thermodynamic budget. Paying a $\sim 1.7\text{--}2.3\,\mathrm{kJ\,mol^{-1}}$ four-membered-ring bending strain tax requires two simultaneous conditions: (i)~\emph{steric FK exclusion}, with inscribed giant-cage radius $R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$ large enough to accommodate bulky guests excluded from \texttt{CS2} ($4.64\,\text{\AA}$), and (ii)~\emph{high giant-cage density}, $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$ (\texttt{NON}: $0.0909$; \texttt{SGT}: $0.0625$). In \texttt{DDR}, $\alpha_{\mathrm{giant}} = 6/120 = 0.0500$ is too diluted to outcompete \texttt{HS3} and \texttt{NON}/\texttt{SGT} at comparable strain cost.
+
+\section{Discussion, Limitations, and Outlook}
 \label{sec:discussion}
 
-Following Agent-Native Research Artifact discipline, we state six explicit boundaries (\texttt{NC1}--\texttt{NC6} in \texttt{claims.yaml}):
+\subsection{Experimental Proposals and Planned v2.0 Reinforcements}
+\label{sec:disc_exp}
+
+Our results point directly to a clean high-pressure experimental test: compressing \textbf{pure liquid 2,2-dimethylbutane + water} to 150--200~MPa at 250--273~K without helper gas is predicted to stabilize non-FK \texttt{NON}, whereas introducing \texttt{Ar} or \texttt{CH4} helper gas switches the equilibrium phase to \texttt{HS3} (sH). Before finalizing version~v2.0 of this artifact, two targeted computational reinforcements are scheduled in \texttt{claims.yaml} (\texttt{planned\_v2\_reinforcements}):
 \begin{itemize}
-  \item \textbf{High-density ices and D4R zeolites (\texttt{NC1})}: $P_0/P_{0\mathrm{b}}$ breaks down when non-H-bonded second neighbors enter the mW cutoff ($4.3065\,\text{\AA}$, e.g., \texttt{ice2}, \texttt{ice12}) or in double-4-ring cube zeolites (\texttt{FAU}, \texttt{EMT}, \texttt{RHO}, $+8\text{--}13\,\mathrm{kJ\,mol^{-1}}$ above $\mathrm{I_h}$, outside the clathrate window).
-  \item \textbf{Bergman 1/1 metastability (\texttt{NC2})}: We do not claim thermodynamic stability of \texttt{Bergman\_1\_1\_FK} under any real molecule in our 26-guest library; rather, we prove an isotropic YK No-Go theorem and quantify that prolate anisotropy reduces its gap to $+0.195\,\mathrm{kJ\,mol^{-1}}$ (virtual) and $+0.325\,\mathrm{kJ\,mol^{-1}}$ (real).
-  \item \textbf{Solid-phase fugacity of adamantane (\texttt{NC3})}: Adamantane ($T_m = 543\,\mathrm{K}$) is crystalline at 250--273~K, so PR-EOS liquid-branch fugacity overestimates its solid fugacity; thus \texttt{SGT} stability at 250~K ($-0.026\,\mathrm{kJ\,mol^{-1}}$) flags a target size ($\sigma \approx 6.8\,\text{\AA}$) requiring low-melting liquid analogs rather than solid adamantane. By contrast, \texttt{22DMB} ($T_m = 174\,\mathrm{K}$) for \texttt{NON} and \texttt{22DMB}/\texttt{MCH} ($T_m = 147\,\mathrm{K}$) for \texttt{HS3} are true liquids at 273~K.
-  \item \textbf{Empty-lattice mapping, single occupancy, and finite approximants (\texttt{NC4}--\texttt{NC6})}: Empty chemical potentials for new frameworks are mapped from 0~K mW to TIP4P/Ice (verified via $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity), assuming rigid single-occupancy lattices and finite $1/1$--$2/1$ periodic approximants without aperiodic phason entropy. Flexible-lattice TIP4P/Ice NPT-MD of \texttt{NON+22DMB} and multi-occupancy helper-gas effects are prioritized as open Phase~4B extension hooks.
+  \item \textbf{Reinforcement A (resolving \texttt{NC3})}: Direct TIP4P/Ice empty-lattice energy evaluation and flexible-lattice GROMACS NPT-MD of \texttt{NON} ($N_w=88$) + pure liquid \texttt{22DMB} to quantify direct finite-temperature host stability and guest-induced swelling.
+  \item \textbf{Reinforcement B (resolving \texttt{NC2})}: Additional 6D \texttt{vdwp.cage} + PR-EOS/VLE screening of true 273~K liquid ultra-large guests ($\sigma \approx 6.5\text{--}6.8\,\text{\AA}$, e.g., 1,3-dimethyladamantane [$T_m=247\,\mathrm{K}$], 1-ethyladamantane [$217\,\mathrm{K}$], perfluoromethylcyclohexane [$236\,\mathrm{K}$], tert-butylcyclohexane [$232\,\mathrm{K}$], and \textit{cis}-decalin [$230\,\mathrm{K}$]) for \texttt{SGT}.
 \end{itemize}
+
+\subsection{Explicit Non-Claims (\texttt{NC1}--\texttt{NC4})}
+\label{sec:disc_nc}
+
+\begin{itemize}
+  \item \textbf{High-density ices and D4R zeolites (\texttt{NC1})}: $P_0/P_{0\mathrm{b}}$ breaks down when non-H-bonded second neighbors enter the mW cutoff ($4.3065\,\text{\AA}$) or in D4R cube zeolites (\texttt{FAU}, \texttt{EMT}, \texttt{RHO}, $+8\text{--}13\,\mathrm{kJ\,mol^{-1}}$ above $\mathrm{I_h}$).
+  \item \textbf{Solid-phase fugacity of adamantane (\texttt{NC2})}: Adamantane ($T_m = 543\,\mathrm{K}$) is crystalline at 250--273~K, so PR-EOS liquid-branch fugacity overestimates its solid fugacity; \texttt{SGT} stability at 250~K ($-0.026\,\mathrm{kJ\,mol^{-1}}$) thus motivates low-melting liquid analogs (Reinforcement~B), whereas \texttt{22DMB} ($T_m=174\,\mathrm{K}$) for \texttt{NON} and \texttt{22DMB}/\texttt{MCH} ($T_m=147\,\mathrm{K}$) for \texttt{HS3} are true liquids.
+  \item \textbf{Empty-lattice mapping and single occupancy (\texttt{NC3}--\texttt{NC4})}: Non-FK empty chemical potentials are mapped from 0~K mW to TIP4P/Ice (verified via $\pm 0.20\,\mathrm{kJ\,mol^{-1}}$ sensitivity; Reinforcement~A addresses direct MD), and single cage occupancy is assumed (multiple small-helper occupancy in giant cages at high pressure remains an open extension).
+\end{itemize}
+
+\subsection{Outlook: Bridging to 3D Icosahedral Quasicrystal Hydrates}
+\label{sec:disc_outlook}
+
+Preliminary explorations archived in \texttt{EXPLORATION.md} and spun off into companion artifact \texttt{AI\_Paper\_02} confirm that the giant-cage density design rule established here also governs three-dimensional icosahedral quasicrystal clathrate approximants: pure-FK Bergman~1/1 is constrained to the CS-II--HS-I edge of the YK simplex, while generic 6D cut-and-project and Mackay non-FK 3D icosahedral approximants whose four-membered rings disperse into medium cages ($R_{\mathrm{inscr}} \le 4.16\,\text{\AA}$) cannot repay their bending strain against FK competitors. Applying the design rule $R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$, $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$ directly to weighted Laguerre and cluster-decorated 3D icosahedral tilings provides a principled roadmap for engineering thermodynamically stable 3D quasicrystal hydrates in \texttt{AI\_Paper\_02}.
 
 \section{Conclusions}
 \label{sec:conclusions}
 
-We have established a unified, end-to-end theoretical and computational framework connecting empty-framework topology to multicomponent thermodynamic stability beyond the Frank--Kasper simplex. A zero-hyperparameter, single-parameter law ($P_0/P_{0\mathrm{b}}$) unifies FK and non-FK water framework energies by combining exact analytical mW three-body puckered-ring bending with geometrically softened biharmonic elasticity. Two-Stage Pachner dual annealing yields six intact, zero-dipole 3D icosahedral clathrate frameworks spanning pure-FK Bergman 1/1 and five novel non-FK approximants. Atomistic 6D \texttt{vdwp.cage} and PR-EOS+VLE inverse design proves the YK barycentric No-Go bound for isotropic guests in Bergman 1/1, identifies guest prolate anisotropy as the key lever for breaking FK cage transferability, predicts helper-free stabilization of non-FK \texttt{NON} by pure liquid 2,2-dimethylbutane, and establishes the giant-cage density design rule ($R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$, $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$) governing thermodynamic escape from the Frank--Kasper simplex.
+We have established a unified theoretical and computational route beyond the Frank--Kasper simplex in clathrate hydrates. A zero-hyperparameter, single-parameter law ($P_0/P_{0\mathrm{b}}$) unifies FK and non-FK empty-framework energies via exact analytical puckered-ring bending and geometrically softened biharmonic elasticity (RQ1). Atomistic 6D \texttt{vdwp.cage} and PR-EOS+VLE inverse design reveals seven thermodynamic ground states across virtual guest size space, reproduces \texttt{HS3} helper selectivity, predicts helper-free stabilization of non-FK \texttt{NON} by pure liquid 2,2-dimethylbutane, and uncovers an ultra-large-cage \texttt{SGT} stability window (RQ2). Comparing \texttt{NON} and \texttt{SGT} against \texttt{DDR} establishes the quantitative giant-cage density design rule ($R_{\mathrm{inscr}} \ge 4.6\text{--}5.3\,\text{\AA}$, $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$) governing thermodynamic escape from the Frank--Kasper simplex (RQ3).
 
 \section*{Data, Code, and Agent-Native Research Artifact}
 
-All executable scripts (\texttt{scripts/01}--\texttt{11}, \texttt{scripts/mw\_relax.py}), archived datasets (\texttt{data/*.json}, \texttt{data/phase2\_structures/*.json}), machine-readable specifications (\texttt{claims.yaml}, \texttt{AGENTS.md}, \texttt{EXPLORATION.md}, \texttt{CITATION.cff}, \texttt{codemeta.json}), automated verification suite (\texttt{tests/test\_claims.py}), open peer-review Issue templates, and synchronized English/Japanese LaTeX sources are openly available at \url{https://github.com/shunsei-M/AI_Papers} (directory \texttt{AI\_Paper\_01}, dual-licensed MIT / CC-BY-4.0).
+All scripts, archived datasets, machine-readable specifications (\texttt{claims.yaml}, \texttt{AGENTS.md}, \texttt{EXPLORATION.md}, \texttt{CITATION.cff}, \texttt{codemeta.json}), automated verification tests (\texttt{tests/test\_claims.py}), open peer-review Issue templates, and synchronized EN/JA manuscripts are openly available at \url{https://github.com/shunsei-M/AI_Papers} (directories \texttt{AI\_Paper\_01} and companion \texttt{AI\_Paper\_02}, dual-licensed MIT / CC-BY-4.0).
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

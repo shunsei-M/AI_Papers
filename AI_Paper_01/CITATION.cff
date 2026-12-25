@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "AI_Paper_01: Framework Strain, Icosahedral Quasicrystal Approximants, and Guest Inverse Design Beyond the Frank-Kasper Simplex in Clathrate Hydrates"
+title: "AI_Paper_01: Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free NON and Ultra-Large-Cage SGT Hydrates"
 message: "If you use this code, data, or theoretical analysis, please cite this repository and manuscript."
 type: software
-version: "1.0.0"
-date-released: "2026-12-23"
+version: "1.1.0-dev"
+date-released: "2026-12-25"
 license:
   - MIT
   - CC-BY-4.0
@@ -15,24 +15,22 @@ authors:
 repository-code: "https://github.com/shunsei-M/AI_Papers"
 url: "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_01"
 abstract: >-
-  Agent-Native Research Artifact unifying (1) a zero-hyperparameter, 1-parameter
-  puckered-angle plus geometrically softened biharmonic graph elasticity theory
-  for empty clathrate hydrate frameworks (FK and non-FK), (2) Two-Stage Pachner
-  periodic Voronoi/Laguerre dual generation of 6 intact, zero-dipole 3D
-  icosahedral quasicrystal clathrate approximants (Bergman 1/1, 6D 2/1 F/P,
-  Mackay 1/1, Tsai 1/1), and (3) atomistic 6D vdwp.cage free-energy integration
-  and multicomponent PR-EOS+VLE guest inverse design proving the YK barycentric
-  No-Go theorem for pure-FK 3D quasicrystals, anisotropic prolate-dimer Wyckoff
-  splitting, helper-free stabilization of non-FK NON by pure liquid 2,2-dimethylbutane,
-  and the giant-cage density design rule for escaping the Frank-Kasper simplex.
+  Agent-Native Research Artifact (v1.1.0-dev restructured scope following Issue #1;
+  v2.0 release scheduled after direct TIP4P/Ice MD for NON+22DMB and liquid
+  ultra-large guest screening for SGT). Unifies a zero-hyperparameter, 1-parameter
+  puckered-angle plus softened biharmonic empty-framework strain theory (P0/P0b)
+  with atomistic 6D vdwp.cage + PR-EOS/VLE inverse design, discovering helper-free
+  stabilization of non-FK NON by pure liquid 2,2-dimethylbutane, ultra-large-cage
+  SGT stability windows, and the giant-cage density design rule for escaping the
+  Frank-Kasper simplex.
 keywords:
   - clathrate hydrates
-  - quasicrystal approximants
-  - Frank-Kasper phases
   - non-Frank-Kasper clathrasils
   - biharmonic graph elasticity
   - van der Waals-Platteeuw theory
-  - inverse guest design
+  - guest inverse design
+  - NON clathrasil
+  - SGT clathrasil
   - agent-native-paper
   - agent-native research artifact
 preferred-citation:
@@ -41,7 +39,7 @@ preferred-citation:
     - family-names: "Shunsei-M"
       given-names: "Shunsei"
       affiliation: "Theoretical Chemistry Laboratory, Okayama University"
-  title: "Framework Strain, Icosahedral Quasicrystal Approximants, and Guest Inverse Design Beyond the Frank-Kasper Simplex in Clathrate Hydrates"
+  title: "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free NON and Ultra-Large-Cage SGT Hydrates"
   year: 2026
-  journal: "Manuscript (Agent-Native Research Artifact v1.0.0)"
+  journal: "Manuscript (Agent-Native Research Artifact v1.1.0-dev, pre-v2.0)"
   url: "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_01"

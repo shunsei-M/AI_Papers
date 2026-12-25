@@ -1,0 +1,42 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "AI_Paper_02: Three-Dimensional Icosahedral Quasicrystal Clathrate Hydrates",
+  "description": "Agent-Native Research Artifact (v0.5.0-dev) for Two-Stage Pachner dual generation of 3D icosahedral quasicrystal clathrate approximants, YK barycentric No-Go theorem and prolate-dimer Wyckoff splitting on Bergman 1/1, and giant-cage 3D quasicrystal stabilization pathways.",
+  "version": "0.5.0-dev",
+  "datePublished": "2026-12-25",
+  "codeRepository": "https://github.com/shunsei-M/AI_Papers",
+  "url": "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_02",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Shunsei",
+      "familyName": "Shunsei-M",
+      "email": "ies02nuhs01@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Theoretical Chemistry Laboratory, Okayama University"
+      }
+    }
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "quasicrystal hydrates",
+    "3D icosahedral approximants",
+    "Bergman cluster",
+    "Pachner flips",
+    "agent-native-paper",
+    "agent-native research artifact"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Three-Dimensional Icosahedral Quasicrystal Clathrate Hydrates: Two-Stage Pachner Dual Generation, YK Barycentric No-Go Bounds, and Giant-Cage Stabilization Pathways",
+    "url": "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_02"
+  }
+}

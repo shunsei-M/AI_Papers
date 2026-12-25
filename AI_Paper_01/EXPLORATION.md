@@ -109,3 +109,14 @@
   - **Phase 2C 日英同期 LaTeX 論文ドラフト**: `paper/AI_Paper_01-en.tex`（`article`）・`paper/AI_Paper_01-ja.tex`（`ltjsarticle`）・`paper/references.bib`（24件引用全一致、図5枚・表2枚・定理1件完全同期）を作成。
   - **敵対的自己査読で発見・修正した不具合**: 初稿 `.tex` に残存していた Markdown 記法（`**...**` およびバッククォート `` ` `` 計11箇所）を自己監査で検出し、すべて正規の `\textbf{...}` / `\texttt{...}` へ修正したうえで、`tests/test_claims.py` に再発防止回帰テストを追加。
   - **全検証ゲート通過**: `python3 -m unittest discover -s tests -v` **7/7 PASS (0.04 s)**、`swh_artifact_cli.py validate` **`passed: true`**、LaTeX 引用・参照・図・環境バランス全件 PASS。なお本ローカル Mac には TeX Live が未導入のため PDF コンパイルは Overleaf / TeX Live 環境向け `Makefile` で即時実行可能な状態とした。
+
+- **2026-12-24 (v1.0 内部向け PDF ビルド完了)**:
+  - MacTeX 2026 を導入し、`AI_Paper_01-en.pdf`（11頁）・`AI_Paper_01-ja.pdf`（10頁、Overfull 0 件）をビルド・全ページ目視検証してコミット `7b1a7ec` にアーカイブ。
+
+- **2026-12-25 (Open Peer Review Issue #1 対応 — 2報分離構成改訂 `v1.1.0-dev`＆v2.0 補強計画登録)**:
+  - `@vitroid`（松本先生＋AI）より Open Peer Review Issue #1 にて、①非 FK 統一歪み理論＋`NON`/`SGT` 発見＋巨大ケージ密度設計則を **Paper 1 (`AI_Paper_01`)** の主軸へ絞り、②3D 正 20 面体準結晶パート（旧 `C3, C4, C6`）を次報 **Paper 2 (`AI_Paper_02`)** へ分離する構成案、および Paper 1 向け 2 大補強項目（補強 A: `NON + 純 22DMB` 直接 TIP4P/Ice ＆ NPT-MD、補強 B: `SGT` 向け 273 K 液状超大型ゲスト追加スクリーニング）の提案を受領。
+  - **決定方針**:
+    1. 先に Agent-Native に **2 報分離（`AI_Paper_01` v1.1.0-dev ＋ `AI_Paper_02` v0.5.0-dev）** を完遂し、両プロジェクトの `claims.yaml`・`AGENTS.md`・`tests/test_claims.py`・図・日英原稿を 100% 同期させた。
+    2. `AI_Paper_01` の `claims.yaml` (`planned_v2_reinforcements`)・`AGENTS.md`・`README.md` に **補強 A（`NC3` 解消）** と **補強 B（`NC2` 解消）** を今後の予定として明示登録した（`AI_Paper_01` v2.0 正式版は補強 A・B 完了後に作成）。
+    3. `AI_Paper_02` には旧 3D 準結晶資産（`C1`–`C3`）を独立移管し、Paper 1 の巨大ケージ密度設計則を適用した「巨大ケージ内蔵型 3D 正 20 面体準結晶の創製」を中核とする補強計画（P1–P3）を登録した。
+    4. *(技術的精密化)*: `SGT` の超大型ケージは `HS3` ($5^{12}6^8$) と異なり 4 員環を含む 20 面体（$4^3 5^6 6^{11}$ 相当, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$）であることを `claims.yaml` および日英原稿で厳密表記した。
