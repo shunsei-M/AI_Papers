@@ -248,26 +248,26 @@
         }
       },
       "sV": {
-        "min_gap_pure_kj": 0.0371,
+        "min_gap_pure_kj": -0.0373,
         "best_pure": {
-          "guest": "VLJ_s3.2_e350",
-          "mu": 136.0,
-          "phi": -0.1088
+          "guest": "VLJ_s6.0_e350",
+          "mu": 163.0,
+          "phi": -1.0478
         },
-        "min_gap_bin_kj": -0.0289,
+        "min_gap_bin_kj": -0.0373,
         "best_bin": {
           "guest": "VLJ_s6.0_e350",
-          "mu_CH4": 143.0,
-          "mu_large": 147.0,
-          "phi": -0.9277
+          "mu_CH4": 115.0,
+          "mu_large": 163.0,
+          "phi": -1.0478
         }
       },
       "HS3": {
-        "min_gap_pure_kj": 0.5078,
+        "min_gap_pure_kj": 0.4196,
         "best_pure": {
-          "guest": "VLJ_s6.4_e150",
-          "mu": 165.0,
-          "phi": 0.5078
+          "guest": "VLJ_s6.0_e350",
+          "mu": 145.0,
+          "phi": 0.4196
         },
         "min_gap_bin_kj": -0.7826,
         "best_bin": {
@@ -278,26 +278,26 @@
         }
       },
       "NON": {
-        "min_gap_pure_kj": -1.3113,
+        "min_gap_pure_kj": 1.1362,
         "best_pure": {
-          "guest": "VLJ_s6.0_e350",
-          "mu": 165.0,
-          "phi": -2.4768
+          "guest": "VDIM_L3.4",
+          "mu": 164.0,
+          "phi": 1.1004
         },
-        "min_gap_bin_kj": -1.3113,
+        "min_gap_bin_kj": 1.1387,
         "best_bin": {
           "guest": "VLJ_s6.0_e350",
-          "mu_CH4": 115.0,
-          "mu_large": 165.0,
-          "phi": -2.4768
+          "mu_CH4": 127.0,
+          "mu_large": 145.0,
+          "phi": 1.1387
         }
       },
       "DDR": {
-        "min_gap_pure_kj": 1.0336,
+        "min_gap_pure_kj": 1.0194,
         "best_pure": {
-          "guest": "VLJ_s6.4_e150",
-          "mu": 165.0,
-          "phi": 1.0336
+          "guest": "VLJ_s6.0_e350",
+          "mu": 146.0,
+          "phi": 0.9716
         },
         "min_gap_bin_kj": 0.7913,
         "best_bin": {
@@ -323,18 +323,18 @@
         }
       },
       "Bergman_1_1_FK": {
-        "min_gap_pure_kj": 0.2801,
+        "min_gap_pure_kj": 0.2076,
         "best_pure": {
-          "guest": "VDIM_L2.6",
-          "mu": 150.0,
-          "phi": -0.123
+          "guest": "VDIM_L3.4",
+          "mu": 164.0,
+          "phi": 0.1718
         },
-        "min_gap_bin_kj": 0.2428,
+        "min_gap_bin_kj": 0.2087,
         "best_bin": {
           "guest": "VDIM_L3.4",
-          "mu_CH4": 141.0,
-          "mu_large": 157.0,
-          "phi": 0.002
+          "mu_CH4": 131.0,
+          "mu_large": 163.0,
+          "phi": 0.2044
         }
       },
       "Icos21_F_r1.35_2S": {
@@ -374,7 +374,6 @@
       "HS1",
       "sV",
       "HS3",
-      "NON",
       "SGT"
     ]
   },
@@ -423,9 +422,9 @@
     },
     "NON": {
       "guest": "22DMB",
-      "P_bar": 2000.0,
-      "gap_kj": -0.4593,
-      "phi_kj": -0.4593,
+      "P_bar": 200.0,
+      "gap_kj": 1.6906,
+      "phi_kj": 1.6906,
       "nearest_comp": "Water/Ice"
     },
     "DDR": {
@@ -535,11 +534,11 @@
       "pair": "CH4+22DMB",
       "g1": "CH4",
       "g2": "22DMB",
-      "P_bar": 1500.0,
+      "P_bar": 150.0,
       "y2": 1.0,
-      "has_vle": false,
-      "gap_kj": -0.2305,
-      "phi_kj": -0.2305,
+      "has_vle": true,
+      "gap_kj": 1.6907,
+      "phi_kj": 1.6907,
       "nearest_comp": "Water/Ice"
     },
     "DDR": {
@@ -605,7 +604,7 @@
     "HS1": 0,
     "sV": 1,
     "HS3": 8,
-    "NON": 49,
+    "NON": 0,
     "DDR": 0,
     "SGT": 0,
     "Bergman_1_1_FK": 0,
@@ -832,22 +831,33 @@
         "g1": "Ar",
         "g2": "22DMB",
         "P_bar": 1500.0,
-        "y2": 0.4545,
+        "y2": 0.5455,
         "has_vle": false,
-        "gap_kj": -0.1133,
-        "phi_kj": -0.1883,
-        "nearest_comp": "NON"
+        "gap_kj": -0.1405,
+        "phi_kj": -0.1443,
+        "nearest_comp": "CS2"
       },
       {
         "pair": "Ar+MCH",
         "g1": "Ar",
         "g2": "MCH",
         "P_bar": 1500.0,
-        "y2": 0.5227,
+        "y2": 0.5909,
         "has_vle": false,
-        "gap_kj": -0.0687,
-        "phi_kj": -0.1275,
+        "gap_kj": -0.0851,
+        "phi_kj": -0.0895,
         "nearest_comp": "CS2"
+      },
+      {
+        "pair": "CH4+22DMB",
+        "g1": "CH4",
+        "g2": "22DMB",
+        "P_bar": 1500.0,
+        "y2": 0.8636,
+        "has_vle": false,
+        "gap_kj": -0.0554,
+        "phi_kj": -0.0582,
+        "nearest_comp": "CS1"
       },
       {
         "pair": "Xe+adamantane",
@@ -865,21 +875,10 @@
         "g1": "N2",
         "g2": "22DMB",
         "P_bar": 1500.0,
-        "y2": 0.5455,
+        "y2": 0.6818,
         "has_vle": false,
-        "gap_kj": -0.0168,
-        "phi_kj": -0.1371,
-        "nearest_comp": "CS1"
-      },
-      {
-        "pair": "CH4+22DMB",
-        "g1": "CH4",
-        "g2": "22DMB",
-        "P_bar": 1500.0,
-        "y2": 0.7727,
-        "has_vle": false,
-        "gap_kj": -0.0166,
-        "phi_kj": -0.2172,
+        "gap_kj": -0.048,
+        "phi_kj": -0.0507,
         "nearest_comp": "CS1"
       }
     ],
@@ -888,88 +887,88 @@
         "pair": "CH4+22DMB",
         "g1": "CH4",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
-        "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "has_vle": true,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "CO2+22DMB",
         "g1": "CO2",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
         "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "Xe+22DMB",
         "g1": "Xe",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
         "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "N2+22DMB",
         "g1": "N2",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
-        "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "has_vle": true,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "Ar+22DMB",
         "g1": "Ar",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
-        "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "has_vle": true,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "C2H6+22DMB",
         "g1": "C2H6",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
         "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "C3H8+22DMB",
         "g1": "C3H8",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
         "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       },
       {
         "pair": "cC3H6+22DMB",
         "g1": "cC3H6",
         "g2": "22DMB",
-        "P_bar": 1500.0,
+        "P_bar": 150.0,
         "y2": 1.0,
         "has_vle": false,
-        "gap_kj": -0.2305,
-        "phi_kj": -0.2305,
+        "gap_kj": 1.6907,
+        "phi_kj": 1.6907,
         "nearest_comp": "Water/Ice"
       }
     ],
@@ -1022,45 +1021,45 @@
         "pair": "Ar+22DMB",
         "g1": "Ar",
         "g2": "22DMB",
-        "P_bar": 500.0,
-        "y2": 0.4545,
+        "P_bar": 1500.0,
+        "y2": 0.7273,
         "has_vle": false,
-        "gap_kj": 1.5556,
-        "phi_kj": 1.5556,
-        "nearest_comp": "Water/Ice"
+        "gap_kj": 1.5162,
+        "phi_kj": 1.5139,
+        "nearest_comp": "HS3"
       },
       {
         "pair": "Ar+MCH",
         "g1": "Ar",
         "g2": "MCH",
         "P_bar": 1500.0,
-        "y2": 0.6136,
+        "y2": 0.7045,
         "has_vle": false,
-        "gap_kj": 1.5589,
-        "phi_kj": 1.4843,
+        "gap_kj": 1.5299,
+        "phi_kj": 1.5288,
         "nearest_comp": "HS3"
       },
       {
         "pair": "CH4+22DMB",
         "g1": "CH4",
         "g2": "22DMB",
-        "P_bar": 500.0,
-        "y2": 0.7727,
+        "P_bar": 1500.0,
+        "y2": 0.8864,
         "has_vle": false,
-        "gap_kj": 1.6128,
-        "phi_kj": 1.6053,
-        "nearest_comp": "CS1"
+        "gap_kj": 1.6002,
+        "phi_kj": 1.5997,
+        "nearest_comp": "HS3"
       },
       {
         "pair": "N2+22DMB",
         "g1": "N2",
         "g2": "22DMB",
-        "P_bar": 500.0,
-        "y2": 0.4091,
-        "has_vle": true,
-        "gap_kj": 1.6529,
-        "phi_kj": 1.6529,
-        "nearest_comp": "Water/Ice"
+        "P_bar": 1500.0,
+        "y2": 0.7273,
+        "has_vle": false,
+        "gap_kj": 1.6106,
+        "phi_kj": 1.6014,
+        "nearest_comp": "HS3"
       }
     ],
     "SGT": [
@@ -1533,11 +1532,11 @@
     },
     "NON": {
       "best_pair": "CH4+22DMB",
-      "P_bar": 1500.0,
-      "gap_baseline_kj": -0.2305,
-      "gap_mu_minus_020_kj": -0.4305,
-      "gap_mu_plus_020_kj": -0.0305,
-      "gap_250K_kj": -0.5377
+      "P_bar": 150.0,
+      "gap_baseline_kj": 1.6907,
+      "gap_mu_minus_020_kj": 1.4907,
+      "gap_mu_plus_020_kj": 1.8907,
+      "gap_250K_kj": 1.6192
     },
     "DDR": {
       "best_pair": "Ar+adamantane",
@@ -1572,5 +1571,5 @@
       "gap_250K_kj": 2.9113
     }
   },
-  "elapsed_s": 19.39
+  "elapsed_s": 11.7
 }

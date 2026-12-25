@@ -1,4 +1,4 @@
-"""Automated verification suite for AI_Paper_01 (v1.1.0-dev restructured Paper 1 scope).
+"""Automated verification suite for AI_Paper_01 (v2.0.0 — full C1-C5 + Reinforcements A & B).
 
 Uses Python 3 standard library only (optional PyYAML enables full YAML parsing).
 Run from the repository root:
@@ -26,16 +26,20 @@ MANUSCRIPT_FILES = [
 
 
 class TestAIPaper01Claims(unittest.TestCase):
-    """Verify Agent-Native metadata, EN/JA code-vs-LaTeX sync, and Paper 1 claims C1-C4."""
+    """Verify Agent-Native metadata, EN/JA code-vs-LaTeX sync, and v2.0.0 claims C1-C5."""
 
     @classmethod
     def setUpClass(cls) -> None:
         cls.p1a = json.loads((DATA_DIR / "phase1_unified_model.json").read_text(encoding="utf-8"))
         cls.p1b = json.loads((DATA_DIR / "phase1b_expanded_nonfk.json").read_text(encoding="utf-8"))
+        cls.p3_6d = json.loads((DATA_DIR / "phase3_cage_free_energies_6d.json").read_text(encoding="utf-8"))
         cls.p3 = json.loads((DATA_DIR / "phase3_inverse_design_results.json").read_text(encoding="utf-8"))
+        cls.ra = json.loads((DATA_DIR / "reinforcement_a_tip4pice_md.json").read_text(encoding="utf-8"))
+        cls.rb1 = json.loads((DATA_DIR / "reinforcement_b_sgt_liquids.json").read_text(encoding="utf-8"))
+        cls.rb2 = json.loads((DATA_DIR / "reinforcement_b_sgt_spherical.json").read_text(encoding="utf-8"))
 
     def test_00_metadata_and_manuscript_sync(self) -> None:
-        """Ensure UTF-8 Agent-Native metadata parses cleanly and key numbers match EN & JA TeX."""
+        """Ensure UTF-8 Agent-Native metadata parses cleanly and key v2.0 numbers match EN & JA TeX."""
         required_files = [
             "AGENTS.md",
             "claims.yaml",
@@ -54,6 +58,9 @@ class TestAIPaper01Claims(unittest.TestCase):
             "figures/fig2_phase1b_external_and_www.png",
             "figures/fig3_nonfk_design_rule.png",
             "figures/fig4_nonfk_real_margins.png",
+            "data/reinforcement_a_tip4pice_md.json",
+            "data/reinforcement_b_sgt_liquids.json",
+            "data/reinforcement_b_sgt_spherical.json",
         ]
         for rel in required_files:
             fpath = REPO_ROOT / rel
@@ -66,6 +73,7 @@ class TestAIPaper01Claims(unittest.TestCase):
 
         cm = json.loads((REPO_ROOT / "codemeta.json").read_text(encoding="utf-8"))
         self.assertEqual(cm.get("@type"), "SoftwareSourceCode")
+        self.assertEqual(cm.get("version"), "2.0.0")
         self.assertIn("agent-native-paper", cm.get("keywords", []))
 
         if yaml is not None:
@@ -73,10 +81,11 @@ class TestAIPaper01Claims(unittest.TestCase):
                 parsed = yaml.safe_load((REPO_ROOT / fname).read_text(encoding="utf-8"))
                 self.assertIsInstance(parsed, dict, f"{fname} did not parse as YAML mapping")
             cdoc = yaml.safe_load((REPO_ROOT / "claims.yaml").read_text(encoding="utf-8"))
+            self.assertEqual(cdoc["artifact"]["version"], "2.0.0")
             self.assertEqual(len(cdoc["assumptions"]), 5)
-            self.assertEqual(len(cdoc["claims"]), 4)
-            self.assertEqual(len(cdoc["non_claims"]), 4)
-            self.assertEqual(len(cdoc["artifact"]["planned_v2_reinforcements"]), 2)
+            self.assertEqual(len(cdoc["claims"]), 5)
+            self.assertEqual(len(cdoc["non_claims"]), 3)
+            self.assertEqual(len(cdoc["artifact"]["completed_v2_reinforcements"]), 2)
 
         must_appear = [
             r"104\.12",       # K_3b^mW exact analytic stiffness
@@ -91,16 +100,23 @@ class TestAIPaper01Claims(unittest.TestCase):
             r"135\.4",        # TIP4P/Ice 14-group LOGO-CV (J/mol)
             r"5\.685",        # M2026F planar RMSE on 21 external GenIce3 non-FK
             r"0\.789",        # Pre-relaxation Raw P0 Spearman rho
-            r"0\.424",        # HS3 Ar+adamantane gap
-            r"0\.459",        # NON pure 22DMB 2000 bar gap
-            r"0\.231",        # NON 1500 bar gap
-            r"0\.538",        # NON 250 K gap
-            r"1\.310",        # SGT virtual gap
-            r"0\.026",        # SGT 250 K gap
-            r"0\.791",        # DDR virtual gap
-            r"1\.253",        # DDR real gap
-            r"0\.0909",       # NON giant-cage density
-            r"0\.0625",       # SGT giant-cage density
+            r"0\.947",        # Direct TIP4P/Ice dU0(NON)
+            r"1\.830",        # Direct TIP4P/Ice dU0(SGT)
+            r"0\.756",        # Direct TIP4P/Ice dU0(HS3)
+            r"0\.0455",       # Corrected NON alpha_giant = 4/88
+            r"0\.0625",       # SGT alpha_giant = 4/64
+            r"1\.018",        # SGT spherical ratio R_shell/R_inscr
+            r"1\.814",        # SGT direct TIP4P/Ice virtual gap
+            r"0\.252",        # SGT + PF223TMB 250 K true liquid gap
+            r"0\.048",        # SGT + 2233TMP 273 K gap
+            r"0\.307",        # SGT + 2233TMP 250 K gap
+            r"0\.590",        # HS3 + Ar+2244TMP 273 K true liquid gap
+            r"0\.471",        # HS3 + Ar+11DMCH 273 K true liquid gap
+            r"87\.7",         # SGT+2233TMP 273 K 2000 bar 4-coord %
+            r"0\.633",        # SGT+2233TMP 273 K 2000 bar O-RMSD
+            r"4\.22",         # SGT+2233TMP volume swelling % vs 50 bar empty
+            r"97\.4",         # NON+22DMB 273 K 1500 bar 4-coord %
+            r"0\.956",        # NON+22DMB 273 K 1500 bar O-RMSD
         ]
         for tex_path in MANUSCRIPT_FILES:
             txt = tex_path.read_text(encoding="utf-8")
@@ -154,35 +170,64 @@ class TestAIPaper01Claims(unittest.TestCase):
             self.assertGreater(ratio_ring, 2.85)
             self.assertLess(ratio_scalar, ratio_ring)
 
-    def test_03_c3_nonfk_escape_windows(self) -> None:
-        """C3: 7 ground states in virtual map; HS3, helper-free NON, and SGT stability."""
+    def test_03_c3_nonfk_escape_and_liquids(self) -> None:
+        """C3: 6 virtual ground states; true-liquid HS3 champions and helper-free SGT."""
         vm = self.p3["virtual_inverse_design"]
-        self.assertEqual(len(vm["present_ground_states_in_map"]), 7)
-        for p in ("CS1", "CS2", "HS1", "sV", "HS3", "NON", "SGT"):
+        self.assertEqual(len(vm["present_ground_states_in_map"]), 6)
+        for p in ("CS1", "CS2", "HS1", "sV", "HS3", "SGT"):
             self.assertIn(p, vm["present_ground_states_in_map"])
+        self.assertNotIn("NON", vm["present_ground_states_in_map"])
 
+        # HS3 helper-required + true 273 K liquid champions
         hs3_v = vm["min_gaps_by_framework"]["HS3"]
         self.assertGreater(hs3_v["min_gap_pure_kj"], 0.0)
         self.assertLess(hs3_v["min_gap_bin_kj"], -0.70)
-        self.assertAlmostEqual(self.p3["real_binary_best_gap"]["HS3"]["gap_kj"], -0.4237, places=3)
-        self.assertLess(self.p3["sensitivity_audit"]["HS3"]["gap_mu_plus_020_kj"], 0.0)
+        hs3_r2_t4 = self.rb2["competition"]["direct_t4"]["273.15"]["hs3_bin_top10"][0]
+        self.assertEqual(hs3_r2_t4["pair"], "Ar+2244TMP")
+        self.assertAlmostEqual(hs3_r2_t4["gap_kj"], -0.590, places=2)
 
-        self.assertAlmostEqual(self.p3["real_pure_best_gap"]["NON"]["gap_kj"], -0.4593, places=3)
-        self.assertEqual(self.p3["real_pure_best_gap"]["NON"]["guest"], "22DMB")
-        self.assertAlmostEqual(self.p3["real_binary_best_gap"]["NON"]["gap_kj"], -0.2305, places=3)
-        self.assertLess(self.p3["sensitivity_audit"]["NON"]["gap_mu_plus_020_kj"], 0.0)
-        self.assertAlmostEqual(self.p3["sensitivity_audit"]["NON"]["gap_250K_kj"], -0.5377, places=3)
-
+        # SGT helper-free true-liquid winners under direct TIP4P/Ice
+        r3 = self.rb2["round3_ultralow_tm_4guests"]["sgt_direct_t4_250K_best"]
+        self.assertAlmostEqual(r3["PF223TMB"]["gap_kj"], -0.2519, places=3)
+        self.assertAlmostEqual(r3["2233TMP"]["gap_kj"], -0.3067, places=3)
+        self.assertAlmostEqual(r3["2233TMP"]["gap_273K_kj"], 0.0483, places=3)
         self.assertAlmostEqual(vm["min_gaps_by_framework"]["SGT"]["min_gap_pure_kj"], -1.3103, places=3)
-        self.assertAlmostEqual(self.p3["sensitivity_audit"]["SGT"]["gap_250K_kj"], -0.0263, places=3)
 
     def test_04_c4_giant_cage_design_rule(self) -> None:
-        """C4: Quantitative giant-cage density design rule separating NON/SGT from DDR."""
+        """C4: Exception-free giant-cage density & sphericity rule with exact 4-cage NON."""
+        fws = {fw["name"]: fw for fw in self.p3_6d["frameworks"]}
+        self.assertEqual(fws["NON"]["n_cages"], 4)
+        self.assertEqual(fws["NON"]["orbits"][0]["z_wall"], 38)
+        self.assertAlmostEqual(fws["NON"]["orbits"][0]["alpha_per_water"], 4.0 / 88.0, places=5)
+        self.assertAlmostEqual(fws["SGT"]["orbits"][-1]["alpha_per_water"], 16.0 / 256.0, places=5)
+        self.assertAlmostEqual(fws["DDR"]["orbits"][-1]["alpha_per_water"], 6.0 / 120.0, places=5)
+
         vm = self.p3["virtual_inverse_design"]["min_gaps_by_framework"]
-        self.assertAlmostEqual(vm["NON"]["min_gap_pure_kj"], -1.3113, places=3)
-        self.assertAlmostEqual(vm["SGT"]["min_gap_pure_kj"], -1.3103, places=3)
+        self.assertAlmostEqual(vm["NON"]["min_gap_pure_kj"], 1.1362, places=3)
         self.assertAlmostEqual(vm["DDR"]["min_gap_bin_kj"], 0.7913, places=3)
-        self.assertAlmostEqual(self.p3["real_binary_best_gap"]["DDR"]["gap_kj"], 1.2529, places=3)
+        self.assertAlmostEqual(vm["SGT"]["min_gap_pure_kj"], -1.3103, places=3)
+
+    def test_05_c5_direct_tip4pice_and_gromacs_md(self) -> None:
+        """C5: Direct GROMACS TIP4P/Ice 4-ring softening & flexible-lattice NPT-MD stability."""
+        a1 = self.ra["part_a1_direct_tip4pice_empty"]
+        self.assertAlmostEqual(a1["CS1"]["dU0_t4_vs_cs2_kj"], 0.1114, places=3)
+        self.assertAlmostEqual(a1["HS3"]["dU0_t4_vs_cs2_kj"], 0.7561, places=3)
+        self.assertAlmostEqual(a1["NON"]["dU0_t4_vs_cs2_kj"], 0.9470, places=3)
+        self.assertAlmostEqual(a1["SGT"]["dU0_t4_vs_cs2_kj"], 1.8301, places=3)
+        self.assertLess(a1["NON"]["diff_t4_0k_minus_mw_kj"], -0.75)
+        self.assertLess(a1["SGT"]["diff_t4_0k_minus_mw_kj"], -0.45)
+
+        sgt_md = self.ra["part_a2a_sgt_2233tmp_npt_md"]
+        self.assertLess(sgt_md["empty_273K_2000bar"]["network_final"]["frac_4_coord"], 0.30)
+        self.assertGreater(sgt_md["filled_273K_2000bar"]["network_final"]["frac_4_coord"], 0.85)
+        self.assertLess(sgt_md["filled_273K_2000bar"]["network_final"]["o_rmsd_aa"], 0.75)
+        self.assertLess(sgt_md["filled_273K_2000bar"]["guest_max_disp_A"], 1.0)
+        self.assertAlmostEqual(self.ra["sgt_swelling_vs_empty_50bar"]["dV_pct"], 4.22, places=1)
+
+        non_md = self.ra["part_a2b_non16_22dmb_npt_md"]
+        self.assertLess(non_md["empty_273K_1500bar"]["network_final"]["frac_4_coord"], 0.35)
+        self.assertGreater(non_md["filled_273K_1500bar"]["network_final"]["frac_4_coord"], 0.95)
+        self.assertLess(non_md["filled_273K_1500bar"]["network_final"]["o_rmsd_aa"], 1.10)
 
 
 if __name__ == "__main__":

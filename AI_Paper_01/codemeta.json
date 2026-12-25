@@ -1,9 +1,9 @@
 {
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
-  "name": "AI_Paper_01: Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free NON and Ultra-Large-Cage SGT Hydrates",
-  "description": "Agent-Native Research Artifact (v1.1.0-dev restructured scope; v2.0 planned after Reinforcements A & B) unifying puckered-angle + softened biharmonic empty-framework strain theory (P0/P0b) with 6D vdwp.cage + PR-EOS/VLE inverse design of helper-free NON and ultra-large-cage SGT hydrates.",
-  "version": "1.1.0-dev",
+  "name": "AI_Paper_01: Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free SGT and Liquid-Stabilized HS3 Hydrates",
+  "description": "Agent-Native Research Artifact (v2.0.0) unifying puckered-angle + softened biharmonic empty-framework strain theory (P0/P0b), direct GROMACS TIP4P/Ice empty-lattice energies and flexible-lattice NPT-MD, and 6D vdwp.cage + PR-EOS/VLE inverse design across 48 real guests.",
+  "version": "2.0.0",
   "datePublished": "2026-12-25",
   "codeRepository": "https://github.com/shunsei-M/AI_Papers",
   "url": "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_01",
@@ -31,13 +31,14 @@
     "non-Frank-Kasper frameworks",
     "biharmonic graph elasticity",
     "van der Waals-Platteeuw theory",
+    "TIP4P/Ice molecular dynamics",
     "guest inverse design",
     "agent-native-paper",
     "agent-native research artifact"
   ],
   "referencePublication": {
     "@type": "ScholarlyArticle",
-    "name": "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free NON and Ultra-Large-Cage SGT Hydrates",
+    "name": "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free SGT and Liquid-Stabilized HS3 Hydrates",
     "url": "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_01"
   }
 }

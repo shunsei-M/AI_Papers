@@ -1,22 +1,22 @@
 # AGENTS.md — AI-Agent Entry Point for AI_Paper_01
 
-This folder (`AI_Paper_01/`) is structured as an **Agent-Native Research Artifact** following [`vitroid/agent-native-paper`](https://github.com/vitroid/agent-native-paper) (**v1.1.0-dev restructured scope**, pending v2.0 reinforcements A & B) for:
+This folder (`AI_Paper_01/`) is structured as an **Agent-Native Research Artifact** following [`vitroid/agent-native-paper`](https://github.com/vitroid/agent-native-paper) (**v2.0.0** — incorporating Open Peer Review Issue #1 two-paper restructuring and completed Reinforcements A & B) for:
 
-> **Shunsei-M**, *Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free `NON` and Ultra-Large-Cage `SGT` Hydrates* (2026).
+> **Shunsei-M**, *Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free `SGT` and Liquid-Stabilized `HS3` Hydrates* (2026).
 
-*(Note: Following Open Peer Review Issue #1 by `@vitroid`, the 3D icosahedral quasicrystal approximant generation & YK No-Go study originally bundled in v1.0 has been cleanly split into companion artifact [`../AI_Paper_02/`](../AI_Paper_02/).)*
+*(Note: Companion 3D icosahedral quasicrystal clathrate exploration is maintained independently in [`../AI_Paper_02/`](../AI_Paper_02/).)*
 
-## 1. Source-of-Truth Hierarchy
+## 1. Source-of-Truth Hierarchy (v2.0.0)
 
-1. **Executable code, archived datasets, & automated verification suite**: `scripts/*.py`, `data/*.json`, and `tests/test_claims.py`.
-2. **Machine-readable scientific specification**: `claims.yaml` (`A1`–`A5`, models with provenance tags, `C1`–`C4`, `NC1`–`NC4`, and `planned_v2_reinforcements`).
-3. **Theory & exploration record**: `Main/THEORY_CORE.md` and `EXPLORATION.md` / `Main/EXPLORATION.md`.
-4. **Human-readable manuscripts**: `paper/AI_Paper_01-en.tex` / `.pdf` and `paper/AI_Paper_01-ja.tex` / `.pdf` (synchronized v1.1.0 restructured pre-v2.0 draft).
+1. **Executable code, archived datasets, & automated verification suite**: `scripts/*.py`, `data/*.json`, and `tests/test_claims.py` (**6/6 PASS**).
+2. **Machine-readable scientific specification**: `claims.yaml` (`A1`–`A5`, models with provenance tags, `C1`–`C5`, `NC1`–`NC3`, and `completed_v2_reinforcements`).
+3. **Theory & exploration record**: `Main/THEORY_CORE.md` and `EXPLORATION.md`.
+4. **Human-readable manuscripts**: `paper/AI_Paper_01-en.tex` / `.pdf` and `paper/AI_Paper_01-ja.tex` / `.pdf` (synchronized v2.0.0).
 
 ## 2. Verification & Reproduction Commands
 
 ```bash
-# 1. Verify all scientific claims C1-C4, metadata, and EN/JA LaTeX sync (< 0.1 s)
+# 1. Verify all scientific claims C1-C5, metadata, and EN/JA LaTeX sync (< 0.1 s)
 python3 -m unittest discover -s AI_Paper_01/tests -v
 
 # 2. Validate Agent-Native completeness
@@ -27,16 +27,16 @@ python3 AI_Paper_01/references/_external/agent-native-paper/scripts/swh_artifact
 make -C AI_Paper_01 paper clean-aux
 ```
 
-## 3. Planned v2.0 Reinforcements (Required Before Tagging v2.0 Release)
+## 3. Summary of v2.0.0 Completed Reinforcements (Issue #1)
 
-Following Open Peer Review Issue #1, two targeted reinforcements are scheduled before locking `AI_Paper_01` v2.0:
-
-1. **Reinforcement A — Direct TIP4P/Ice Verification of `NON + pure liquid 22DMB` (Resolves `NC3`)**:
-   - Compute direct TIP4P/Ice 0 K empty-lattice energy for `NON` ($N_w = 88$) relative to `CS2`/`CS1`/`HS3` without relying solely on 0 K mW mapping, and run flexible-lattice GROMACS (`gmx`) NPT-MD of `NON + pure 22DMB` (150–200 MPa, 250–273 K) to confirm host stability and quantify guest-induced lattice swelling.
-2. **Reinforcement B — True Liquid Ultra-Large Guest Screening for `SGT` (Resolves `NC2`)**:
-   - Screen 273 K liquid bulky guests ($\sigma \approx 6.5\text{–}6.8\,\text{\AA}$, $T_m < 273\,\mathrm{K}$: e.g., `1,3-dimethyladamantane` [$T_m=247\,\mathrm{K}$], `1-ethyladamantane` [$T_m=217\,\mathrm{K}$], `perfluoromethylcyclohexane` [$T_m=236\,\mathrm{K}$], `tert-butylcyclohexane` [$T_m=232\,\mathrm{K}$], `cis-decalin` [$T_m=230\,\mathrm{K}$], branched perfluoroalkanes) in `vdwp.cage` + PR-EOS/VLE to establish whether a true liquid guest achieves $\Delta\Phi_{\mathrm{comp}} < 0$ for `SGT`.
+1. **Reinforcement A (`scripts/13_reinforcement_a_non_tip4pice_md.py`, `13b_reinforcement_a_md_sgt_and_non.py`, `data/reinforcement_a_tip4pice_md.json`)**:
+   - Direct GROMACS 2025.3 TIP4P/Ice 0 K empty-lattice energies across `CS2, CS1, HS3, NON, SGT` (3 zero-dipole seeds each, 100% 4-coordinated), revealing `-0.786 kJ/mol` (`NON`) and `-0.504 kJ/mol` (`SGT`) 4-ring softening relative to mW.
+   - Atomistic MD setup audited and fixed a 2× Voronoi pole double-counting artifact in `NON` (8 → exact IZA 4 giant 38-vertex $[5^8 6^{12}]$ cages/uc, $\alpha_{\mathrm{giant}}=0.04545 < 0.06$), rendering the giant-cage density design rule ($\alpha_{\mathrm{giant}}\ge 0.06$) strictly exception-free.
+   - Anisotropic Parrinello–Rahman NPT-MD confirms helper-free `SGT + 36×2233TMP` remains a stable tetragonal crystal at 273.15 K & 250 K, 2000 bar (`4-coord 87.7–89.1%`, `O-RMSD 0.63–0.72 Å`, `+4.22%` volume swelling vs intact 50 bar empty `SGT`) while empty `SGT` collapses (`4-coord 24.3%`); corrected `NON + 16×22DMB` is kinetically stabilized (`4-coord 97.4%`, `O-RMSD 0.96 Å`) despite thermodynamic metastability.
+2. **Reinforcement B (`scripts/12_reinforcement_b_sgt_liquids.py`, `12b_reinforcement_b_sgt_spherical.py`, `data/reinforcement_b_sgt_liquids.json`, `data/reinforcement_b_sgt_spherical.json`)**:
+   - Screened 22 verified true liquids ($T_m \le 265\,\mathrm{K}$) across hydrocarbons, perfluorocarbons, and compact quasi-spherical guests, establishing cavity-sphericity selectivity (`SGT` $R_{\mathrm{shell}}/R_{\mathrm{inscr}}=1.018$ vs `HS3` $1.079$, `DDR` $1.089$), helper-free true-liquid `SGT` stability (`PF223TMB` `-0.252 kJ/mol` at 250 K; `2233TMP` `+0.048` at 273 K / `-0.307` at 250 K), and new 273 K true-liquid `HS3` champions (`Ar+2244TMP` `-0.590`, `Ar+11DMCH` `-0.471`, `Ar+cisDec` `-0.422 kJ/mol`).
 
 ## 4. Open Extension Hooks
 
-- **Companion Paper (`../AI_Paper_02/`)**: Applies `AI_Paper_01`'s giant-cage density design rule ($R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$) to design giant-cage-decorated 3D icosahedral quasicrystal hydrates.
-- **Multi-Occupancy Helper Gases (`NC4`)**: Quantify multiple `Ar/N2/H2` occupancy in `HS3`, `NON`, `DDR`, and `SGT` above 50 MPa via `vdwp.cage.multi_occupancy`.
+- **Companion Paper (`../AI_Paper_02/`)**: Applies `AI_Paper_01`'s giant-cage density design rule to design giant-cage-decorated 3D icosahedral quasicrystal hydrates.
+- **Multi-Occupancy & Direct-Coexistence Free Energy (`NC2`, `NC3`)**: Einstein-crystal free-energy integration for `SGT`, direct-coexistence melting of `SGT + 2233TMP/PF223TMB`, and double occupancy inside `NON`'s elongated 38-vertex cavity.

@@ -1,28 +1,25 @@
-# AI_Paper_01: Frank–Kasper 単体を超えた包接水和物の統一骨格歪み理論とゲスト逆設計：ヘルパー不要 `NON` および超大型ケージ `SGT` 水和物の発見
+# AI_Paper_01: Frank–Kasper 単体を超えた包接水和物の統一骨格歪み理論・直接 TIP4P/Ice 検証およびヘルパー不要 `SGT`・液体安定化 `HS3` 水和物の逆設計
 
-*Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free `NON` and Ultra-Large-Cage `SGT` Hydrates*
+*Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free `SGT` and Liquid-Stabilized `HS3` Hydrates*
 
-- **ステータス**: **v1.1.0-dev（Issue #1 に基づく 2 報分離構成改訂完了・自動検証 5/5 PASS → 下記補強 A・B 実施後に `v2.0` 確定予定）** / `agent-native-paper` Native-First Mode
-- **姉妹プロジェクト**: 3 次元正 20 面体準結晶クラスレート探索（v1.0 の `C3/C4/C6`）は [`../AI_Paper_02/`](../AI_Paper_02/) へ独立・昇格済み。
-
----
-
-## 本論文の 3 つの柱（v1.1.0 改訂スコープ）
-
-1. **統一空骨格歪み理論（`C1`, `C2`）**: 解析的 mW 3 体角曲げ剛性（$K_{3b}^{\mathrm{mW}}=104.12\,\mathrm{kJ/mol}$, 幾何定数 $z_c \equiv r_0/6 = 0.44758\,\text{\AA}$）＋幾何軟化双調和弾性の 1 係数式 $P_0/P_{0\mathrm{b}}$ により、85 構造 20 群 LOGO-CV RMSE を 3 倍超改善（`0.190–0.205 kJ/mol`）し、未学習 `GenIce3` 非 FK 21 構造でゼロ再フィット検証（`Raw P0` $\rho=0.789$）および WWW 欠陥での `PerRing` 反証を完遂。
-2. **非 FK 安定ウィンドウの発見（`C3`）**: 全原子 6D `vdwp.cage`＋PR-EOS/下凸包 VLE 逆設計により、1 枚の仮想相図上で 7 相（`CS1, CS2, HS1, sV, HS3, NON, SGT`）の基底状態を描出。実在分子系では `HS3`（sH）のヘルパー必須性を再現し、**純液体 `22DMB` による非 FK `NON` のヘルパー不要安定化**（2000 bar `-0.459`, 1500 bar `-0.231`［$\pm 0.20$ 感度全域安定］, 250 K `-0.538 kJ/mol`）および超大型 20 面体ケージ `SGT` の安定ウィンドウ（仮想 `-1.310`, 250 K `-0.026 kJ/mol`）を発見。
-3. **FK 単体脱出の巨大ケージ密度設計則（`C4`）**: `NON`（$R=4.56\,\text{\AA}, \alpha=0.0909$）・`SGT`（$R=5.28\,\text{\AA}, \alpha=0.0625$）と準安定 `DDR`（$R=5.00\,\text{\AA}, \alpha=0.0500$）の対比から、4 員環歪み税を回収する定量条件 **$R_{\mathrm{inscr}} \ge 4.6\text{–}5.3\,\text{\AA}$ かつ $\alpha_{\mathrm{giant}} \ge 0.06\,\text{cages}/\mathrm{H_2O}$** を確立。
+- **ステータス**: **v2.0.0（Issue #1 構成改訂＋補強 A・B 全完了・自動検証 6/6 PASS・日英同期 PDF ビルド完了）** / `agent-native-paper` Native-First Mode
+- **姉妹プロジェクト**: 3 次元正 20 面体準結晶クラスレート探索は [`../AI_Paper_02/`](../AI_Paper_02/)（v0.5.0-dev, Dual-Route ロードマップ R1–R4）へ独立・昇格済み。
 
 ---
 
-## 今後の予定：v2.0 確定に向けた 2 大補強項目（Issue #1 対応）
+## 本論文の 4 つの柱（v2.0.0）
 
-> **方針**: v2.0 の正式 PDF／タグリリースは、以下の補強 A・B を実施・検証したうえで作成します。
-
-| ID | 解消する非主張 | 補強内容 |
-|---|---|---|
-| **補強 A** | `NC3`（空骨格写像・剛体格子） | **`NON + 純液体 22DMB` の直接 TIP4P/Ice 検証**：`NON` ($N_w=88$) の直接 TIP4P/Ice 空骨格エネルギー評価およびローカル GROMACS (`gmx`) による柔軟格子 NPT-MD 安定性（ゲスト包接時の格子膨張含む）を検証。 |
-| **補強 B** | `NC2`（固体 `adamantane`） | **`SGT` 向け 273 K 実在「液状」超大型ゲスト追加探索**：$\sigma\approx 6.5\text{–}6.8\,\text{\AA}$ かつ $T_m < 273\,\mathrm{K}$ の液状嵩高分子（`1,3-dimethyladamantane` [$247\,\mathrm{K}$], `1-ethyladamantane` [$217\,\mathrm{K}$], `perfluoromethylcyclohexane` [$236\,\mathrm{K}$], `tert-butylcyclohexane` [$232\,\mathrm{K}$], `cis-decalin` [$230\,\mathrm{K}$] 等）を `vdwp.cage` + PR-EOS/VLE で追加検証し、実在液体での `SGT` $\Delta\Phi_{\mathrm{comp}}<0$ 達成を検証。 |
+1. **統一空骨格歪み理論（`C1`, `C2`）**: 解析的 mW 3 体角曲げ剛性（$K_{3b}^{\mathrm{mW}}=104.12\,\mathrm{kJ/mol}$, 幾何定数 $z_c \equiv r_0/6 = 0.44758\,\text{\AA}$）＋幾何軟化双調和弾性の 1 係数式 $P_0/P_{0\mathrm{b}}$ により、85 構造 20 群 LOGO-CV RMSE を 3 倍超改善（`0.190–0.205 kJ/mol`）し、未学習 `GenIce3` 非 FK 21 構造のゼロ再フィット外部検証（`Raw P0` $\rho=0.789$）および WWW 4/7 員環欠陥での `PerRing` 反証を完遂。
+2. **直接 TIP4P/Ice 4 員環軟化と柔軟格子 GROMACS NPT-MD 実証（`C5` — 補強 A 完了）**:
+   - GROMACS 2025.3 による直接 TIP4P/Ice 0 K 空骨格緩和（各 3 無分極シード, 4 配位 100.0%）は `CS1-CS2` 文献値（`+0.1114` vs `+0.112 kJ/mol`）および `HS3`（`+0.756` vs mW `+0.743`）を厳密再現しつつ、4 員環含有非 FK 骨格では全原子 TIP4P/Ice が mW より大幅に軟化すること（`NON`: `+0.947` vs `+1.733` [`-0.786`], `SGT`: `+1.830` vs `+2.334` [`-0.504 kJ/mol`]）を発見。
+   - **原子論 MD 監査によるトポロジー修正**: 細長い 38 頂点 $[5^8 6^{12}]$ ケージを持つ `NON` の 2 極二重計上（$8 \to$ IZA 正確値 4 ケージ／単位胞, $\alpha_{\mathrm{giant}}=0.04545$）を MD 初期配置時に検出・修正し、他 11 骨格の完全正確性を確認。
+   - 異方性 Parrinello–Rahman NPT-MD により、**空 `SGT` が 273.15 K・2000 bar で完全崩壊（4 配位 `24.3%`, O-RMSD `4.28 Å`）**するのに対し、**ヘルパー不要 `SGT + 36×2233TMP` は正方晶完全保持（$a=b=9.275\,\text{\AA}$, 4 配位 `87.7%` [250 K: `89.1%`], O-RMSD `0.633 Å`, 全 36 ゲスト捕捉 `max_disp=0.68 Å`, 空 50 bar 比膨潤 $\Delta V/V=+4.22\%$）**を実証。また `NON + 16×22DMB`（273.15 K・1500 bar）は速度論的に結晶保持（4 配位 `97.4%`, O-RMSD `0.956 Å`）される一方、熱力学的には準安定であることを明確に分離。
+3. **非 FK 安定ウィンドウと 22 種完全液体ゲスト逆設計（`C3` — 補強 B 完了）**:
+   - 正確なケージ化学量論と直接 TIP4P/Ice 基準のもと、1 枚の仮想相図上で **6 結晶相（`CS1, CS2, HS1, sV, HS3, SGT`）** が基底状態として出現。
+   - **ヘルパー必須 `HS3` (sH)**: 273 K 完全液体 **`Ar + 2244TMP` (`-0.590 kJ/mol` @ 273 K, `-0.720` @ 250 K)**・**`Ar + 11DMCH` (`-0.471`)**・**`Ar + cis-decalin` (`-0.422`)** が固体アダマンタン系を上回る新記録を達成。
+   - **唯一のヘルパー不要非 FK 基底状態 `SGT`（$4^3 5^6 6^{11}$ 型真球 20 面体, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$）**: 仮想 `-1.814 kJ/mol`（直接 TIP4P/Ice）、完全液体 **`PF223TMB` ($T_m \approx 180\,\mathrm{K}$) 単独で 250 K・2000 bar `-0.252 kJ/mol`**、コンパクト液体 **`2233TMP` ($T_m=263.4\,\mathrm{K}$) 単独で 273 K `+0.048`（相境界直上）／250 K `-0.307 kJ/mol`**、純アダマンタンで 273 K `-0.388`／250 K `-0.712 kJ/mol` を達成。
+4. **例外なき巨大ケージ密度＆真球形状選択設計則（`C4`）**:
+   - `NON`（$\alpha_{\mathrm{giant}}=0.0455 < 0.06$）と `DDR`（$0.0500 < 0.06$）がいずれも準安定である一方、`SGT`（$0.0625 \ge 0.06, R_{\mathrm{inscr}}=5.28\,\text{\AA}$）のみがヘルパー不要脱出を果たすことから、**$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}$ かつ $\alpha_{\mathrm{giant}}\ge 0.06\,\text{cages}/\mathrm{H_2O}$** の例外なき密度設計則と、真球度 $R_{\mathrm{shell}}/R_{\mathrm{inscr}}$（`SGT`: $1.018$ vs `HS3`: $1.079$, `DDR`: $1.089$）による形状選択則を確立。
 
 ---
 
@@ -30,13 +27,12 @@
 
 | パス | 役割 |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) / [`claims.yaml`](claims.yaml) | **Agent-Native 中核仕様**：仮定 `A1`–`A5`、モデル、定量主張 `C1`–`C4`、明示的非主張 `NC1`–`NC4`、v2.0 補強計画 |
-| [`tests/test_claims.py`](tests/test_claims.py) | **自動検証スイート（5/5 PASS）**：`C1`–`C4`・メタデータ・日英 LaTeX 同期・構文衛生を検証 |
-| [`paper/AI_Paper_01-en.pdf`](paper/AI_Paper_01-en.pdf) / [`paper/AI_Paper_01-ja.pdf`](paper/AI_Paper_01-ja.pdf) | **v1.1.0 構成改訂済み日英同期 PDF**（v2.0 補強前の現行改訂版） |
+| [`AGENTS.md`](AGENTS.md) / [`claims.yaml`](claims.yaml) | **Agent-Native 中核仕様（v2.0.0）**：仮定 `A1`–`A5`、モデル、定量主張 `C1`–`C5`、非主張 `NC1`–`NC3` |
+| [`tests/test_claims.py`](tests/test_claims.py) | **自動検証スイート（6/6 PASS）**：`C1`–`C5`・メタデータ・日英 LaTeX 同期・構文衛生を検証 |
+| [`paper/AI_Paper_01-en.pdf`](paper/AI_Paper_01-en.pdf) / [`paper/AI_Paper_01-ja.pdf`](paper/AI_Paper_01-ja.pdf) | **v2.0.0 正式日英同期 PDF** |
 | [`paper/AI_Paper_01-en.tex`](paper/AI_Paper_01-en.tex) / [`paper/AI_Paper_01-ja.tex`](paper/AI_Paper_01-ja.tex) | **日英同期 LaTeX ソース**（[`paper/references.bib`](paper/references.bib), [`Makefile`](Makefile)） |
-| [`Main/THEORY_CORE.md`](Main/THEORY_CORE.md) / [`EXPLORATION.md`](EXPLORATION.md) | 核数式集および Phase 0〜4・Issue #1 改訂の一次探索ログ |
-| [`scripts/`](scripts/) & [`data/`](data/) | Phase 1〜3 全解析スクリプトおよびアーカイブ JSON データ |
-| [`figures/`](figures/) | 論文図（`fig1_phase1_unified_strain.png`, `fig2_phase1b_external_and_www.png`, `fig3_nonfk_design_rule.png`, `fig4_nonfk_real_margins.png`） |
+| [`scripts/`](scripts/) & [`data/`](data/) | Phase 1–3 および v2.0 補強 A・B（`12`, `12b`, `13`, `13b`, `14`）全スクリプト・アーカイブ JSON |
+| [`figures/`](figures/) | 論文図 4 枚（`fig1`–`fig4`、v2.0 更新済み） |
 
 ## クイック検証
 

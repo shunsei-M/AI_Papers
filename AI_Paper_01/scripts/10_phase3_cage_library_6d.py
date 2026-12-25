@@ -557,7 +557,51 @@ def find_voronoi_cages(H3_mw: np.ndarray, X_mw: np.ndarray, r_min_A: float = 3.1
             "r_shell": round(float(np.mean(ds[:z_est])), 3),
             "z_wall": z_est,
         })
-    return out
+
+    # Post-Chebyshev deduplication: merge any split-pole vertices inside an elongated
+    # super-cage (e.g. NON's 38-vertex [5^8.6^12] cavity whose two poles sit 2.11 A apart)
+    # into their exact symmetry midpoint and re-evaluate the wall shell.
+    merged: list[dict] = []
+    used = [False] * len(out)
+    for i in range(len(out)):
+        if used[i]:
+            continue
+        grp = [i]
+        used[i] = True
+        fi = np.array(out[i]["frac"], dtype=float)
+        for j in range(i + 1, len(out)):
+            if used[j]:
+                continue
+            fj = np.array(out[j]["frac"], dtype=float)
+            dS = fj - fi
+            dS -= np.round(dS)
+            if float(np.linalg.norm(dS @ cell)) < 3.0:
+                grp.append(j)
+                used[j] = True
+        if len(grp) == 1:
+            merged.append(out[i])
+        else:
+            # Periodic centroid of merged poles
+            f0 = np.array(out[grp[0]]["frac"], dtype=float)
+            shifts = [np.zeros(3)]
+            for idx in grp[1:]:
+                ds = np.array(out[idx]["frac"], dtype=float) - f0
+                ds -= np.round(ds)
+                shifts.append(ds)
+            mid_f = (f0 + np.mean(shifts, axis=0)) % 1.0
+            dS = S - mid_f[None, :]
+            dS -= np.round(dS)
+            loc = dS @ cell
+            ds_all = np.sort(np.linalg.norm(loc, axis=1))
+            gaps = np.diff(ds_all[20:45])
+            z_est = int(21 + np.argmax(gaps))
+            merged.append({
+                "frac": mid_f.tolist(),
+                "r_inscr": round(float(ds_all[0]), 3),
+                "r_shell": round(float(np.mean(ds_all[:z_est])), 3),
+                "z_wall": z_est,
+            })
+    return merged
 
 
 def cluster_cages_into_orbits(cages: list[dict], max_orbits: int = 8, tol_r: float = 0.08) -> list[dict]:

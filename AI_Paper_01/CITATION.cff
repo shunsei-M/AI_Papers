@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-title: "AI_Paper_01: Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free NON and Ultra-Large-Cage SGT Hydrates"
+title: "AI_Paper_01: Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free SGT and Liquid-Stabilized HS3 Hydrates"
 message: "If you use this code, data, or theoretical analysis, please cite this repository and manuscript."
 type: software
-version: "1.1.0-dev"
+version: "2.0.0"
 date-released: "2026-12-25"
 license:
   - MIT
@@ -15,22 +15,23 @@ authors:
 repository-code: "https://github.com/shunsei-M/AI_Papers"
 url: "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_01"
 abstract: >-
-  Agent-Native Research Artifact (v1.1.0-dev restructured scope following Issue #1;
-  v2.0 release scheduled after direct TIP4P/Ice MD for NON+22DMB and liquid
-  ultra-large guest screening for SGT). Unifies a zero-hyperparameter, 1-parameter
-  puckered-angle plus softened biharmonic empty-framework strain theory (P0/P0b)
-  with atomistic 6D vdwp.cage + PR-EOS/VLE inverse design, discovering helper-free
-  stabilization of non-FK NON by pure liquid 2,2-dimethylbutane, ultra-large-cage
-  SGT stability windows, and the giant-cage density design rule for escaping the
-  Frank-Kasper simplex.
+  Agent-Native Research Artifact (v2.0.0) unifying a zero-hyperparameter, 1-parameter
+  puckered-angle plus softened biharmonic empty-framework strain theory (P0/P0b) with
+  direct GROMACS 2025.3 TIP4P/Ice empty-lattice energies, flexible-lattice anisotropic
+  NPT-MD, and atomistic 6D vdwp.cage + PR-EOS/VLE inverse design across 48 real guests
+  (including 22 verified true liquids). Establishes an exception-free giant-cage density
+  and cavity-sphericity design rule (R_inscr >= 4.7 A, alpha_giant >= 0.06 cages/H2O),
+  identifies helper-free SGT and liquid-stabilized HS3 hydrates, and separates kinetic
+  MD stabilization of NON from thermodynamic ground-state stability.
 keywords:
   - clathrate hydrates
   - non-Frank-Kasper clathrasils
   - biharmonic graph elasticity
   - van der Waals-Platteeuw theory
+  - TIP4P/Ice molecular dynamics
   - guest inverse design
-  - NON clathrasil
   - SGT clathrasil
+  - HS3 structure H hydrate
   - agent-native-paper
   - agent-native research artifact
 preferred-citation:
@@ -39,7 +40,7 @@ preferred-citation:
     - family-names: "Shunsei-M"
       given-names: "Shunsei"
       affiliation: "Theoretical Chemistry Laboratory, Okayama University"
-  title: "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory and Inverse Design of Helper-Free NON and Ultra-Large-Cage SGT Hydrates"
+  title: "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free SGT and Liquid-Stabilized HS3 Hydrates"
   year: 2026
-  journal: "Manuscript (Agent-Native Research Artifact v1.1.0-dev, pre-v2.0)"
+  journal: "Manuscript (Agent-Native Research Artifact v2.0.0)"
   url: "https://github.com/shunsei-M/AI_Papers/tree/main/AI_Paper_01"
