@@ -29,19 +29,19 @@
 \newcommand{\kappac}{\boldsymbol{\kappa}_c}
 \newcommand{\dPhi}{\Delta\Phi_{\mathrm{comp}}}
 
-\title{\textbf{Frank--Kasper 単体を超えた包接水和物の\\統一骨格歪み理論・直接 TIP4P/Ice 検証および\\ヘルパー不要 \texttt{SGT}・液体安定化 \texttt{HS3} 水和物の逆設計}}
+\title{\textbf{Frank--Kasper 単体を超えた包接水和物の\\半経験的骨格歪みスクリーニング・直接 TIP4P/Ice 検証および\\ヘルパー不要 \texttt{SGT}・液体安定化 \texttt{HS3} 水和物の逆設計}}
 
 \author{Shunsei-M\thanks{Email: \texttt{ies02nuhs01@gmail.com}}\\
 \small 岡山大学 理論化学研究室（〒700-8530 岡山市北区津島中 3-1-1）}
 
-\date{2026年12月25日 \quad （Version 2.0.0 — Agent-Native Research Artifact）}
+\date{2026年12月26日 \quad （Version 2.0.1 — Agent-Native Research Artifact）}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Frank--Kasper（FK）族に属する包接水和物は、Yarmolyuk--Kripyakevich（YK）線形制約により立方晶構造 I（CS-I）・構造 II（CS-II）・六方晶構造 I（HS-I）が張る 2 次元ケージ組成単体上に拘束される。六方晶構造 H（\texttt{HS3}/sH）を超える安定な非 FK 包接水和物を発見するためには、平面 5・6 員環を超えた空骨格歪み理論、全原子水モデルによる直接エネルギー検証、精密な多成分ゲスト熱力学、および柔軟格子分子動力学（MD）の統合が不可欠である。本研究ではこれらを一貫して確立し、FK 単体脱出のための例外なき構造・ゲスト形状設計則を導出した。第 1 に、Stillinger--Weber mW の解析的 3 体角曲げ剛性（$K_{3b}^{\mathrm{mW}} = 104.12\,\mathrm{kJ\,mol^{-1}}$、自由パラメータ零のいす型 6 員環幾何定数 $z_c \equiv r_0/6 = 0.44758\,\text{\AA}$）と幾何軟化双調和弾性（$k_{\mathrm{bih}} = 69.98$ および $90.08\,\mathrm{kJ\,mol^{-1}}$）を結合した 1 係数統一空骨格エネルギー式（$P_0/P_{0\mathrm{b}}$）を導出した。85 構造 20 群 LOGO-CV で RMSE を平面理論から 3 倍超改善（$0.205$ および $0.190\,\mathrm{kJ\,mol^{-1}}$, $R^2 = 0.916\text{--}0.928$）しつつ FK 14 群精度も向上（$122.5\text{--}133.8\,\mathrm{J\,mol^{-1}}$）させ、未学習 7 準結晶（mW MAE $20.4\,\mathrm{J\,mol^{-1}}$；TIP4P/Ice 14 群 LOGO-CV $135.4\,\mathrm{J\,mol^{-1}}$・QC MAE $25.0\,\mathrm{J\,mol^{-1}}$）および未学習 \texttt{GenIce3} 非 FK 21 構造（平面 RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$・$\rho = -0.108$ に対し未緩和 \texttt{Raw P0} $\rho = 0.789$）をゼロ再フィット検証し、WWW 4/7 員環欠陥での \texttt{PerRing} 仮説を反証した。第 2 に、GROMACS~2025.3 による直接 TIP4P/Ice 0~K 空骨格緩和（各 3 無分極シード）は文献 \texttt{CS1}--\texttt{CS2}（$+0.111$ 対 $+0.112\,\mathrm{kJ\,mol^{-1}}$）および mW \texttt{HS3}（$+0.756$ 対 $+0.743\,\mathrm{kJ\,mol^{-1}}$）を厳密再現しつつ、4 員環含有非 FK 骨格において全原子 TIP4P/Ice が mW より大幅に軟化すること（\texttt{NON}: $+0.947$ 対 $+1.733$、\texttt{SGT}: $+1.830$ 対 $+2.334\,\mathrm{kJ\,mol^{-1}}$）を発見した。さらに MD 初期構築時の全原子監査により \texttt{NON} の正確な IZA ケージ化学量論（88 水あたり 38 頂点 $[5^8 6^{12}]$ 巨大ケージ 4 個、$\alpha_{\mathrm{giant}} = 0.0455$）を厳密確定した。第 3 に、実在 48 分子（融点 $T_m \le 265\,\mathrm{K}$ の完全液体 22 種を含む）の 6D \texttt{vdwp.cage}＋PR-EOS/下凸包 VLE 逆設計により、連続仮想相図上に 6 結晶相（\texttt{CS1, CS2, HS1, sV, HS3, SGT}）を描出し、ヘルパー必須 \texttt{HS3} の 273~K 完全液体新記録（\texttt{Ar+2244TMP}: $-0.590$, \texttt{Ar+11DMCH}: $-0.471$, \texttt{Ar+cisDec}: $-0.422\,\mathrm{kJ\,mol^{-1}}$）および、超大型真球ケージ \texttt{SGT}（$4^3 5^6 6^{11}$ 型 20 面体, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$, 真球度 $R_{\mathrm{shell}}/R_{\mathrm{inscr}}=1.018$, $\alpha_{\mathrm{giant}}=0.0625$）が \textbf{唯一のヘルパー不要・非 FK 熱力学的基底状態} であること（直接 TIP4P/Ice 仮想 $-1.814$、完全液体 \texttt{PF223TMB} [$T_m\approx 180\,\mathrm{K}$] 250~K $-0.252$、コンパクト液体 \texttt{2233TMP} [$T_m=263.4\,\mathrm{K}$] 273~K $+0.048$／250~K $-0.307$、純アダマンタン 273~K $-0.388$／250~K $-0.712\,\mathrm{kJ\,mol^{-1}}$）を実証した。異方性 Parrinello--Rahman NPT-MD により、273.15~K・2000~bar で空 \texttt{SGT} が完全崩壊（4 配位 24.3\%, O-RMSD $4.28\,\text{\AA}$）する一方、ヘルパー不要 \texttt{SGT + 36$\times$2233TMP} は正方晶を完全保持（4 配位 87.7\%, O-RMSD $0.633\,\text{\AA}$, 空 50~bar 比膨潤 $+4.22\%$, ゲスト脱離ゼロ）すること、および \texttt{NON + 16$\times$22DMB} は MD で速度論的に保持（4 配位 97.4\%, O-RMSD $0.956\,\text{\AA}$）される一方、$\alpha_{\mathrm{giant}}=0.0455 < 0.06$ のため熱力学的には準安定であることを実証し、例外なき巨大ケージ密度（$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）および真球形状選択設計則を確立した。
+Frank--Kasper（FK）族に属する包接水和物は、Yarmolyuk--Kripyakevich（YK）線形制約により立方晶構造 I（CS-I）・構造 II（CS-II）・六方晶構造 I（HS-I）が張る 2 次元ケージ組成単体上に拘束される。六方晶構造 H（\texttt{HS3}/sH）を超える安定な非 FK 包接水和物を探索するためには、平面 5・6 員環を超えた高速一次スクリーニング、全原子水モデルによる直接エネルギー検証、精密な多成分ゲスト熱力学、および柔軟格子分子動力学（MD）の統合が不可欠である。本研究ではこれらを一貫して構築し、FK 単体脱出のための経験的構造・ゲスト形状指針を整理した。第 1 に、Stillinger--Weber mW の解析的 3 体角曲げ剛性（$K_{3b}^{\mathrm{mW}} = 104.12\,\mathrm{kJ\,mol^{-1}}$、いす型 6 員環幾何定数 $z_c \equiv r_0/6 = 0.44758\,\text{\AA}$）と全体スカラー軟化双調和弾性（$k_{\mathrm{bih}} = 69.98$ および $90.08\,\mathrm{kJ\,mol^{-1}}$）を組み合わせた 1 係数半経験的拡張モデル（$P_0/P_{0\mathrm{b}}$）を導入した。85 構造 20 群 LOGO-CV で RMSE を平面理論から 3 倍超改善（$0.205$ および $0.190\,\mathrm{kJ\,mol^{-1}}$, $R^2 = 0.916\text{--}0.928$）しつつ FK 14 群精度（$122.5\text{--}133.8\,\mathrm{J\,mol^{-1}}$）と未学習 7 準結晶精度（mW MAE $20.4\,\mathrm{J\,mol^{-1}}$；TIP4P/Ice 14 群 LOGO-CV $135.4\,\mathrm{J\,mol^{-1}}$・QC MAE $25.0\,\mathrm{J\,mol^{-1}}$）を維持し、未学習 \texttt{GenIce3} 非 FK 21 構造の未緩和一次スクリーニング（平面 RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$・$\rho = -0.108$ に対し \texttt{Raw P0} $\rho = 0.789$）と WWW 4/7 員環欠陥での \texttt{PerRing} 仮説反証を完遂した。ただし $P_0/P_{0\mathrm{b}}$ は 3D パッカリング座標入力を要し \texttt{NON}（$-0.810$）・\texttt{DDR}（$-0.789\,\mathrm{kJ\,mol^{-1}}$）に相競合マージン超の残差を残すため、傾向把握・一次スクリーニングとして位置づけ、相競合計算には直接 mW・直接 TIP4P/Ice 値を用いる。第 2 に、GROMACS~2025.3 による直接 TIP4P/Ice 0~K 空骨格緩和（各 3 無分極シード）は文献 \texttt{CS1}--\texttt{CS2}（$+0.111$ 対 $+0.112\,\mathrm{kJ\,mol^{-1}}$）および mW \texttt{HS3}（$+0.756$ 対 $+0.743\,\mathrm{kJ\,mol^{-1}}$）を厳密再現しつつ、4 員環含有非 FK 骨格において全原子 TIP4P/Ice が mW より大幅に軟化すること（\texttt{NON}: $+0.947$ 対 $+1.733$、\texttt{SGT}: $+1.830$ 対 $+2.334\,\mathrm{kJ\,mol^{-1}}$）を発見した。さらに MD 初期構築時の全原子監査により \texttt{NON} の正確な IZA ケージ化学量論（88 水あたり 38 頂点 $[5^8 6^{12}]$ 巨大ケージ 4 個、$\alpha_{\mathrm{giant}} = 0.0455$）を確定した。第 3 に、実在 48 分子（融点 $T_m \le 265\,\mathrm{K}$ の完全液体 22 種を含む）の 6D \texttt{vdwp.cage}＋PR-EOS/下凸包 VLE 逆設計により、連続仮想相図上に 6 結晶相（\texttt{CS1, CS2, HS1, sV, HS3, SGT}）を描出し、ヘルパー必須 \texttt{HS3} の 273~K 完全液体新記録（\texttt{Ar+2244TMP}: $-0.590$, \texttt{Ar+11DMCH}: $-0.471$, \texttt{Ar+cisDec}: $-0.422\,\mathrm{kJ\,mol^{-1}}$）および、超大型真球ケージ \texttt{SGT}（$4^3 5^6 6^{11}$ 型 20 面体, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$, 真球度 $R_{\mathrm{shell}}/R_{\mathrm{inscr}}=1.018$, $\alpha_{\mathrm{giant}}=0.0625$）が本検討プールにおける \textbf{唯一のヘルパー不要・非 FK 熱力学的基底状態} であること（直接 TIP4P/Ice 仮想 $-1.814$、完全液体 \texttt{PF223TMB} [$T_m\approx 180\,\mathrm{K}$] 250~K $-0.252$、コンパクト液体 \texttt{2233TMP} [$T_m=263.4\,\mathrm{K}$] 273~K $+0.048$／250~K $-0.307$、純アダマンタン 273~K $-0.388$／250~K $-0.712\,\mathrm{kJ\,mol^{-1}}$）を実証した。異方性 Parrinello--Rahman NPT-MD により、273.15~K・2000~bar で空 \texttt{SGT} が完全崩壊（4 配位 24.3\%, O-RMSD $4.28\,\text{\AA}$）する一方、ヘルパー不要 \texttt{SGT + 36$\times$2233TMP} は正方晶を完全保持（4 配位 87.7\%, O-RMSD $0.633\,\text{\AA}$, 空 50~bar 比膨潤 $+4.22\%$, ゲスト脱離ゼロ）すること、および \texttt{NON + 16$\times$22DMB} は MD で速度論的に保持（4 配位 97.4\%, O-RMSD $0.956\,\text{\AA}$）される一方、$\alpha_{\mathrm{giant}}=0.0455$ で熱力学的には準安定であることを実証し、$\Delta U^0 \sim 1\text{--}2\,\mathrm{kJ\,mol^{-1}}$ 級・ヘルパー非依存非 FK クラスラシルに対する経験的設計指針（$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$ および真球度整合）を整理した。
 \end{abstract}
 
 \section{緒言}
@@ -55,9 +55,9 @@ Frank--Kasper（FK）族に属する包接水和物は、Yarmolyuk--Kripyakevich
 
 本研究では以下の 3 つの問いに定量的な解答を与える：
 \begin{enumerate}
-  \item \textbf{RQ1（非 FK 統一歪み則）}：FK 精度を保ちつつ非 FK・氷・欠陥まで統一予測できる第一原理的低パラメータ法則は存在するか。
+  \item \textbf{RQ1（半経験的非 FK スクリーニング）}：FK 精度を保ちつつ非 FK 領域の傾向把握と未緩和一次スクリーニングを担える低パラメータ拡張モデルは構築できるか。
   \item \textbf{RQ2（直接 TIP4P/Ice 検証と液体非 FK 勝者）}：全原子 TIP4P/Ice エネルギーおよび柔軟格子 NPT-MD は非 FK 安定性をどう変え、どの実在低融点液体が \texttt{HS3} およびヘルパー不要 \texttt{SGT} を安定化するか。
-  \item \textbf{RQ3（例外なき脱出設計則）}：FK 単体脱出を支配する巨大ケージ密度・真球度閾値は何か、また MD による速度論的安定性と大域熱力学的安定性はどう分離されるか。
+  \item \textbf{RQ3（経験的脱出指針と速度論的分離）}：ヘルパー非依存非 FK クラスラシルに対する経験的な巨大ケージ密度・真球度指針は何か、また MD による速度論的安定性と大域熱力学的安定性はどう分離されるか。
 \end{enumerate}
 
 \section{理論および計算手法}
@@ -114,12 +114,12 @@ $q \le 5$ では平面角（$90^\circ, 108^\circ$）が正四面体角 $\thetate
 \section{結果}
 \label{sec:results}
 
-\subsection{統一空骨格歪み理論（$P_0/P_{0\mathrm{b}}$）と外部検証}
+\subsection{半経験的空骨格歪みスクリーニング（$P_0/P_{0\mathrm{b}}$）と外部検証}
 \label{sec:results_p1}
 
-図~\ref{fig:p1a} に示す通り、統一式~\eqref{eq:unified_p0} は全 85 構造 20 群 LOGO-CV で RMSE $0.205$（$P_0$）・$0.190\,\mathrm{kJ\,mol^{-1}}$（$P_{0\mathrm{b}}$）（$R^2 = 0.916\text{--}0.928$）を達成し、平面 \texttt{M2026F}（$0.652\,\mathrm{kJ\,mol^{-1}}$）を 3 倍超改善した（非 FK 6 群では $1.699 \to 0.422\,\mathrm{kJ\,mol^{-1}}$）。FK 14 群 LOGO-CV も $133.8$・$122.5\,\mathrm{J\,mol^{-1}}$ へ向上（\texttt{M2026F} $138.3$）、未学習 7 準結晶 MAE $20.4\text{--}35.8\,\mathrm{J\,mol^{-1}}$、TIP4P/Ice（75 FK＋7 QC）でも 14 群 LOGO-CV $135.4\,\mathrm{J\,mol^{-1}}$・QC MAE $25.0\,\mathrm{J\,mol^{-1}}$ を確認した。
+図~\ref{fig:p1a} に示す通り、式~\eqref{eq:unified_p0} は全 85 構造 20 群 LOGO-CV で RMSE $0.205$（$P_0$）・$0.190\,\mathrm{kJ\,mol^{-1}}$（$P_{0\mathrm{b}}$）（$R^2 = 0.916\text{--}0.928$）を達成し、平面 \texttt{M2026F}（$0.652\,\mathrm{kJ\,mol^{-1}}$）を 3 倍超改善した（非 FK 6 群では $1.699 \to 0.422\,\mathrm{kJ\,mol^{-1}}$）。FK 14 群 LOGO-CV も $133.8$・$122.5\,\mathrm{J\,mol^{-1}}$ を維持（\texttt{M2026F} $138.3$）、未学習 7 準結晶 MAE $20.4\text{--}35.8\,\mathrm{J\,mol^{-1}}$、TIP4P/Ice（75 FK＋7 QC）でも 14 群 LOGO-CV $135.4\,\mathrm{J\,mol^{-1}}$・QC MAE $25.0\,\mathrm{J\,mol^{-1}}$ を確認した。
 
-未学習 \texttt{GenIce3} 非 FK 21 構造のゼロ再フィット外部検証（図~\ref{fig:p1b}）では、平面 \texttt{M2026F} が RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$（$\rho = -0.108$）へ崩壊する一方、$P_0/P_{0\mathrm{b}}$ は開放系非 FK 骨格を $-0.008$〜$-0.533\,\mathrm{kJ\,mol^{-1}}$ で予測し、未緩和 \texttt{Raw P0} で $\rho = 0.789$（Top-5 4/5 一致）を達成した。また直接 WWW 4/7 員環欠陥検証において、7 員環曲率のみを緩和する \texttt{PerRing} モデルは 4/7 双極子相殺を壊して非遮蔽正モノポールを生むため誤差が $2.89\text{--}5.62$ 倍へ悪化する（スカラー軟化 $P_0$ は $1.13\text{--}2.15$ 倍）ことを反証した。
+未学習 \texttt{GenIce3} 非 FK 21 構造のゼロ再フィット外部検証（図~\ref{fig:p1b}）では、平面 \texttt{M2026F} が RMSE $5.685\,\mathrm{kJ\,mol^{-1}}$（$\rho = -0.108$）へ崩壊する一方、$P_0/P_{0\mathrm{b}}$ は開放系非 FK 骨格を $-0.008$〜$-0.533\,\mathrm{kJ\,mol^{-1}}$ で予測し、未緩和一次スクリーニング \texttt{Raw P0} で $\rho = 0.789$（Top-5 4/5 一致）を達成した。一方で、3D 座標不要の純トポロジー理論である \texttt{M2026F} と比べ、$P_0/P_{0\mathrm{b}}$ はパッカリング座標 $(z_q, \zrms)$ を要し双調和項の補正も全体スカラー係数に留まる \textbf{簡易・半経験的スクリーニングモデル} である。実際、主要非 FK 結晶の \texttt{NON}（$-0.810\,\mathrm{kJ\,mol^{-1}}$）・\texttt{DDR}（$-0.789\,\mathrm{kJ\,mol^{-1}}$）では Phase~3 相競合マージンを上回る残差（外部 21 構造全体 RMSE $3.12\,\mathrm{kJ\,mol^{-1}}$, $R^2=0.03$）が生じるため、以下の相競合計算ではすべて直接 mW および直接 GROMACS TIP4P/Ice エネルギーを使用する。また直接 WWW 4/7 員環欠陥検証において、7 員環曲率のみを緩和する \texttt{PerRing} モデルは 4/7 双極子相殺を壊して非遮蔽正モノポールを生むため誤差が $2.89\text{--}5.62$ 倍へ悪化する（スカラー軟化 $P_0$ は $1.13\text{--}2.15$ 倍）ことを反証した。
 
 \begin{figure}[t]
   \centering
@@ -161,15 +161,15 @@ GROMACS~2025.3 による直接 TIP4P/Ice 0~K 空骨格緩和結果を表~\ref{ta
 
 さらに重要な点として、\texttt{NON} の MD 超格子構築時の監査により、細長い 38 頂点 $[5^8 6^{12}]$ ケージ（半長 $5.93\times 5.40\times 4.89\,\text{\AA}$）内の 2 極（$2.11\,\text{\AA}$ 離間）が素朴なボロノイ抽出で 2 重計上（$8/88=0.0909$）されていたことを検出し、Chebyshev 後マージにより正確な IZA 化学量論（$4/88=0.0455$）へ修正した。他 8 結晶および姉妹論文の 3D 準結晶 3 骨格については全ケージ間距離監査で 2 重計上ゼロ（大型ケージ間 $\min d \ge 5.21\,\text{\AA}$）を確認した。
 
-\subsection{例外なき巨大ケージ密度設計則と実在 48 分子・完全液体逆設計}
+\subsection{経験的巨大ケージ密度指針と実在 48 分子・完全液体逆設計}
 \label{sec:results_vdwp}
 
-正確なケージ化学量論と直接 TIP4P/Ice 空骨格基準のもと、連続仮想ゲスト相図（図~\ref{fig:design}a）上には \textbf{6 つの結晶相（\texttt{CS1, CS2, HS1, sV, HS3, SGT}）} が基底状態として整然と出現する。\texttt{NON}（$\alpha_{\mathrm{giant}}=0.0455 < 0.06$）が \texttt{DDR}（$0.0500 < 0.06$）と同様に閾値未満となることで、巨大ケージ密度設計則（図~\ref{fig:design}b）は \textbf{完全に例外なき条件} へ厳密化された。すなわち、ヘルパーガス無しで 4 員環曲げ税を回収して FK 単体から脱出するには $R_{\mathrm{inscr}} \ge 4.7\,\text{\AA}$ かつ $\alpha_{\mathrm{giant}} \ge 0.06\,\text{ケージ}/\mathrm{H_2O}$ が必須であり、\texttt{SGT}（$\alpha_{\mathrm{giant}}=0.0625$, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$）がこれを満たす唯一の骨格である（\texttt{HS3} は $\alpha_{\mathrm{giant}}=0.0294$ だが $5/34$ の小型ヘルパーケージにより救済される）。
+正確なケージ化学量論と直接 TIP4P/Ice 空骨格基準のもと、連続仮想ゲスト相図（図~\ref{fig:design}a）上には \textbf{6 つの結晶相（\texttt{CS1, CS2, HS1, sV, HS3, SGT}）} が基底状態として整然と出現する。なお、非 FK クラスラシルの空骨格歪みは単純な 4 員環比率には比例しない。実際、\texttt{NON} は 4 員環角比率が $3.03\%$ と \texttt{HS3}（$5.88\%$）の半分であるにもかかわらず mW 空骨格歪みは $2.3$ 倍（$+1.733$ 対 $+0.743\,\mathrm{kJ\,mol^{-1}}$）であり、環の連結様式・パッカリング拘束および水モデルの軟化（TIP4P/Ice では $+0.947$ 対 $+0.756\,\mathrm{kJ\,mol^{-1}}$）に強く依存する。本検討 4 結晶（図~\ref{fig:design}b）では、\texttt{NON}（$\alpha_{\mathrm{giant}}=0.0455$）と \texttt{DDR}（$0.0500$）がいずれも準安定に留まる一方、\texttt{SGT}（$\alpha_{\mathrm{giant}}=0.0625$, $R_{\mathrm{inscr}}=5.28\,\text{\AA}$）のみがヘルパー不要で脱出し、\texttt{HS3}（$\alpha_{\mathrm{giant}}=0.0294$）は $5/34$ の小型ヘルパーケージにより救済される。検討母数が限定的（非 FK 4 結晶）である点と \texttt{HS3} のヘルパー経路を踏まえ、$R_{\mathrm{inscr}} \ge 4.7\,\text{\AA}$・$\alpha_{\mathrm{giant}} \ge 0.06\,\text{ケージ}/\mathrm{H_2O}$ の閾値は普遍法則ではなく、\textbf{$\Delta U^0 \sim 1\text{--}2\,\mathrm{kJ\,mol^{-1}}$ 級・ヘルパー非依存の非 FK クラスラシルに対する経験的設計指針（empirical heuristic）} として位置づける。
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\linewidth]{../figures/fig3_nonfk_design_rule.png}
-  \caption{直接 TIP4P/Ice 下での FK 単体脱出：（a）連続仮想ゲスト 6 相基底状態マップ（$\varepsilon/\kB=350\,\mathrm{K}$＋\texttt{CH4} 10~MPa）、（b）例外なき巨大ケージ密度設計則（\texttt{SGT} 対 準安定 \texttt{NON}/\texttt{DDR}/3D QC およびヘルパー必須 \texttt{HS3}）。}
+  \caption{直接 TIP4P/Ice 下での FK 単体脱出：（a）連続仮想ゲスト 6 相基底状態マップ（$\varepsilon/\kB=350\,\mathrm{K}$＋\texttt{CH4} 10~MPa）、（b）経験的巨大ケージ密度指針（ヘルパー不要 \texttt{SGT} 対 準安定 \texttt{NON}/\texttt{DDR}/3D QC およびヘルパー必須 \texttt{HS3}）。}
   \label{fig:design}
 \end{figure}
 
@@ -225,7 +225,7 @@ GROMACS~2025.3 による直接 TIP4P/Ice 0~K 空骨格緩和結果を表~\ref{ta
 \label{sec:disc_nc}
 
 \begin{itemize}
-  \item \textbf{高密度氷・D4R ゼオライト（\texttt{NC1}）}：$P_0/P_{0\mathrm{b}}$ は非水素結合第 2 近接が mW カットオフ（$4.3065\,\text{\AA}$）内へ侵入する高密度氷および D4R 立方体ゼオライト（\texttt{FAU, EMT, RHO}：$\mathrm{I_h}$ 比 $+8\text{--}13\,\mathrm{kJ\,mol^{-1}}$）には適用外である。
+  \item \textbf{半経験モデル $P_0/P_{0\mathrm{b}}$ の適用限界（\texttt{NC1}）}：$P_0/P_{0\mathrm{b}}$ は 3D パッカリング座標を要し \texttt{NON}（$-0.810$）・\texttt{DDR}（$-0.789$）・外部 21 構造全体 RMSE $3.12\,\mathrm{kJ\,mol^{-1}}$（$R^2=0.03$）の残差を持つ一次スクリーニングモデルであり、直接 mW/TIP4P/Ice 相競合の代替ではない。また非水素結合第 2 近接が mW カットオフ（$4.3065\,\text{\AA}$）内へ侵入する高密度氷および D4R 立方体ゼオライト（\texttt{FAU, EMT, RHO}：$\mathrm{I_h}$ 比 $+8\text{--}13\,\mathrm{kJ\,mol^{-1}}$）には適用外である。
   \item \textbf{有限温度自由エネルギー積分と固体融解補正（\texttt{NC2}）}：直接 TIP4P/Ice 0~K エネルギーと 300~ps 柔軟格子 NPT-MD によりエネルギー・膨潤・力学安定性を確認したが、Einstein 結晶法による有限温度空骨格自由エネルギーおよび数ナノ秒直接共存融解曲線の決定は今後の課題である。また固体アダマンタンには 273~K で $\sim +0.36\,\mathrm{kJ\,mol^{-1}}_{\mathrm{H_2O}}$ の融解ペナルティが掛かる一方、\texttt{PF223TMB} と \texttt{2233TMP} は真の液体である。
   \item \textbf{単一占有仮定（\texttt{NC3}）}：高圧（$>50\,\mathrm{MPa}$）下での大型ケージ内小型ヘルパー多重占有や、細長い 38 頂点 \texttt{NON} ケージ内の 2 分子占有は相境界をさらに移動させ得る。
 \end{itemize}
@@ -233,16 +233,16 @@ GROMACS~2025.3 による直接 TIP4P/Ice 0~K 空骨格緩和結果を表~\ref{ta
 \subsection{展望：3 次元正 20 面体準結晶ハイドレート設計（\texttt{AI\_Paper\_02}）への橋渡し}
 \label{sec:disc_outlook}
 
-姉妹アーティファクト \texttt{AI\_Paper\_02} に独立展開した予備探索は、本研究で確立した例外なき巨大ケージ密度設計則が 3 次元正 20 面体準結晶クラスレートにもそのまま適用されることを示している。純 FK Bergman~1/1 は YK 単体の CS-II--HS-I 辺上に拘束され、中径ケージ（$R_{\mathrm{inscr}}\le 4.16\,\text{\AA}$）のみを持つ非 FK 3D 正 20 面体近似は $+1.53\text{--}+3.22\,\mathrm{kJ\,mol^{-1}}$ の No-Go 障壁に阻まれる。\texttt{AI\_Paper\_02} では、本設計則（$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を重み付きラゲール双対・多殻クラスター装飾 3D 準結晶へ直接組み込むことで、熱力学的に安定な 3D 準結晶ハイドレートの創製を推進する。
+姉妹アーティファクト \texttt{AI\_Paper\_02} では、この経験的巨大ケージ密度指針を 3 次元正 20 面体準結晶クラスレート設計へ展開する。純 FK の T 相（Bergman~1/1）は YK 単体の CS-II--HS-I 辺上に拘束され（\texttt{M2026F} の純トポロジカル転傾線理論で直接記述可能）、中径ケージ（$R_{\mathrm{inscr}}\le 4.16\,\text{\AA}$）のみを持つ非 FK 3D 正 20 面体近似は $+1.53\text{--}+3.22\,\mathrm{kJ\,mol^{-1}}$ の No-Go 障壁に阻まれる。\texttt{AI\_Paper\_02} では、本指針（$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を重み付きラゲール双対・多殻クラスター装飾 3D 準結晶へ組み込むことで、熱力学的に安定な 3D 準結晶ハイドレートの創製を推進する。
 
 \section{結論}
 \label{sec:conclusions}
 
-本研究は、FK 単体を超えた包接水和物の空骨格歪み理論・全原子 TIP4P/Ice 検証・柔軟格子 MD・実在液体逆設計を一貫統合した。零ハイパーパラメータ・1 係数統一式 $P_0/P_{0\mathrm{b}}$ により FK・非 FK 空骨格エネルギーを高精度に統一し（RQ1）、GROMACS~2025.3 直接 TIP4P/Ice 緩和により mW 比 $-0.50\text{--}-0.79\,\mathrm{kJ\,mol^{-1}}$ の 4 員環軟化と \texttt{NON} の厳密 4 ケージ／単位胞化学量論を確定し、異方性 NPT-MD により 2000~bar でのヘルパー不要 \texttt{SGT + 36$\times$2233TMP} の結晶保持・$+4.22\%$ 膨潤および \texttt{NON + 16$\times$22DMB} の速度論的保持を実証した（RQ2）。実在 48 分子（完全液体 22 種含む）の相競合から、\texttt{SGT} が唯一のヘルパー不要・非 FK 基底状態（\texttt{PF223TMB}, \texttt{2233TMP}, \texttt{adamantane}）、\texttt{HS3} が新たな 273~K 液体記録（\texttt{Ar+2244TMP}, \texttt{Ar+11DMCH}）を達成することを示し、FK 単体脱出のための例外なき巨大ケージ密度（$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）および真球形状選択設計則を確立した（RQ3）。
+本研究は、FK 単体を超えた包接水和物の一次スクリーニング・全原子 TIP4P/Ice 検証・柔軟格子 MD・実在液体逆設計を一貫統合した。1 係数半経験モデル $P_0/P_{0\mathrm{b}}$ により FK・非 FK の傾向把握と未緩和一次スクリーニングを可能としつつ非 FK 残差限界を明確化し（RQ1）、GROMACS~2025.3 直接 TIP4P/Ice 緩和により mW 比 $-0.50\text{--}-0.79\,\mathrm{kJ\,mol^{-1}}$ の 4 員環軟化と \texttt{NON} の厳密 4 ケージ／単位胞化学量論を確定し、異方性 NPT-MD により 2000~bar でのヘルパー不要 \texttt{SGT + 36$\times$2233TMP} の結晶保持・$+4.22\%$ 膨潤および \texttt{NON + 16$\times$22DMB} の速度論的保持を実証した（RQ2）。実在 48 分子（完全液体 22 種含む）の相競合から、\texttt{SGT} が本検討プールにおける唯一のヘルパー不要・非 FK 基底状態（\texttt{PF223TMB}, \texttt{2233TMP}, \texttt{adamantane}）、\texttt{HS3} が新たな 273~K 液体記録（\texttt{Ar+2244TMP}, \texttt{Ar+11DMCH}）を達成することを示し、$\Delta U^0\sim 1\text{--}2\,\mathrm{kJ\,mol^{-1}}$ 級・ヘルパー非依存非 FK クラスラシルに対する経験的巨大ケージ密度（$R_{\mathrm{inscr}}\ge 4.7\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）および真球度指針を整理した（RQ3）。
 
 \section*{データ・コードおよび Agent-Native Research Artifact}
 
-全スクリプト、アーカイブデータ、機械可読仕様（\texttt{claims.yaml}, \texttt{AGENTS.md}, \texttt{EXPLORATION.md}, \texttt{CITATION.cff}, \texttt{codemeta.json}）、自動検証スイート（\texttt{tests/test\_claims.py}）、オープン査読 Issue テンプレート、および同期済み日英 v2.0.0 原稿は \url{https://github.com/shunsei-M/AI_Papers}（\texttt{AI\_Paper\_01} および姉妹 \texttt{AI\_Paper\_02}、MIT / CC-BY-4.0 デュアルライセンス）にて公開されている。
+全スクリプト、アーカイブデータ、機械可読仕様（\texttt{claims.yaml}, \texttt{AGENTS.md}, \texttt{EXPLORATION.md}, \texttt{CITATION.cff}, \texttt{codemeta.json}）、自動検証スイート（\texttt{tests/test\_claims.py}）、オープン査読 Issue テンプレート、および同期済み日英 v2.0.1 原稿は \url{https://github.com/shunsei-M/AI_Papers}（\texttt{AI\_Paper\_01} および姉妹 \texttt{AI\_Paper\_02}、MIT / CC-BY-4.0 デュアルライセンス）にて公開されている。
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

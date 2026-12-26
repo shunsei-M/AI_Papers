@@ -1,17 +1,17 @@
 # AGENTS.md — AI-Agent Entry Point for AI_Paper_01
 
-This folder (`AI_Paper_01/`) is structured as an **Agent-Native Research Artifact** following [`vitroid/agent-native-paper`](https://github.com/vitroid/agent-native-paper) (**v2.0.0** — incorporating Open Peer Review Issue #1 two-paper restructuring and completed Reinforcements A & B) for:
+This folder (`AI_Paper_01/`) is structured as an **Agent-Native Research Artifact** following [`vitroid/agent-native-paper`](https://github.com/vitroid/agent-native-paper) (**v2.0.1** — incorporating Open Peer Review Issue #1 Reinforcements A & B and Issue #2 tone/positioning refinements) for:
 
-> **Shunsei-M**, *Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free `SGT` and Liquid-Stabilized `HS3` Hydrates* (2026).
+> **Shunsei-M**, *Escaping the Frank–Kasper Simplex in Clathrate Hydrates: Semi-Empirical Framework Strain Screening, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free `SGT` and Liquid-Stabilized `HS3` Hydrates* (2026).
 
 *(Note: Companion 3D icosahedral quasicrystal clathrate exploration is maintained independently in [`../AI_Paper_02/`](../AI_Paper_02/).)*
 
-## 1. Source-of-Truth Hierarchy (v2.0.0)
+## 1. Source-of-Truth Hierarchy (v2.0.1)
 
 1. **Executable code, archived datasets, & automated verification suite**: `scripts/*.py`, `data/*.json`, and `tests/test_claims.py` (**6/6 PASS**).
 2. **Machine-readable scientific specification**: `claims.yaml` (`A1`–`A5`, models with provenance tags, `C1`–`C5`, `NC1`–`NC3`, and `completed_v2_reinforcements`).
 3. **Theory & exploration record**: `Main/THEORY_CORE.md` and `EXPLORATION.md`.
-4. **Human-readable manuscripts**: `paper/AI_Paper_01-en.tex` / `.pdf` and `paper/AI_Paper_01-ja.tex` / `.pdf` (synchronized v2.0.0).
+4. **Human-readable manuscripts**: `paper/AI_Paper_01-en.tex` / `.pdf` and `paper/AI_Paper_01-ja.tex` / `.pdf` (synchronized v2.0.1).
 
 ## 2. Verification & Reproduction Commands
 

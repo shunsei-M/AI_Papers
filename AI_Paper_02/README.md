@@ -20,8 +20,10 @@
 
 ## 今後の補強ロードマップ（v0.5.0-dev → v1.0.0：Dual-Route 設計）
 
-詳細は [`EXPLORATION.md`](EXPLORATION.md) および [`claims.yaml`](claims.yaml)（`planned_v1_reinforcements`）を参照。
+詳細は [`EXPLORATION.md`](EXPLORATION.md)・[`claims.yaml`](claims.yaml)（`planned_v1_reinforcements`）および Sub-Issue [#3](https://github.com/shunsei-M/AI_Papers/issues/3) を参照。
 
+0. **R0（着手時最優先 / Sub-Issue #3）**:
+   - `Bergman_1_1_FK` の **T 相（Bergman 1/1; $D8_e$, `cI162`, $Im\bar{3}$）** 命名統一、`M2026F` 純トポロジカル転傾線理論 $S_{\mathrm{bih}}$（Major Skeleton, $10^3 S_{\mathrm{bih}}(\infty)=7.94$）の直接接続、および `M2026F` 既存 T 相直接 TIP4P/Ice 値（`-67.3623 kJ/mol`・弦ペナルティ `+0.3702 kJ/mol`）の取り込み（`R3` の重複作業回避）。
 1. **R1（最優先・核心 / Non-FK Giant-Cage Route, `NC1` 解消）**:
    - `AI_Paper_01` の巨大ケージ密度設計則（$R_{\mathrm{inscr}}\ge 4.6\text{–}5.3\,\text{\AA}, \alpha_{\mathrm{giant}}\ge 0.06$）を重み付きラゲール（Power diagram）膨張・多殻クラスター装飾＋二段階 Pachner へ適用し、$\Delta\Phi_{\mathrm{comp}} < 0$ を達成する 3D 正20面体準結晶骨格を設計（未達の場合も正20面体対称性下の幾何学的パレート限界を定量証明）。
 2. **R2（高効率・短期 / Pure-FK Anisotropic Route, `NC1` 解消）**:

@@ -109,8 +109,8 @@ def main() -> None:
 
     ax = axes[1]
     ax.axvspan(4.65, 5.55, ymin=0.0, ymax=1.0, color="#f5f5f5", alpha=0.45, zorder=0)
-    # Shaded helper-free non-FK escape window: R_inscr >= 4.7 A AND alpha_giant >= 0.06
-    ax.fill_between([4.70, 5.55], 0.060, 0.088, color="#2ca02c", alpha=0.14, zorder=1, label=r"Helper-free escape window ($R_{\mathrm{inscr}}\geq 4.7\,\mathrm{\AA},\ \alpha_{\mathrm{giant}}\geq 0.06$)")
+    # Shaded helper-free non-FK heuristic window: R_inscr >= 4.7 A AND alpha_giant >= 0.06
+    ax.fill_between([4.70, 5.55], 0.060, 0.088, color="#2ca02c", alpha=0.14, zorder=1, label=r"Helper-free heuristic window ($R_{\mathrm{inscr}}\geq 4.7\,\mathrm{\AA},\ \alpha_{\mathrm{giant}}\geq 0.06$)")
     ax.axvline(4.70, color="#2ca02c", lw=1.2, ls="--", zorder=2)
     ax.axhline(0.060, color="#2ca02c", lw=1.2, ls="--", zorder=2)
 
@@ -130,7 +130,7 @@ def main() -> None:
     ax.set_ylim(0.008, 0.085)
     ax.set_xlabel(r"Giant-Cage Inscribed Radius $R_{\mathrm{inscr}}$ ($\mathrm{\AA}$)")
     ax.set_ylabel(r"Giant-Cage Density $\alpha_{\mathrm{giant}}$ (cages / $\mathrm{H_2O}$)")
-    ax.set_title("(b) Exception-Free Giant-Cage Density Design Rule")
+    ax.set_title("(b) Empirical Giant-Cage Density Heuristic")
     ax.legend(fontsize=7.6, loc="upper left", framealpha=0.94)
     ax.grid(alpha=0.25)
 

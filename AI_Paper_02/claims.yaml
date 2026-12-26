@@ -11,6 +11,19 @@ artifact:
   repository_url: "https://github.com/shunsei-M/AI_Papers"
   companion_paper: "../AI_Paper_01/claims.yaml"
   planned_v1_reinforcements:
+    - id: R0
+      priority: "P0 (Metadata & M2026F Integration — Sub-Issue #3)"
+      resolves: "Issue #2 / Sub-Issue #3 (T-phase naming, Major Skeleton, existing M2026F TIP4P/Ice data)"
+      description: >-
+        Standardize Bergman_1_1_FK naming as T phase (Bergman 1/1; Strukturbericht D8_e,
+        Pearson cI162, Im-3, Mg32(Al,Zn)49 prototype); anchor its empty-framework strain
+        strictly to M2026F's pure topological 6-ring disclination theory S_bih (Major Skeleton
+        showing 13-cage disclination-free Bergman core -> 10^3 S_bih(inf) = 7.94 > HS-I 6.50);
+        and directly cite/validate M2026F's existing T-phase direct TIP4P/Ice energy
+        (-67.3623 +- 0.0044 kJ/mol, direct CS2-HS1 chord penalty +0.3702 kJ/mol vs mW +0.3560).
+      decision_gate: >-
+        Complete as v0.5.1-dev before launching R1/R2; removes redundant T-phase TIP4P/Ice
+        recomputation from R3.
     - id: R1
       priority: "P1 (Core - Non-FK Giant-Cage Route)"
       resolves: "NC1"
@@ -44,12 +57,12 @@ artifact:
       priority: "P3 (Atomistic & Aperiodic Rigor)"
       resolves: "NC2, NC3"
       description: >-
-        Perform direct TIP4P/Ice 0 K relaxation and empty-lattice energy
-        evaluation for Bergman_1_1_FK (Nw=460) and top R1 giant-cage 3D QC
-        candidates (testing whether the +0.356 kJ/mol CS2-HS1 chord penalty
-        shrinks or persists in TIP4P/Ice), estimate upper bounds on configurational
-        phason entropy (-T*Delta S_phason per H2O) across 1/1 -> 2/1 approximants,
-        and run GROMACS 250-273 K flexible-lattice NPT-MD on leading candidates.
+        Leverage M2026F's existing direct TIP4P/Ice energy for T phase (Bergman 1/1;
+        chord penalty +0.3702 kJ/mol, tracked in R0 / Sub-Issue #3) and focus new direct
+        TIP4P/Ice 0 K relaxations on top R1 giant-cage 3D QC candidates, estimate upper
+        bounds on configurational phason entropy (-T*Delta S_phason per H2O) across
+        1/1 -> 2/1 approximants, and run GROMACS 250-273 K flexible-lattice NPT-MD on
+        leading R1/R2 candidates.
       decision_gate: >-
         Resolve NC2 (finite approximant / phason bound) and NC3 (direct TIP4P/Ice
         energetics and mechanical stability) prior to v1.0 manuscript freeze.

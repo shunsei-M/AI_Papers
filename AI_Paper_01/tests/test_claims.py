@@ -73,7 +73,7 @@ class TestAIPaper01Claims(unittest.TestCase):
 
         cm = json.loads((REPO_ROOT / "codemeta.json").read_text(encoding="utf-8"))
         self.assertEqual(cm.get("@type"), "SoftwareSourceCode")
-        self.assertEqual(cm.get("version"), "2.0.0")
+        self.assertEqual(cm.get("version"), "2.0.1")
         self.assertIn("agent-native-paper", cm.get("keywords", []))
 
         if yaml is not None:
@@ -81,7 +81,7 @@ class TestAIPaper01Claims(unittest.TestCase):
                 parsed = yaml.safe_load((REPO_ROOT / fname).read_text(encoding="utf-8"))
                 self.assertIsInstance(parsed, dict, f"{fname} did not parse as YAML mapping")
             cdoc = yaml.safe_load((REPO_ROOT / "claims.yaml").read_text(encoding="utf-8"))
-            self.assertEqual(cdoc["artifact"]["version"], "2.0.0")
+            self.assertEqual(cdoc["artifact"]["version"], "2.0.1")
             self.assertEqual(len(cdoc["assumptions"]), 5)
             self.assertEqual(len(cdoc["claims"]), 5)
             self.assertEqual(len(cdoc["non_claims"]), 3)
@@ -117,11 +117,18 @@ class TestAIPaper01Claims(unittest.TestCase):
             r"4\.22",         # SGT+2233TMP volume swelling % vs 50 bar empty
             r"97\.4",         # NON+22DMB 273 K 1500 bar 4-coord %
             r"0\.956",        # NON+22DMB 273 K 1500 bar O-RMSD
+            r"0\.810",        # NON P0 residual candidly disclosed (Issue #2)
+            r"0\.789",        # DDR P0 residual / Raw P0 rho
+            r"3\.03",         # NON 4-ring angle fraction %
+            r"5\.88",         # HS3 4-ring angle fraction %
         ]
         for tex_path in MANUSCRIPT_FILES:
             txt = tex_path.read_text(encoding="utf-8")
             self.assertNotIn("**", txt, f"Stray Markdown bold '**' found in {tex_path.name}")
             self.assertNotIn("`", txt, f"Stray Markdown backtick found in {tex_path.name}")
+            self.assertNotIn("Exception-Free", txt, f"Overclaiming phrase 'Exception-Free' in {tex_path.name}")
+            self.assertNotIn("exception-free", txt, f"Overclaiming phrase 'exception-free' in {tex_path.name}")
+            self.assertNotIn("例外なき", txt, f"Overclaiming phrase '例外なき' in {tex_path.name}")
             for pat in must_appear:
                 self.assertRegex(txt, pat, f"Missing synchronized invariant /{pat}/ in {tex_path.name}")
 
@@ -194,7 +201,7 @@ class TestAIPaper01Claims(unittest.TestCase):
         self.assertAlmostEqual(vm["min_gaps_by_framework"]["SGT"]["min_gap_pure_kj"], -1.3103, places=3)
 
     def test_04_c4_giant_cage_design_rule(self) -> None:
-        """C4: Exception-free giant-cage density & sphericity rule with exact 4-cage NON."""
+        """C4: Empirical giant-cage density & sphericity heuristic with exact 4-cage NON."""
         fws = {fw["name"]: fw for fw in self.p3_6d["frameworks"]}
         self.assertEqual(fws["NON"]["n_cages"], 4)
         self.assertEqual(fws["NON"]["orbits"][0]["z_wall"], 38)

@@ -6,9 +6,9 @@
 
 artifact:
   id: "AI_Paper_01"
-  title: "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Unified Framework Strain Theory, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free SGT and Liquid-Stabilized HS3 Hydrates"
-  title_ja: "Frank--Kasper 単体を超えた包接水和物の統一骨格歪み理論・直接 TIP4P/Ice 検証およびヘルパー不要 SGT・液体安定化 HS3 水和物の逆設計"
-  version: "2.0.0"
+  title: "Escaping the Frank-Kasper Simplex in Clathrate Hydrates: Semi-Empirical Framework Strain Screening, Direct TIP4P/Ice Validation, and Inverse Design of Helper-Free SGT and Liquid-Stabilized HS3 Hydrates"
+  title_ja: "Frank--Kasper 単体を超えた包接水和物の半経験的骨格歪みスクリーニング・直接 TIP4P/Ice 検証およびヘルパー不要 SGT・液体安定化 HS3 水和物の逆設計"
+  version: "2.0.1"
   authors:
     - "Shunsei-M"
   repository_url: "https://github.com/shunsei-M/AI_Papers"
@@ -138,17 +138,21 @@ models:
 
 claims:
   - id: C1
-    title: "Zero-hyperparameter unified empty-framework strain law (P0/P0b) across FK, 2D QC, and non-FK clathrates"
+    title: "Semi-empirical puckered-ring and softened-biharmonic screening model (P0/P0b) across FK, 2D QC, and non-FK frameworks"
     statement: >-
-      Combining exact analytical mW three-body bending stiffness (K_3b^mW = 104.12 kJ/mol)
-      and the zero-parameter puckered-ring internal-angle formula with softened biharmonic
-      graph elasticity (fixed geometric scale z_c = r_0/6 = 0.44758 A, 1 fitted stiffness
-      k_bih = 69.98 / 90.08 kJ/mol) cuts 20-group LOGO-CV RMSE across 85 diverse frameworks
-      by >3x relative to planar M2026F (0.652 -> 0.205 kJ/mol for P0, 0.190 kJ/mol for P0b;
-      R^2 = 0.916-0.928; non-FK 6-group LOGO-CV 1.699 -> 0.422 kJ/mol), while improving
-      FK 14-group LOGO-CV (133.8 / 122.5 J/mol vs 138.3 J/mol), preserving exact Laves
-      monotonicity, Stampfli ordering, held-out 7-QC MAE (20.4 / 35.8 J/mol), and TIP4P/Ice
-      cross-validation (14-group LOGO-CV 135.4 J/mol, QC MAE 25.0 J/mol).
+      Combining analytical mW three-body bending stiffness (K_3b^mW = 104.12 kJ/mol)
+      and the zero-parameter puckered-ring internal-angle formula with a scalar
+      geometrically softened biharmonic graph elasticity term (fixed scale z_c = r_0/6
+      = 0.44758 A, 1 fitted stiffness k_bih = 69.98 / 90.08 kJ/mol) provides a compact
+      semi-empirical extension of planar M2026F. Across 85 diverse frameworks under
+      nested 20-group LOGO-CV, P0/P0b cuts total RMSE >3x (0.652 -> 0.205 / 0.190
+      kJ/mol; R^2 = 0.916-0.928; non-FK 6-group 1.699 -> 0.422 kJ/mol) while preserving
+      FK 14-group accuracy (133.8 / 122.5 vs 138.3 J/mol), held-out 7-QC MAE (20.4 /
+      35.8 J/mol), and TIP4P/Ice cross-validation (135.4 J/mol LOGO-CV, 25.0 J/mol QC
+      MAE). Because P0/P0b requires 3D puckering coordinates (z_q, z_rms) and leaves
+      -0.810 kJ/mol (NON) and -0.789 kJ/mol (DDR) residuals exceeding Phase 3 stability
+      margins, it functions as a trend and primary screening model rather than a
+      replacement for direct mW or TIP4P/Ice energetics.
     verification:
       data_file: "data/phase1_unified_model.json"
       test_method: "test_01_c1_unified_strain_law"
@@ -216,20 +220,22 @@ claims:
         sgt_2233tmp_250k_t4_kj: -0.3067
 
   - id: C4
-    title: "Exception-free giant-cage density and cavity-sphericity design rule for escaping the Frank-Kasper simplex"
+    title: "Empirical giant-cage density and cavity-sphericity heuristic for helper-free non-FK clathrasils"
     statement: >-
-      Correcting NON to its true IZA stoichiometry (4 giant 38-vertex cages per 88 H2O,
-      alpha_giant = 0.0455 < 0.06) renders the giant-cage density design rule strictly
-      exception-free: SGT (R_inscr = 5.28 A, alpha_giant = 0.0625 >= 0.06) achieves
-      helper-free ground-state escape (-1.814 kJ/mol direct TIP4P/Ice virtual), whereas
-      both NON (alpha_giant = 0.0455 < 0.06 -> +1.136 mW / +0.572 direct TIP4P/Ice
-      virtual) and DDR (R_inscr = 5.00 A, alpha_giant = 0.0500 < 0.06 -> +0.791 virtual,
-      +1.253 real) remain thermodynamically metastable, and HS3 (alpha_giant = 0.0294)
-      escapes only via its 5/34 small helper cages. Moreover, the 22-liquid screen reveals
-      a secondary shape-selectivity rule: SGT's nearly spherical 20-hedron (R_shell/R_inscr
-      = 1.018) selectively favors compact quasi-spherical guests (2233TMP, PF223TMB,
-      adamantane), while elongated bulky liquids (13DMA, 1EA, tBuCH, C8F16) partition
-      into oblate/prolate HS3 (1.079) and DDR (1.089) cavities.
+      Empty-framework strain in non-FK clathrasils does not scale simply with raw 4-ring
+      fraction: NON has half the 4-ring angle fraction of HS3 (3.03% vs 5.88%) yet 2.3x
+      higher mW strain (+1.733 vs +0.743 kJ/mol) because ring connectivity, puckering
+      constraints, and water-model softness (TIP4P/Ice +0.947 vs +0.756 kJ/mol) dominate.
+      Within our 4-crystal non-FK competition set (with NON corrected to its exact IZA
+      4/88 stoichiometry), SGT (R_inscr = 5.28 A, alpha_giant = 0.0625) achieves helper-free
+      escape (-1.814 kJ/mol direct TIP4P/Ice virtual), whereas both NON (alpha_giant = 0.0455
+      -> +1.136 mW / +0.572 direct TIP4P/Ice) and DDR (R_inscr = 5.00 A, alpha_giant = 0.0500
+      -> +0.791 virtual, +1.253 real) remain metastable, and HS3 (alpha_giant = 0.0294)
+      escapes via its 5/34 small helper cages. Together with the 22-liquid screen showing
+      cavity-sphericity selectivity (SGT R_shell/R_inscr = 1.018 favoring compact spherical
+      guests vs oblate/prolate HS3 1.079 and DDR 1.089), this provides an empirical design
+      heuristic (R_inscr >= 4.7 A, alpha_giant >= 0.06, matched sphericity) for Delta U^0
+      ~ 1-2 kJ/mol helper-free non-FK clathrasils rather than a universal law.
     verification:
       data_file: "data/phase3_inverse_design_results.json"
       test_method: "test_04_c4_giant_cage_design_rule"
@@ -274,11 +280,13 @@ claims:
 non_claims:
   - id: NC1
     statement: >-
-      P0/P0b does NOT apply to high-density ice polymorphs (ice2, ice12, c1te,
-      dense PCOD) where non-H-bonded second neighbors intrude inside the mW
-      cutoff (4.3065 A), nor to double-4-ring (D4R cube) zeolites (FAU, EMT, RHO,
-      BSV, ACO) where three square diagonals (3.80 A < 4.31 A) meet per vertex
-      (+8-13 kJ/mol above Ih, outside the clathrate hydrate window).
+      P0/P0b is a coordinate-dependent semi-empirical screening model (requiring puckering
+      amplitudes z_q, z_rms and leaving -0.810 kJ/mol on NON, -0.789 kJ/mol on DDR, and
+      RMSE 3.12 kJ/mol / R^2 = 0.03 across all 21 unseen GenIce3 non-FK frameworks), NOT
+      a pure-topology exact elastic theory for non-FK phase competition; it also breaks
+      down in high-density ices (ice2, ice12, c1te, dense PCOD) where non-H-bonded second
+      neighbors enter the mW cutoff (4.3065 A) and in D4R cube zeolites (FAU, EMT, RHO,
+      BSV, ACO; +8-13 kJ/mol above Ih).
   - id: NC2
     statement: >-
       While direct TIP4P/Ice 0 K energies (Part A1) and 300 ps flexible-lattice
